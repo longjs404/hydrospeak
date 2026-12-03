@@ -29,6 +29,8 @@ jobs:
       - name: Flutter 静态检查与测试
         working-directory: app
         run: |
+          # Linux 下测试用系统自带的 SQLite（见 pubspec.yaml 的 hooks 设置）
+          test -e /usr/lib/x86_64-linux-gnu/libsqlite3.so.0 || (sudo apt-get update && sudo apt-get install -y libsqlite3-0)
           flutter pub get
           flutter analyze
           flutter test
@@ -107,6 +109,10 @@ jobs:
       - name: 安装包（Inno Setup）
         shell: pwsh
         run: |
+          # 带上 VC++ 运行库，没装过运行库的电脑也能直接打开
+          $rel = "app\build\windows\x64\runner\Release"
+          foreach ($d in "msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll") { Copy-Item "$env:WINDIR\System32\$d" $rel -ErrorAction Stop }
+          if (-not (Test-Path "$rel\HydroSpeak.exe")) { Write-Error "没有找到 HydroSpeak.exe"; exit 1 }
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
           New-Item -ItemType Directory -Force -Path dist | Out-Null
