@@ -1,0 +1,238 @@
+import 'dart:convert';
+
+import 'package:cryptography/cryptography.dart';
+import 'package:flutter/foundation.dart';
+
+import 'db.dart';
+import 'events.dart';
+import 'util.dart';
+
+/// 存放密钥的地方：应用里用系统安全存储，测试里用内存。
+abstract class SecretStore {
+  Future<String?> read(String key);
+
+  Future<void> write(String key, String value);
+}
+
+class MemorySecretStore implements SecretStore {
+  final Map<String, String> data = {};
+
+  @override
+  Future<String?> read(String key) async => data[key];
+
+  @override
+  Future<void> write(String key, String value) async => data[key] = value;
+}
+
+/// 各家服务的配置（含密钥）。整体加密后存到 Hub，三台设备共用，只需在一台电脑上填写。
+class ProviderConfig {
+  ProviderConfig([Map<String, dynamic>? raw]) : raw = _merge(defaults, raw ?? const {});
+
+  final Map<String, dynamic> raw;
+
+  static final Map<String, dynamic> defaults = {
+    'deepseek': {'api_key': '', 'base_url': 'https://api.deepseek.com', 'model': 'deepseek-flash'},
+    'dashscope': {
+      'api_key': '',
+      'base_url': 'https://dashscope.aliyuncs.com',
+      'chat_model': 'qwen-plus',
+      'asr_model': 'qwen3-asr-flash',
+      'tts_model': 'qwen3-tts-flash',
+      'tts_voice': 'Jennifer',
+      'tts_voice_male': 'Ryan',
+    },
+    'custom': {'api_key': '', 'base_url': '', 'model': '', 'label': '其它兼容接口'},
+    'azure': {
+      'key': '',
+      'region': 'eastasia',
+      'voice': 'en-US-AvaNeural',
+      'voice_male': 'en-US-AndrewNeural',
+    },
+    'xfyun': {'app_id': '', 'api_key': '', 'api_secret': '', 'tts_voice': 'xiaoyan', 'tts_voice_male': 'xiaoyan'},
+    'order': {
+      'llm': ['deepseek', 'dashscope', 'custom'],
+      'tts': ['azure', 'dashscope', 'xfyun', 'system'],
+      'asr': ['dashscope', 'azure', 'xfyun'],
+      'pron': ['azure', 'xfyun', 'asr'],
+    },
+  };
+
+  static Map<String, dynamic> _merge(Map<String, dynamic> base, Map<String, dynamic> over) {
+    final out = <String, dynamic>{};
+    for (final e in base.entries) {
+      final o = over[e.key];
+      if (e.value is Map && o is Map) {
+        out[e.key] = _merge(asMap(e.value), asMap(o));
+      } else {
+        out[e.key] = o ?? (e.value is Map ? _merge(asMap(e.value), const {}) : e.value);
+      }
+    }
+    for (final e in over.entries) {
+      out.putIfAbsent(e.key, () => e.value);
+    }
+    return out;
+  }
+
+  Map<String, dynamic> section(String name) => asMap(raw[name]);
+
+  String get(String sectionName, String key) => asStr(section(sectionName)[key]);
+
+  void set(String sectionName, String key, Object value) {
+    final s = section(sectionName);
+    s[key] = value;
+    raw[sectionName] = s;
+  }
+
+  List<String> order(String capability) =>
+      asList(section('order')[capability]).map((e) => e.toString()).toList();
+
+  void setOrder(String capability, List<String> ids) {
+    final o = section('order');
+    o[capability] = ids;
+    raw['order'] = o;
+  }
+
+  bool has(String provider) => switch (provider) {
+        'deepseek' => get('deepseek', 'api_key').isNotEmpty,
+        'dashscope' => get('dashscope', 'api_key').isNotEmpty,
+        'custom' => get('custom', 'base_url').isNotEmpty && get('custom', 'model').isNotEmpty,
+        'azure' => get('azure', 'key').isNotEmpty && get('azure', 'region').isNotEmpty,
+        'xfyun' => get('xfyun', 'app_id').isNotEmpty && get('xfyun', 'api_key').isNotEmpty && get('xfyun', 'api_secret').isNotEmpty,
+        'system' || 'asr' => true,
+        _ => false,
+      };
+
+  String toJson() => jsonEncode(raw);
+
+  static ProviderConfig fromJson(String? s) {
+    if (s == null || s.isEmpty) return ProviderConfig();
+    try {
+      return ProviderConfig(asMap(jsonDecode(s)));
+    } catch (_) {
+      return ProviderConfig();
+    }
+  }
+}
+
+/// 用 Hub 令牌派生的密钥加密配置：Hub 上只存密文。
+class ProfileCrypto {
+  static final _cache = <String, SecretKey>{};
+
+  static Future<SecretKey> _key(String token) async {
+    final hit = _cache[token];
+    if (hit != null) return hit;
+    final k = await Pbkdf2(macAlgorithm: Hmac.sha256(), iterations: 20000, bits: 256)
+        .deriveKey(secretKey: SecretKey(utf8.encode(token)), nonce: utf8.encode('hydrospeak-profile-v1'));
+    _cache[token] = k;
+    return k;
+  }
+
+  static Future<String> encrypt(String token, String plaintext) async {
+    final algo = AesGcm.with256bits();
+    final box = await algo.encrypt(utf8.encode(plaintext), secretKey: await _key(token), nonce: algo.newNonce());
+    return base64Encode(box.concatenation());
+  }
+
+  static Future<String> decrypt(String token, String data) async {
+    final algo = AesGcm.with256bits();
+    final box = SecretBox.fromConcatenation(base64Decode(data), nonceLength: 12, macLength: 16);
+    return utf8.decode(await algo.decrypt(box, secretKey: await _key(token)));
+  }
+}
+
+/// 设置分三类：
+///  * 本机设置（Hub 地址、令牌、设备名、安静模式）：存在本机数据库；
+///  * 同步设置（提醒时间、每日目标等）：作为事件同步到三台设备；
+///  * 服务配置（API 密钥）：本机安全存储 + 加密后存到 Hub。
+class Settings extends ChangeNotifier {
+  Settings(this.db, this.log, this.secrets, {this.clock = const Clock()});
+
+  final AppDatabase db;
+  final EventLog log;
+  final SecretStore secrets;
+  final Clock clock;
+  ProviderConfig providers = ProviderConfig();
+
+  static const _localKey = 'local_settings';
+  static const _providersKey = 'providers';
+
+  Future<void> load() async {
+    providers = ProviderConfig.fromJson(await secrets.read(_providersKey));
+    notifyListeners();
+  }
+
+  // ---------- 本机设置 ----------
+  Map<String, dynamic> get _local => asMap(jsonDecode(db.meta(_localKey) ?? '{}'));
+
+  T local<T>(String key, T fallback) {
+    final v = _local[key];
+    return v is T ? v : fallback;
+  }
+
+  void setLocal(String key, Object? value) {
+    final m = _local;
+    if (value == null) {
+      m.remove(key);
+    } else {
+      m[key] = value;
+    }
+    db.setMeta(_localKey, jsonEncode(m));
+    notifyListeners();
+  }
+
+  String get hubUrl => local('hub_url', '');
+
+  String get hubToken => local('hub_token', '');
+
+  String get deviceName => local('device_name', '');
+
+  bool get quietMode => local('quiet_mode', false);
+
+  // ---------- 同步设置 ----------
+  T synced<T>(String key, T fallback) {
+    final r = db.select('SELECT v FROM settings_synced WHERE k = ?', [key]);
+    if (r.isEmpty) return fallback;
+    final v = jsonDecode(r.first['v'] as String);
+    if (v is T) return v;
+    if (T == double && v is num) return v.toDouble() as T;
+    if (T == int && v is num) return v.toInt() as T;
+    return fallback;
+  }
+
+  void setSynced(String key, Object value) {
+    log.append(Ev.settingSet, {'key': key, 'value': value});
+    notifyListeners();
+  }
+
+  String get reminderTime => synced('reminder_time', '22:00');
+
+  bool get followupEnabled => synced('followup_enabled', true);
+
+  String get followupTime => synced('followup_time', '22:45');
+
+  int get dailyMinutes => synced('daily_minutes', 15);
+
+  int get newPerDay => synced('new_per_day', 15);
+
+  double get speechRate => synced('speech_rate', 1.0);
+
+  // ---------- 服务配置 ----------
+  Future<void> saveProviders(ProviderConfig cfg, {bool markDirty = true, int? updated}) async {
+    providers = cfg;
+    await secrets.write(_providersKey, cfg.toJson());
+    if (markDirty) {
+      db.setMeta('profile_updated', '${updated ?? clock.nowMs()}');
+      db.setMeta('profile_dirty', '1');
+    } else if (updated != null) {
+      db.setMeta('profile_updated', '$updated');
+      db.setMeta('profile_dirty', '0');
+    }
+    notifyListeners();
+  }
+
+  int get profileUpdated => int.tryParse(db.meta('profile_updated') ?? '') ?? 0;
+
+  bool get profileDirty => db.meta('profile_dirty') == '1';
+
+  void clearProfileDirty() => db.setMeta('profile_dirty', '0');
+}

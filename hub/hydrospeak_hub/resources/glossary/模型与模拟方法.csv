@@ -1,0 +1,36 @@
+term,kind,aliases
+水文模型,方法,hydrological model|hydrologic model|rainfall-runoff model|水文模拟|hydrological modeling
+分布式水文模型,方法,distributed hydrological model|WEB-DHM|VIC|SWAT
+集总式水文模型,方法,lumped model|lumped hydrological model|conceptual model|conceptual hydrological model|概念性水文模型|HBV|GR4J|新安江模型|Xinanjiang
+全球水文模型,方法,global hydrological model|global hydrological models|GHM|GHMs|PCR-GLOBWB|WaterGAP|H08
+陆面模型,方法,land surface model|LSM|Noah-MP|CLM|陆面过程模型
+气候模式,方法,climate model|GCM|ESM|earth system model|general circulation model|全球气候模式
+区域气候模式,方法,regional climate model|RCM|WRF
+对流解析模拟,方法,convection-permitting|convection-permitting model|convection-resolving|对流可分辨|CPM
+冰川模型,方法,glacier model|glacier evolution model|OGGM|PyGEM|GloGEM
+冻土模型,方法,permafrost model|frozen ground model|frozen soil scheme|frozen soil parameterization|冻土参数化|冻土方案
+积雪模型,方法,snow model|snowpack model|snow scheme|积雪方案|SNOWPACK model|Crocus
+度日模型,方法,degree-day|temperature index|T-index|度日因子
+能量平衡模型,方法,energy balance model|energy-balance model|full energy balance
+参数化方案,方法,parameterization|parameterisation|parameterization scheme|参数化
+数据同化,方法,data assimilation
+参数率定,方法,calibration|parameter calibration|parameter estimation|率定
+敏感性分析,方法,sensitivity analysis
+同位素,方法,isotope|isotopes|stable isotopes|同位素示踪
+端元混合,方法,end-member mixing|end member mixing analysis|EMMA
+水汽追踪,方法,moisture tracking|Lagrangian|FLEXPART|HYSPLIT|WAM-2layers|拉格朗日
+Budyko 框架,方法,Budyko|Budyko framework|Budyko hypothesis|Budyko curve
+水文弹性,方法,streamflow elasticity|climate elasticity|elasticity|弹性系数
+降尺度,方法,downscaling|statistical downscaling|dynamical downscaling
+偏差校正,方法,bias correction|post-processing|postprocessing|后处理|偏差订正
+集合模拟,方法,ensemble|multi-model ensemble|ensemble simulation|ensemble forecast|多模式集合|集合预报
+数值试验,方法,numerical experiment|sensitivity experiment|scenario simulation|敏感性试验|情景模拟
+耦合模式,方法,coupled model|coupled modelling|fully coupled
+模式比较,方法,intercomparison|model intercomparison
+模型评估,方法,model evaluation|模型验证|validation|benchmark
+遥感,方法,remote sensing|satellite|卫星
+水文预报,方法,hydrological forecasting|streamflow forecast|seasonal forecast|subseasonal|S2S|季节预报
+无资料流域预测,主题,prediction in ungauged basins|ungauged basin|ungauged basins|PUB|regionalization|无资料流域|区域化
+大样本水文学,主题,large-sample hydrology|large sample hydrology|CAMELS|Caravan
+广义可加模型,方法,generalized additive model|GAM
+综述,方法,review|perspective|综述文章

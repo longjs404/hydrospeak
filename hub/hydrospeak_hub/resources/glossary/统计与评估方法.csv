@@ -1,0 +1,23 @@
+term,kind,aliases
+趋势,主题,trend|trends
+趋势检验,方法,trend analysis|Mann-Kendall|MK test|Sen's slope|趋势分析
+突变检验,方法,change point|change-point detection|Pettitt|breakpoint|突变点
+相关分析,方法,correlation analysis|correlation|Pearson|Spearman|相关性
+回归分析,方法,regression|linear regression|multiple regression|回归
+合成分析,方法,composite analysis|composite
+小波分析,方法,wavelet|wavelet analysis|wavelet coherence
+极值分析,方法,extreme value analysis|generalized extreme value|GEV|return period|frequency analysis|重现期|频率分析
+分位数映射,方法,quantile mapping|quantile delta mapping|QDM
+方差分解,方法,variance decomposition|ANOVA|variance partitioning
+指纹法归因,方法,optimal fingerprinting|attribution analysis|最优指纹
+效率系数,方法,Nash-Sutcliffe efficiency|NSE|Kling-Gupta efficiency|KGE|纳什效率系数
+误差指标,方法,root mean square error|RMSE|mean absolute error|MAE|均方根误差
+交叉验证,方法,cross-validation|cross validation|k-fold|leave-one-out|留一法
+显著性检验,方法,significance test|statistical significance|t-test|p-value|显著性
+空间插值,方法,interpolation|kriging|spatial interpolation|inverse distance weighting|IDW|克里金
+高程依赖,方法,elevation dependence|precipitation-elevation relationship|elevation gradient|高程梯度
+干旱指数,方法,standardized precipitation index|SPI|SPEI|standardized precipitation evapotranspiration index|PDSI|标准化降水指数|帕尔默干旱指数
+水文特征指标,方法,hydrological signature|hydrologic signatures|flow duration curve|FDC|流量历时曲线
+信号出现时间,方法,time of emergence|signal-to-noise ratio|ToE|信噪比
+贝叶斯模型平均,方法,Bayesian model averaging|BMA
+涌现约束,方法,emergent constraint|emergent constraints

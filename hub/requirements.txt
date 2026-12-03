@@ -1,0 +1,7 @@
+# HydroSpeak Hub 运行依赖（Python 3.10 及以上）
+fastapi>=0.110
+uvicorn>=0.27
+pymupdf>=1.24
+# 测试和打包
+httpx>=0.26
+pytest>=8

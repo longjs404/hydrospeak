@@ -1,0 +1,51 @@
+term,kind,aliases
+降水,主题,precipitation|rainfall|降雨
+降雪,主题,snowfall|solid precipitation|固态降水
+降水相态,主题,precipitation phase|snowfall fraction|snow fraction|rain-snow partitioning|雨雪比|雨雪分离
+极端降水,主题,extreme precipitation|precipitation extremes|heavy rainfall|heavy precipitation|暴雨|强降水
+对流降水,主题,convective precipitation|convective rainfall|对流性降水
+对流,主题,convection|convective|deep convection|深对流
+层状降水,主题,stratiform precipitation|stratiform rainfall
+地形降水,主题,orographic precipitation|orographic rainfall|orographic enhancement|orographic amplification|地形雨|地形抬升
+山区降水,主题,mountain precipitation|mountainous precipitation|山地降水
+局地降水,主题,local precipitation|locally generated precipitation|局地对流
+降水再循环,主题,precipitation recycling|moisture recycling|recycling ratio|水汽再循环
+降水日变化,主题,diurnal cycle|diurnal variation|日变化
+降水效率,主题,precipitation efficiency
+降水梯度,主题,precipitation gradient|altitudinal precipitation gradient|precipitation lapse rate|降水垂直梯度
+降水变率,主题,precipitation variability|rainfall variability
+水汽输送,主题,moisture transport|water vapor transport|water vapour transport|integrated vapor transport|IVT|整层水汽输送|水汽辐合|moisture convergence
+水汽来源,主题,moisture source|moisture sources|水汽源
+水汽通量,主题,moisture flux|water vapor flux|water vapour flux
+可降水量,主题,precipitable water|total column water vapor|TCWV|整层水汽|integrated water vapor|IWV
+大气河,主题,atmospheric river|atmospheric rivers|大气河流|AR
+中尺度对流系统,主题,mesoscale convective system|mesoscale convective systems|MCS|MCSs
+雷暴,主题,thunderstorm|thunderstorms
+冰雹,主题,hail|hailstorm
+锋面,主题,frontal system|cold front|warm front|frontal precipitation|锋面降水
+温带气旋,主题,extratropical cyclone|extratropical cyclones|midlatitude cyclone
+热带气旋,主题,tropical cyclone|typhoon|hurricane|台风|气旋
+急流,主题,jet stream|westerly jet|subtropical jet|副热带急流|西风急流
+低空急流,主题,low-level jet|LLJ
+山谷风,主题,mountain-valley breeze|valley wind|mountain breeze|upslope flow|上坡风|山谷风环流
+海陆风,主题,sea breeze|land-sea breeze
+边界层,主题,boundary layer|planetary boundary layer|PBL|大气边界层
+大气稳定度,主题,atmospheric stability|static stability|稳定度
+相对湿度,主题,relative humidity|RH
+湿静能,主题,moist static energy|MSE
+对流有效位能,主题,convective available potential energy|CAPE
+对流抑制,主题,convective inhibition|CIN
+垂直运动,主题,vertical velocity|vertical motion|updraft|上升运动
+风切变,主题,wind shear|vertical wind shear
+云,对象,cloud|clouds|云量|cloud cover|cloud fraction
+云微物理,主题,cloud microphysics|microphysics
+气溶胶,主题,aerosol|aerosols
+黑碳,主题,black carbon|BC
+辐射,主题,radiation|shortwave radiation|longwave radiation|solar radiation|短波辐射|长波辐射
+反照率,主题,albedo|surface albedo
+感热通量,主题,sensible heat flux|sensible heat|感热
+潜热通量,主题,latent heat flux|latent heat|潜热
+气温,主题,air temperature|near-surface temperature|surface air temperature|地表气温|气温变化
+湿球温度,主题,wet-bulb temperature|wet bulb temperature
+饱和水汽压差,主题,vapor pressure deficit|vapour pressure deficit|VPD
+风速,主题,wind speed|near-surface wind

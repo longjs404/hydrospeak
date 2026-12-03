@@ -1,0 +1,137 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../../app_state.dart';
+import '../../core/content.dart';
+import '../common.dart';
+import 'practice_page.dart';
+import 'roleplay_page.dart';
+
+class SpeakPage extends StatelessWidget {
+  const SpeakPage({super.key});
+
+  static IconData _icon(String name) => switch (name) {
+        'work' => Icons.work_outline,
+        'present' => Icons.co_present_outlined,
+        'coffee' => Icons.local_cafe_outlined,
+        'groups' => Icons.groups_outlined,
+        'home' => Icons.home_outlined,
+        _ => Icons.chat_outlined,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.watch<AppState>();
+    final sessions = app.study.sessions(limit: 5);
+    final sentenceCards = app.study.allCards(kind: 'sentence', limit: 50);
+    return Scaffold(
+      appBar: AppBar(title: const Text('口语')),
+      body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
+        if (app.settings.quietMode)
+          const Card(child: ListTile(leading: Icon(Icons.volume_off), title: Text('安静模式已开：对话可以打字回复，跟读只听不录'))),
+        const SectionTitle('情景对话'),
+        for (final g in app.content.groups)
+          Card(
+            child: ExpansionTile(
+              leading: Icon(_icon(g.icon)),
+              title: Text(g.title),
+              subtitle: Text(g.desc),
+              initiallyExpanded: g.id == 'interview',
+              children: [
+                for (final s in app.content.inGroup(g.id))
+                  ListTile(
+                    title: Text(s.title),
+                    subtitle: Text(s.desc, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => RoleplayPage(scenario: s))),
+                  ),
+              ],
+            ),
+          ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.edit_note),
+            title: const Text('自定义情境预演'),
+            subtitle: const Text('明天要和 PI 谈事、给房东打电话？描述一下，马上练一遍'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => _custom(context),
+          ),
+        ),
+        const SectionTitle('发音与跟读'),
+        for (final d in app.content.drills)
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.graphic_eq),
+              title: Text(d.title),
+              subtitle: Text(d.desc, maxLines: 2, overflow: TextOverflow.ellipsis),
+              trailing: Text('${d.items.length}'),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DrillSectionPage(d))),
+            ),
+          ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.bookmark_outline),
+            title: const Text('跟读我收藏的句子'),
+            subtitle: Text(sentenceCards.isEmpty ? '精读时收藏的整句会出现在这里' : '${sentenceCards.length} 句'),
+            enabled: sentenceCards.isNotEmpty,
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => PracticePage(
+                    title: '跟读收藏句', items: sentenceCards.map(PracticeItem.fromCard).toList(), kind: 'shadow'))),
+          ),
+        ),
+        if (sessions.isNotEmpty) ...[
+          const SectionTitle('最近的对话'),
+          for (final s in sessions)
+            Card(
+              child: ListTile(
+                title: Text(s['title'] as String),
+                subtitle: Text(s['summary'] as String, maxLines: 2, overflow: TextOverflow.ellipsis),
+                trailing: Text(_score(s['data'] as String)),
+              ),
+            ),
+        ],
+      ]),
+    );
+  }
+
+  static String _score(String data) {
+    final m = RegExp(r'"score":\s*(\d+)').firstMatch(data);
+    return m == null ? '' : '${m.group(1)} 分';
+  }
+
+  Future<void> _custom(BuildContext context) async {
+    final ctrl = TextEditingController();
+    var male = false;
+    final text = await showDialog<String>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setS) => AlertDialog(
+          title: const Text('描述你要预演的情境'),
+          content: SizedBox(
+            width: 480,
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              TextField(
+                controller: ctrl,
+                maxLines: 4,
+                autofocus: true,
+                decoration: const InputDecoration(
+                    hintText: '例如：明天要和导师讨论能不能把论文投到 Nature Water，他可能担心数据不够；我想说服他'),
+              ),
+              SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('对方用男声'),
+                  value: male,
+                  onChanged: (v) => setS(() => male = v)),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('取消')),
+            FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text.trim()), child: const Text('开始')),
+          ],
+        ),
+      ),
+    );
+    if (text == null || text.isEmpty || !context.mounted) return;
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => RoleplayPage(scenario: Scenario.custom(text, male: male))));
+  }
+}

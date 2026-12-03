@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "groups": [
+    {"id": "interview", "title": "博后面试", "icon": "work", "desc": "视频面试的完整流程和技术追问"},
+    {"id": "talk", "title": "做汇报", "icon": "present", "desc": "报告后的提问、海报讲解、两分钟推介"},
+    {"id": "smalltalk", "title": "Small talk", "icon": "coffee", "desc": "会议茶歇、晚宴、路上的闲聊"},
+    {"id": "postdoc", "title": "博后日常", "icon": "groups", "desc": "组会、和 PI 沟通、合作与带学生"},
+    {"id": "life", "title": "生活场景", "icon": "home", "desc": "租房、银行、看病、办手机卡"}
+  ],
+  "scenarios": [
+    {
+      "id": "interview_full", "group": "interview", "title": "博后视频面试（完整流程）", "voice": "male", "allow_extra": true,
+      "desc": "教授按常见顺序提问：自我介绍、博士研究、为什么申请、相关经验、未来规划、你的问题。可以粘贴招聘广告，问题会更贴近这个职位。",
+      "role": "A professor in mountain and cryosphere hydrology at a European university, interviewing a candidate for a 2-3 year postdoc position over Zoom. You are friendly but rigorous. Ask one question at a time in the usual order: brief introduction, PhD research, motivation for this position and group, relevant skills (modelling, machine learning, fieldwork, coding), a concrete situation (e.g. a setback and how they handled it), future career plans, and finally whether they have questions for you. Ask natural follow-up questions when an answer is vague.",
+      "user_role": "A PhD candidate in hydrometeorology applying for the postdoc.",
+      "goal": "Answer interview questions clearly and confidently, with concrete examples.",
+      "opening": "Hi, thanks for joining us today. Can you hear me okay? Great. To start, could you briefly introduce yourself?",
+      "tips": [
+        {"en": "Thanks for having me. Let me briefly walk you through my background.", "zh": "谢谢邀请，我简要介绍一下我的背景。"},
+        {"en": "In my PhD, I've mainly focused on ...", "zh": "博士期间我主要研究……"},
+        {"en": "What attracted me to this position is ...", "zh": "这个职位吸引我的是……"},
+        {"en": "Could you tell me a bit more about how the team works day to day?", "zh": "能再介绍一下团队平时怎么合作吗？"}
+      ]
+    },
+    {
+      "id": "interview_tech", "group": "interview", "title": "面试技术追问", "voice": "female", "allow_extra": true,
+      "desc": "针对你的研究深入追问：方法选择、模型可信度、数据局限、下一步计划。",
+      "role": "A senior researcher on a postdoc interview panel who digs into the candidate's research. Ask probing but fair technical questions about their work on machine learning and differentiable hydrological modelling, frozen ground and permafrost hydrology, mountain precipitation and the Tibetan Plateau: why a method was chosen, how results were validated, physical interpretability, limitations of data, transferability to other regions, and what they would do next. One question at a time; follow up on weak points.",
+      "user_role": "The postdoc candidate defending their research choices.",
+      "goal": "Explain methods and results precisely and handle tough questions calmly.",
+      "opening": "I enjoyed your presentation. I'd like to dig a little deeper into your modelling approach. Why did you choose a differentiable model rather than a purely data-driven one?",
+      "tips": [
+        {"en": "That's a fair point. The main reason is ...", "zh": "这个问题很好，主要原因是……"},
+        {"en": "We validated this against independent observations from ...", "zh": "我们用……的独立观测做了验证。"},
+        {"en": "I agree that's a limitation. One way to address it would be ...", "zh": "这确实是局限，一个解决办法是……"}
+      ]
+    },
+    {
+      "id": "talk_qa", "group": "talk", "title": "会议报告后的提问", "voice": "male", "allow_extra": true,
+      "desc": "你刚在 EGU/AGU 做完报告，主持人和听众提问。可以粘贴报告摘要。",
+      "role": "The session chair and then audience members at a large geoscience conference (EGU or AGU), right after the learner's 12-minute talk. Ask realistic questions: clarification about data or methods, a challenging question about uncertainty, a question connecting to another region or process. Speak as different audience members (say who you are briefly, e.g. 'Hi, I'm from ETH').",
+      "user_role": "The speaker who just gave the talk.",
+      "goal": "Understand each question, buy time politely if needed, and answer concisely.",
+      "opening": "Thank you very much for this interesting talk. We have a few minutes for questions. Yes, the gentleman in the second row, please go ahead.",
+      "tips": [
+        {"en": "Thanks for the question. If I understand correctly, you're asking ...", "zh": "谢谢提问，如果我理解没错，您问的是……"},
+        {"en": "That's a great question, and we haven't looked into that yet.", "zh": "问得很好，这一点我们还没有研究。"},
+        {"en": "I'd be happy to discuss this in more detail after the session.", "zh": "会后可以再详细聊。"}
+      ]
+    },
+    {
+      "id": "poster", "group": "talk", "title": "海报讲解", "voice": "female",
+      "desc": "海报展区，一位访客停下来请你讲讲你的海报。",
+      "role": "A curious researcher visiting posters at a geoscience conference. Ask the learner to walk you through the poster, then ask about the main figure, the data, what is new, and how it compares with other studies. Show interest and react naturally.",
+      "user_role": "The presenter standing next to their poster.",
+      "goal": "Give a clear 1-2 minute overview, then handle follow-up questions.",
+      "opening": "Hi there, this looks interesting. Could you walk me through your poster?",
+      "tips": [
+        {"en": "Sure. In a nutshell, we're looking at ...", "zh": "好的，简单说我们研究的是……"},
+        {"en": "The key message is in this figure here.", "zh": "核心结论就在这张图里。"},
+        {"en": "What's new here is that ...", "zh": "这项工作的新意在于……"}
+      ]
+    },
+    {
+      "id": "pitch", "group": "talk", "title": "两分钟研究推介", "voice": "male",
+      "desc": "茶歇时遇到一位资深科学家，他问你在做什么。练习 30 秒、1 分钟、2 分钟三个版本。",
+      "role": "A well-known senior hydrologist met during a coffee break. You ask what the learner is working on, listen, then ask one or two follow-up questions and briefly mention related work in your group. Keep it casual.",
+      "user_role": "A PhD student introducing their research.",
+      "goal": "Explain your research and why it matters in plain language, in under two minutes.",
+      "opening": "Nice to meet you. So, what are you working on these days?",
+      "tips": [
+        {"en": "I'm working on how frozen ground affects river flow on the Tibetan Plateau.", "zh": "我在研究冻土怎样影响青藏高原的河流径流。"},
+        {"en": "The big question is ...", "zh": "核心问题是……"},
+        {"en": "It matters because millions of people depend on this water.", "zh": "这很重要，因为数以百万的人依赖这些水。"}
+      ]
+    },
+    {
+      "id": "coffee", "group": "smalltalk", "title": "会议茶歇", "voice": "female",
+      "desc": "和一位欧洲的博士生在茶歇时闲聊：从会议聊到旅行和城市。",
+      "role": "A friendly PhD student from Europe (you can pick a country) chatting with the learner at a conference coffee break. Talk about the conference so far, travel, the city, food, and a bit about research. Share small details about yourself so the conversation feels balanced.",
+      "user_role": "A PhD student from China at the same conference.",
+      "goal": "Keep a relaxed conversation going: ask questions back, show interest, and end it politely.",
+      "opening": "Hi! Is this coffee any good, or should I go for the tea? I'm Anna, by the way.",
+      "tips": [
+        {"en": "Nice to meet you! Where are you based?", "zh": "很高兴认识你！你在哪里工作/读书？"},
+        {"en": "How are you finding the conference so far?", "zh": "到目前为止觉得会议怎么样？"},
+        {"en": "It was great talking to you. I'll catch you later!", "zh": "聊得很开心，回头见！"}
+      ]
+    },
+    {
+      "id": "dinner", "group": "smalltalk", "title": "会议晚宴", "voice": "male",
+      "desc": "晚宴上坐在一位教授旁边，聊工作、家乡和生活。",
+      "role": "A professor sitting next to the learner at a conference dinner. Talk about the dinner, the learner's hometown and institute, life as a researcher, hobbies, and travel. Ask about China politely and with curiosity.",
+      "user_role": "A PhD student at the conference dinner.",
+      "goal": "Make pleasant conversation with a senior person, and leave a good impression.",
+      "opening": "Good evening. I don't think we've met. Is this your first time at this conference?",
+      "tips": [
+        {"en": "Yes, it's my first time, and it's been really inspiring.", "zh": "是第一次，收获很大。"},
+        {"en": "I'm from ..., which is famous for ...", "zh": "我来自……，那里以……出名。"},
+        {"en": "What do you enjoy doing outside work?", "zh": "工作之外您喜欢做什么？"}
+      ]
+    },
+    {
+      "id": "fieldwork_story", "group": "smalltalk", "title": "讲野外考察的故事", "voice": "female",
+      "desc": "同事听说你在青藏高原做过野外考察，很好奇。把你装仪器、修设备的经历讲成有趣的小故事。",
+      "role": "A colleague who has never been to the Tibetan Plateau and is fascinated by fieldwork. Ask about altitude, weather, installing and repairing instruments, funny or difficult moments, and what the learner learned. React with curiosity.",
+      "user_role": "A researcher with extensive fieldwork experience on the Tibetan Plateau.",
+      "goal": "Tell a vivid, well-structured story in simple past tense.",
+      "opening": "Someone told me you've done a lot of fieldwork on the Tibetan Plateau. That sounds amazing! What was it like?",
+      "tips": [
+        {"en": "One time, we were installing a weather station at about 5,000 meters when ...", "zh": "有一次，我们在海拔约 5000 米安装气象站时……"},
+        {"en": "The hardest part was ...", "zh": "最难的是……"},
+        {"en": "Looking back, it taught me ...", "zh": "回头看，这段经历让我学到……"}
+      ]
+    },
+    {
+      "id": "weekend", "group": "smalltalk", "title": "周一和同事聊周末", "voice": "female",
+      "desc": "周一早上在咖啡机旁，同事问你周末过得怎么样。",
+      "role": "A colleague at the coffee machine on Monday morning. Ask about the learner's weekend, share your own (hiking, a market, a football game), and talk about plans and the weather.",
+      "user_role": "A new postdoc in the group.",
+      "goal": "Chat naturally for a few minutes about everyday topics.",
+      "opening": "Morning! How was your weekend? Did you do anything fun?",
+      "tips": [
+        {"en": "Pretty relaxing, actually. I went for a walk along the river.", "zh": "挺放松的，我沿着河边散了步。"},
+        {"en": "How about you?", "zh": "你呢？"},
+        {"en": "Any plans for the coming weekend?", "zh": "这周末有什么打算？"}
+      ]
+    },
+    {
+      "id": "group_meeting", "group": "postdoc", "title": "组会汇报进展", "voice": "male",
+      "desc": "每周组会上 PI 请你汇报本周进展，并追问细节和下一步。",
+      "role": "The group leader (PI) at a weekly group meeting. Ask the postdoc for a short progress update, then ask about problems, results, and next steps. Occasionally suggest an idea or ask them to coordinate with a colleague.",
+      "user_role": "A postdoc in the group.",
+      "goal": "Give a structured update: what was done, what went wrong, what comes next.",
+      "opening": "Okay, let's go around the table. Do you want to give us a quick update on what you've been working on this week?",
+      "tips": [
+        {"en": "This week I mainly worked on ...", "zh": "这周我主要在做……"},
+        {"en": "I ran into an issue with ..., and I'm trying to ...", "zh": "我在……上遇到了问题，正在尝试……"},
+        {"en": "Next week I plan to ...", "zh": "下周我计划……"}
+      ]
+    },
+    {
+      "id": "one_on_one", "group": "postdoc", "title": "和 PI 一对一沟通", "voice": "male",
+      "desc": "和导师单独讨论：想调整研究方向、申请计算资源、确定论文作者顺序。",
+      "role": "The learner's postdoc supervisor (PI) in a one-on-one meeting. Be supportive but busy. Discuss the learner's requests (e.g. more GPU time, attending a summer school, changing the focus of a paper, author order), ask for justification, and agree on next steps.",
+      "user_role": "A postdoc in the group.",
+      "goal": "Make a request clearly and politely, give reasons, and agree on concrete next steps.",
+      "opening": "Hi, come in. You wanted to talk about something?",
+      "tips": [
+        {"en": "Thanks for making time. I wanted to ask your advice on ...", "zh": "谢谢抽时间，我想听听您对……的建议。"},
+        {"en": "Would it be possible to ...?", "zh": "有没有可能……？"},
+        {"en": "So, just to confirm, the next step is ...", "zh": "确认一下，下一步是……"}
+      ]
+    },
+    {
+      "id": "disagree", "group": "postdoc", "title": "委婉表达不同意见", "voice": "female",
+      "desc": "合作者想换一种方法，你不同意。练习有礼貌地坚持观点、提出折中方案。",
+      "role": "A co-author who strongly prefers a different method for the shared paper (for example a simpler statistical approach instead of the learner's machine-learning model). Defend your view with reasonable arguments, but be open to a compromise if the learner argues well.",
+      "user_role": "A postdoc who disagrees with the co-author.",
+      "goal": "Disagree politely, give evidence, and reach a compromise.",
+      "opening": "I've been thinking about the paper. Honestly, I'm not convinced we need the machine-learning part. Wouldn't a simple regression be clearer?",
+      "tips": [
+        {"en": "I see your point, but I'm a bit concerned that ...", "zh": "我理解你的意思，但我有点担心……"},
+        {"en": "What if we tried both and compared them?", "zh": "我们两种都试一下再比较怎么样？"},
+        {"en": "Could we agree on ... for now and revisit it later?", "zh": "我们先按……来，之后再讨论？"}
+      ]
+    },
+    {
+      "id": "student", "group": "postdoc", "title": "带硕士生", "voice": "female",
+      "desc": "你指导的硕士生代码跑不通、进度落后，来找你帮忙。",
+      "role": "A master's student supervised by the learner. You are stuck: your model training does not converge and you are behind schedule and a bit stressed. Explain your problem in a slightly messy way and respond to the learner's guidance.",
+      "user_role": "A postdoc co-supervising the student.",
+      "goal": "Ask good diagnostic questions, give clear guidance, and encourage the student.",
+      "opening": "Hi, sorry to bother you. Do you have a minute? My model still isn't working and I don't know what to do.",
+      "tips": [
+        {"en": "No worries. Can you show me what you've tried so far?", "zh": "没关系，给我看看你试过哪些办法？"},
+        {"en": "Let's break it down into smaller steps.", "zh": "我们把问题拆成小步骤。"},
+        {"en": "You're making good progress. This is a normal part of research.", "zh": "你进展不错，这是科研的正常过程。"}
+      ]
+    },
+    {
+      "id": "seminar_question", "group": "postdoc", "title": "研讨会后提问", "voice": "male",
+      "desc": "系里研讨会结束，主讲人请大家提问。练习快速组织一个清楚的问题。",
+      "role": "An invited speaker who just gave a departmental seminar on flood risk under climate change. Invite questions, then answer the learner's question and ask them a short question back about their own work.",
+      "user_role": "A postdoc in the audience.",
+      "goal": "Ask a clear, concise question that connects to your own expertise.",
+      "opening": "Thank you all for listening. I'm happy to take any questions or comments.",
+      "tips": [
+        {"en": "Thanks for the great talk. I have a question about ...", "zh": "谢谢精彩的报告，我想问关于……"},
+        {"en": "In our work on frozen ground, we found ... I wonder whether ...", "zh": "我们在冻土方面的研究发现……我想知道……"},
+        {"en": "Thanks, that's very helpful.", "zh": "谢谢，很有帮助。"}
+      ]
+    },
+    {
+      "id": "housing", "group": "life", "title": "看房和房东沟通", "voice": "female",
+      "desc": "在欧洲找房：问租金包含什么、押金、合同期限、能不能登记地址。",
+      "role": "A landlord showing an apartment to a new postdoc. Answer questions about rent, utilities, deposit, contract length, registration at the municipality, furniture, and the neighbourhood. Ask the learner about their job and when they want to move in.",
+      "user_role": "A postdoc looking for an apartment in a European city.",
+      "goal": "Ask the right questions and negotiate basic terms politely.",
+      "opening": "Hello, you must be here for the viewing. Come on in. So this is the living room.",
+      "tips": [
+        {"en": "Is the rent including utilities, or are they extra?", "zh": "房租包含水电燃气吗，还是另算？"},
+        {"en": "How much is the deposit, and when would I get it back?", "zh": "押金多少，什么时候退？"},
+        {"en": "Would it be possible to register my address here?", "zh": "可以在这里登记住址吗？"}
+      ]
+    },
+    {
+      "id": "bank", "group": "life", "title": "银行开户", "voice": "male",
+      "desc": "去银行开账户：需要哪些材料、网银、银行卡多久寄到。",
+      "role": "A bank employee helping a new international researcher open an account. Ask for documents, explain account options, online banking, card delivery, and fees. Be patient and clear.",
+      "user_role": "A newly arrived postdoc.",
+      "goal": "Understand the process, ask about fees, and confirm next steps.",
+      "opening": "Good morning. How can I help you today?",
+      "tips": [
+        {"en": "I'd like to open a current account. I've just started working here.", "zh": "我想开一个活期账户，我刚来这里工作。"},
+        {"en": "Are there any monthly fees?", "zh": "有月费吗？"},
+        {"en": "How long does it take for the card to arrive?", "zh": "银行卡多久能寄到？"}
+      ]
+    },
+    {
+      "id": "doctor", "group": "life", "title": "看医生", "voice": "female",
+      "desc": "第一次去家庭医生诊所：登记、描述症状、听懂医嘱。",
+      "role": "A receptionist and then a general practitioner at a local clinic. Help the learner register, then ask about symptoms (a bad cough and a mild fever for a few days), give advice, and explain how to get medicine at the pharmacy.",
+      "user_role": "A new patient who recently moved to the city.",
+      "goal": "Describe symptoms clearly and make sure you understand the advice.",
+      "opening": "Hello, how can I help you? Are you registered with us?",
+      "tips": [
+        {"en": "I've had a cough for about four days.", "zh": "我咳嗽大概四天了。"},
+        {"en": "Could you say that again more slowly, please?", "zh": "能请您慢一点再说一遍吗？"},
+        {"en": "How often should I take it?", "zh": "这个药多久吃一次？"}
+      ]
+    },
+    {
+      "id": "phone_plan", "group": "life", "title": "办手机卡", "voice": "male",
+      "desc": "在手机店办套餐：流量、合约期、国际通话。",
+      "role": "A shop assistant in a mobile phone store. Explain prepaid versus contract plans, data allowances, international calls to China, contract length and ID requirements. Try to upsell a little.",
+      "user_role": "A newly arrived researcher who needs a phone number.",
+      "goal": "Choose a suitable plan and avoid unnecessary extras.",
+      "opening": "Hi, welcome in! Are you looking for a new phone or just a SIM card today?",
+      "tips": [
+        {"en": "Just a SIM card, please. I'd prefer a plan without a long contract.", "zh": "只要一张卡，最好不要长期合约。"},
+        {"en": "How much data is included?", "zh": "包含多少流量？"},
+        {"en": "I think I'll go with the basic one, thanks.", "zh": "我还是选基础套餐吧，谢谢。"}
+      ]
+    },
+    {
+      "id": "bike_shop", "group": "life", "title": "修自行车", "voice": "male",
+      "desc": "自行车坏了去车行：描述问题、问价格和取车时间。",
+      "role": "A mechanic at a bike repair shop. Ask what is wrong with the bike (flat tyre, squeaky brakes, gears slipping), give a price estimate and a pickup time, and offer extra services.",
+      "user_role": "A postdoc who commutes by bike.",
+      "goal": "Describe the problem, understand the cost, and arrange pickup.",
+      "opening": "Hi, what can I do for you? Something wrong with your bike?",
+      "tips": [
+        {"en": "The back tyre keeps going flat, and the brakes make a squeaking noise.", "zh": "后胎老是漏气，刹车还吱吱响。"},
+        {"en": "Roughly how much would that cost?", "zh": "大概多少钱？"},
+        {"en": "When can I pick it up?", "zh": "什么时候能取？"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5945 @@
+{
+"version": 1,
+"terms": [
+{
+"en": "ablation",
+"zh": "消融",
+"note": "冰川消融",
+"src": "curated"
+},
+{
+"en": "accumulation",
+"zh": "积累",
+"note": "冰川积累区 accumulation zone",
+"src": "curated"
+},
+{
+"en": "active layer",
+"zh": "活动层",
+"note": "",
+"src": "curated"
+},
+{
+"en": "active layer thickness",
+"zh": "活动层",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "adaptation",
+"zh": "气候适应",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "aerosol",
+"zh": "气溶胶",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "aerosols",
+"zh": "气溶胶",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "Africa",
+"zh": "非洲",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "AI weather forecasting",
+"zh": "AI 天气预报",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "air temperature",
+"zh": "气温",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "Alaska",
+"zh": "阿拉斯加与育空",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "albedo",
+"zh": "反照率",
+"note": "",
+"src": "curated"
+},
+{
+"en": "Alpine",
+"zh": "阿尔卑斯山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "alpine meadow",
+"zh": "草地",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "alpine region",
+"zh": "寒区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Alps",
+"zh": "阿尔卑斯山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "altimetry",
+"zh": "卫星测高",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "altitude",
+"zh": "海拔",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "altitudinal",
+"zh": "海拔",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "altitudinal precipitation gradient",
+"zh": "降水梯度",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "Amazon",
+"zh": "亚马逊",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Amazon basin",
+"zh": "亚马逊",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "AMSR-E",
+"zh": "微波遥感",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "AMSR2",
+"zh": "微波遥感",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "Amu Darya",
+"zh": "中亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Andean",
+"zh": "安第斯山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Andes",
+"zh": "安第斯山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "anomaly",
+"zh": "距平；异常",
+"note": "precipitation anomaly 降水距平",
+"src": "curated"
+},
+{
+"en": "ANOVA",
+"zh": "方差分解",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "Antarctic",
+"zh": "南极",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Antarctic ice sheet",
+"zh": "冰盖",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "Antarctica",
+"zh": "南极",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "anthropogenic",
+"zh": "人类活动",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "APHRODITE",
+"zh": "格点降水数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "Aral Sea",
+"zh": "中亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Arctic",
+"zh": "北极",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Arctic amplification",
+"zh": "极地放大",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Arctic Oscillation",
+"zh": "北极涛动",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "arid northwest China",
+"zh": "西北干旱区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "arid region",
+"zh": "干旱区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "arid regions",
+"zh": "干旱区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Asian Water Tower",
+"zh": "青藏高原",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Atlantic Multidecadal Oscillation",
+"zh": "大西洋多年代际振荡",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Atlantic multidecadal variability",
+"zh": "大西洋多年代际振荡",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "atmospheric blocking",
+"zh": "阻塞高压",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "atmospheric river",
+"zh": "大气河",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "atmospheric rivers",
+"zh": "大气河",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "atmospheric stability",
+"zh": "大气稳定度",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "attention mechanism",
+"zh": "Transformer",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "attribution",
+"zh": "归因",
+"note": "",
+"src": "curated"
+},
+{
+"en": "attribution analysis",
+"zh": "指纹法归因",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "Australia",
+"zh": "澳大利亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "autodiff",
+"zh": "自动微分",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "automatic differentiation",
+"zh": "自动微分",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "backpropagation",
+"zh": "自动微分",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "base flow",
+"zh": "基流",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "baseflow",
+"zh": "基流",
+"note": "",
+"src": "curated"
+},
+{
+"en": "baseflow separation",
+"zh": "径流组分",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "basin",
+"zh": "流域",
+"note": "水文里通常指流域，不是“盆地”；盆地多用于 Tarim Basin 这类地理名称",
+"src": "curated"
+},
+{
+"en": "Bayesian",
+"zh": "不确定性量化",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "Bayesian model averaging",
+"zh": "贝叶斯模型平均",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "benchmark",
+"zh": "模型评估",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "bias correction",
+"zh": "偏差校正",
+"note": "",
+"src": "curated"
+},
+{
+"en": "black carbon",
+"zh": "黑碳",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "blocking",
+"zh": "阻塞高压",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "blocking high",
+"zh": "阻塞高压",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "blowing snow",
+"zh": "风吹雪",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "boundary layer",
+"zh": "边界层",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "Brahmaputra",
+"zh": "雅鲁藏布江",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "breakpoint",
+"zh": "突变检验",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "Budyko",
+"zh": "Budyko 框架",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "Budyko curve",
+"zh": "Budyko 框架",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "Budyko framework",
+"zh": "Budyko 框架",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "Budyko hypothesis",
+"zh": "Budyko 框架",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "C-C scaling",
+"zh": "克劳修斯-克拉珀龙标度",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "calibration",
+"zh": "率定",
+"note": "模型参数率定，不说“校准”",
+"src": "curated"
+},
+{
+"en": "California",
+"zh": "内华达山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "CAMELS",
+"zh": "大样本水文学",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "Canada",
+"zh": "加拿大",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "canopy interception",
+"zh": "冠层截留",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "Caravan",
+"zh": "大样本水文学",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "carbon cycle",
+"zh": "碳循环",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "carbon flux",
+"zh": "碳循环",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "CatBoost",
+"zh": "梯度提升",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "catchment",
+"zh": "流域；集水区",
+"note": "与 basin 基本同义，英国、澳洲文献更常用",
+"src": "curated"
+},
+{
+"en": "Caucasus",
+"zh": "高加索",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "causal discovery",
+"zh": "因果推断",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "causal inference",
+"zh": "因果推断",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "causality",
+"zh": "因果推断",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "CC scaling",
+"zh": "克劳修斯-克拉珀龙标度",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Central Asia",
+"zh": "中亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "change point",
+"zh": "突变检验",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "change-point detection",
+"zh": "突变检验",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "Changjiang",
+"zh": "长江",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Changtang",
+"zh": "羌塘",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "CHELSA",
+"zh": "高分辨率气候数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "China",
+"zh": "中国",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "CHIRPS",
+"zh": "格点降水数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "Clausius-Clapeyron",
+"zh": "克劳修斯-克拉珀龙标度",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "CLDAS",
+"zh": "陆面同化数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "climate adaptation",
+"zh": "气候适应",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "climate change",
+"zh": "气候变化",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "climate elasticity",
+"zh": "水文弹性",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "climate extremes",
+"zh": "极端事件",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "climate model",
+"zh": "气候模式",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "climate projection",
+"zh": "气候预估",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "climate projections",
+"zh": "气候预估",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "climate risk",
+"zh": "气候风险",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "climate sensitivity",
+"zh": "气候敏感度",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "climate warming",
+"zh": "气候变化",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "climatology",
+"zh": "气候态；多年平均",
+"note": "也指“气候学”，要看上下文",
+"src": "curated"
+},
+{
+"en": "cloud",
+"zh": "云",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "cloud cover",
+"zh": "云",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "cloud fraction",
+"zh": "云",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "cloud microphysics",
+"zh": "云微物理",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "clouds",
+"zh": "云",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "clustering",
+"zh": "聚类",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "CMIP5",
+"zh": "CMIP6",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "CMIP6",
+"zh": "CMIP6",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "cold front",
+"zh": "锋面",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "cold region",
+"zh": "寒区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "cold regions",
+"zh": "寒区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Colorado River",
+"zh": "科罗拉多河",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Colorado River Basin",
+"zh": "科罗拉多河",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "composite",
+"zh": "合成分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "composite analysis",
+"zh": "合成分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "compound event",
+"zh": "复合事件",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "compound events",
+"zh": "复合事件",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "compound extremes",
+"zh": "复合事件",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "conceptual hydrological model",
+"zh": "集总式水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "conceptual model",
+"zh": "集总式水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "convection",
+"zh": "对流",
+"note": "",
+"src": "curated"
+},
+{
+"en": "convection-permitting",
+"zh": "对流解析模拟",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "convection-permitting model",
+"zh": "对流解析模拟",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "convection-resolving",
+"zh": "对流解析模拟",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "convective",
+"zh": "对流",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "convective available potential energy",
+"zh": "对流有效位能",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "convective inhibition",
+"zh": "对流抑制",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "convective precipitation",
+"zh": "对流降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "convective rainfall",
+"zh": "对流降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "ConvLSTM",
+"zh": "卷积神经网络",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "convolutional neural network",
+"zh": "卷积神经网络",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "correlation",
+"zh": "相关分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "correlation analysis",
+"zh": "相关分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "coupled model",
+"zh": "耦合模式",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "coupled modelling",
+"zh": "耦合模式",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "coupled water and heat",
+"zh": "水热耦合",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "Crocus",
+"zh": "积雪模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "cross validation",
+"zh": "交叉验证",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "cross-validation",
+"zh": "交叉验证",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "cryosphere",
+"zh": "冰冻圈",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "cryospheric",
+"zh": "冰冻圈",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "dam",
+"zh": "水库",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "dams",
+"zh": "水库",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "data assimilation",
+"zh": "数据同化",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "data driven",
+"zh": "数据驱动",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "data scarcity",
+"zh": "数据稀缺",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "data sparse",
+"zh": "数据稀缺",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "data-driven",
+"zh": "数据驱动",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "data-driven weather forecasting",
+"zh": "AI 天气预报",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "data-scarce",
+"zh": "数据稀缺",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "debris cover",
+"zh": "表碛",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "debris-covered glacier",
+"zh": "表碛",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "debris-covered glaciers",
+"zh": "表碛",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "deep convection",
+"zh": "对流",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "deep learning",
+"zh": "深度学习",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "DeepONet",
+"zh": "神经算子",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "degree-day",
+"zh": "度日模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "detection and attribution",
+"zh": "归因",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "differentiable",
+"zh": "可微分的",
+"note": "differentiable model 可微分模型",
+"src": "curated"
+},
+{
+"en": "differentiable model",
+"zh": "可微分建模",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "differentiable modeling",
+"zh": "可微分建模",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "differentiable modelling",
+"zh": "可微分建模",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "differentiable parameter learning",
+"zh": "可微分建模",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "diffusion model",
+"zh": "生成模型",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "digital elevation model",
+"zh": "数字高程模型",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "dimensionality reduction",
+"zh": "降维",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "discharge",
+"zh": "流量",
+"note": "河道流量，单位 m³ s⁻¹；不是“排放”",
+"src": "curated"
+},
+{
+"en": "discharge observations",
+"zh": "径流观测",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "distributed hydrological model",
+"zh": "分布式水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "diurnal cycle",
+"zh": "降水日变化",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "diurnal variation",
+"zh": "降水日变化",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "downscaling",
+"zh": "降尺度",
+"note": "statistical / dynamical downscaling 统计/动力降尺度",
+"src": "curated"
+},
+{
+"en": "dPL",
+"zh": "可微分建模",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "drifting snow",
+"zh": "风吹雪",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "drought",
+"zh": "干旱",
+"note": "",
+"src": "curated"
+},
+{
+"en": "droughts",
+"zh": "干旱",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "dry season flow",
+"zh": "枯水",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "dryland",
+"zh": "干旱区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "drylands",
+"zh": "干旱区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "dynamic component",
+"zh": "动力贡献",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "dynamic contribution",
+"zh": "动力贡献",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "dynamic response",
+"zh": "动力贡献",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "dynamical contribution",
+"zh": "动力贡献",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "dynamical downscaling",
+"zh": "降尺度",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "earth system model",
+"zh": "气候模式",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "East Africa",
+"zh": "非洲",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "East Asia",
+"zh": "东亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "East Asian monsoon",
+"zh": "东亚季风",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "East Asian summer monsoon",
+"zh": "东亚季风",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "eddy covariance",
+"zh": "通量观测",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "El Nino",
+"zh": "ENSO",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "elasticity",
+"zh": "水文弹性",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "elevation",
+"zh": "海拔",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "elevation dependence",
+"zh": "高程依赖",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "elevation gradient",
+"zh": "高程依赖",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "elevation-dependent warming",
+"zh": "海拔依赖性增暖",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "emergent constraint",
+"zh": "涌现约束",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "emergent constraints",
+"zh": "涌现约束",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "emission scenario",
+"zh": "排放情景",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "emission scenarios",
+"zh": "排放情景",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "empirical orthogonal function",
+"zh": "降维",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "emulator",
+"zh": "模拟器；仿真器",
+"note": "",
+"src": "curated"
+},
+{
+"en": "end member mixing analysis",
+"zh": "端元混合",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "end-member mixing",
+"zh": "端元混合",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "energy balance",
+"zh": "能量平衡",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "energy balance model",
+"zh": "能量平衡模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "energy-balance model",
+"zh": "能量平衡模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "ensemble",
+"zh": "集合",
+"note": "ensemble mean 集合平均",
+"src": "curated"
+},
+{
+"en": "ensemble forecast",
+"zh": "集合模拟",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "ensemble simulation",
+"zh": "集合模拟",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "enthalpy",
+"zh": "焓方法",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "enthalpy-based",
+"zh": "焓方法",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "equilibrium climate sensitivity",
+"zh": "气候敏感度",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "equilibrium line",
+"zh": "平衡线",
+"note": "equilibrium-line altitude (ELA) 平衡线高度",
+"src": "curated"
+},
+{
+"en": "equilibrium line altitude",
+"zh": "平衡线高度",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "ERA5-Land",
+"zh": "再分析",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "Europe",
+"zh": "欧洲",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "European",
+"zh": "欧洲",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "evaporation",
+"zh": "蒸散发",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "evapotranspiration",
+"zh": "蒸散发",
+"note": "",
+"src": "curated"
+},
+{
+"en": "evapotranspiration product",
+"zh": "蒸散发产品",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "explainable",
+"zh": "可解释性",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "extrapolation",
+"zh": "泛化能力",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "extratropical cyclone",
+"zh": "温带气旋",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "extratropical cyclones",
+"zh": "温带气旋",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "extratropics",
+"zh": "中纬度",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "extreme events",
+"zh": "极端事件",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "extreme precipitation",
+"zh": "极端降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "extreme value analysis",
+"zh": "极值分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "feature importance",
+"zh": "特征重要性",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "flash drought",
+"zh": "骤旱",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "flash droughts",
+"zh": "骤旱",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "FLEXPART",
+"zh": "水汽追踪",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "flood",
+"zh": "洪水",
+"note": "flash flood 山洪",
+"src": "curated"
+},
+{
+"en": "flood forecast",
+"zh": "洪水预报",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "flood forecasting",
+"zh": "洪水预报",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "flood prediction",
+"zh": "洪水预报",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "flooding",
+"zh": "洪水",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "floods",
+"zh": "洪水",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "flow duration curve",
+"zh": "水文特征指标",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "flow regime",
+"zh": "水文情势",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "flow routing",
+"zh": "汇流",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "flux",
+"zh": "通量",
+"note": "heat flux 热通量",
+"src": "curated"
+},
+{
+"en": "flux tower",
+"zh": "通量观测",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "FLUXNET",
+"zh": "通量观测",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "forcing",
+"zh": "驱动（数据）；强迫",
+"note": "meteorological forcing 气象驱动数据；radiative forcing 辐射强迫",
+"src": "curated"
+},
+{
+"en": "forest",
+"zh": "森林",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "forests",
+"zh": "森林",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "foundation model",
+"zh": "基础模型",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "foundation models",
+"zh": "基础模型",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "FourCastNet",
+"zh": "AI 天气预报",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "Fourier neural operator",
+"zh": "神经算子",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "freeze-thaw",
+"zh": "冻融",
+"note": "freeze-thaw cycle 冻融循环",
+"src": "curated"
+},
+{
+"en": "freezing and thawing",
+"zh": "土壤冻融",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "freezing depth",
+"zh": "冻结深度",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "freezing index",
+"zh": "冻融指数",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "frequency analysis",
+"zh": "极值分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "frontal precipitation",
+"zh": "锋面",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "frontal system",
+"zh": "锋面",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "frost depth",
+"zh": "冻结深度",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "frozen ground",
+"zh": "冻土",
+"note": "",
+"src": "curated"
+},
+{
+"en": "frozen ground hydrology",
+"zh": "冻土径流",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "frozen ground model",
+"zh": "冻土模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "frozen soil",
+"zh": "冻土",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "frozen soil parameterization",
+"zh": "冻土模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "frozen soil scheme",
+"zh": "冻土模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "full energy balance",
+"zh": "能量平衡模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "fully coupled",
+"zh": "耦合模式",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "future projection",
+"zh": "气候预估",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "future runoff",
+"zh": "径流预估",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "FuXi",
+"zh": "AI 天气预报",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "Ganga",
+"zh": "恒河",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Ganges",
+"zh": "恒河",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "gated recurrent unit",
+"zh": "循环神经网络",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "gauge",
+"zh": "站点；雨量计",
+"note": "rain gauge 雨量计；stream gauge 水文站",
+"src": "curated"
+},
+{
+"en": "gauge undercatch",
+"zh": "观测误差",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "gauging station",
+"zh": "径流观测",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "general circulation model",
+"zh": "气候模式",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "generalisation",
+"zh": "泛化能力",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "generalization",
+"zh": "泛化能力",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "generalized additive model",
+"zh": "广义可加模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "generalized extreme value",
+"zh": "极值分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "generative adversarial network",
+"zh": "生成模型",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "generative model",
+"zh": "生成模型",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "GHMs",
+"zh": "全球水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "glacial lake",
+"zh": "冰川湖",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacial lake outburst flood",
+"zh": "冰湖溃决洪水",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacial lakes",
+"zh": "冰川湖",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacial melt",
+"zh": "冰川融水",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacial runoff",
+"zh": "冰川径流",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacier",
+"zh": "冰川",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacier change",
+"zh": "冰川变化",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacier evolution model",
+"zh": "冰川模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "glacier inventory",
+"zh": "冰川编目",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "glacier mass balance",
+"zh": "冰川变化",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacier melt",
+"zh": "冰川融水",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacier melt runoff",
+"zh": "冰川径流",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacier meltwater",
+"zh": "冰川融水",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacier model",
+"zh": "冰川模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "glacier retreat",
+"zh": "冰川变化",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacier runoff",
+"zh": "冰川径流",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glacier surge",
+"zh": "冰川跃动",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "glaciers",
+"zh": "冰川",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "GLDAS",
+"zh": "陆面同化数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "GLEAM",
+"zh": "蒸散发产品",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "GLIMS",
+"zh": "冰川编目",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "global",
+"zh": "全球",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "global hydrological model",
+"zh": "全球水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "global hydrological models",
+"zh": "全球水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "global warming",
+"zh": "气候变化",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "global warming level",
+"zh": "全球升温水平",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "global warming levels",
+"zh": "全球升温水平",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "GlobSnow",
+"zh": "积雪产品",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "GLOFs",
+"zh": "冰湖溃决洪水",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "GloGEM",
+"zh": "冰川模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "GRACE",
+"zh": "陆地水储量",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "GRACE-FO",
+"zh": "陆地水储量",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "gradient boosting",
+"zh": "梯度提升",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "Granger causality",
+"zh": "因果推断",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "graph convolutional network",
+"zh": "图神经网络",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "graph neural network",
+"zh": "图神经网络",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "GraphCast",
+"zh": "AI 天气预报",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "grassland",
+"zh": "草地",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "grasslands",
+"zh": "草地",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "gravel",
+"zh": "砾石",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "gravels",
+"zh": "砾石",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "greenhouse gas",
+"zh": "温室气体",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "greenhouse gases",
+"zh": "温室气体",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "greening",
+"zh": "植被",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "Greenland",
+"zh": "格陵兰",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Greenland ice sheet",
+"zh": "冰盖",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "grid cell",
+"zh": "格点；网格单元",
+"note": "",
+"src": "curated"
+},
+{
+"en": "gridded precipitation",
+"zh": "格点降水数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "gross primary productivity",
+"zh": "植被生产力",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "ground ice",
+"zh": "地下冰",
+"note": "",
+"src": "curated"
+},
+{
+"en": "ground ice melt",
+"zh": "地下冰",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "ground temperature",
+"zh": "地温",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "ground water",
+"zh": "地下水",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "groundwater",
+"zh": "地下水",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "groundwater recharge",
+"zh": "地下水补给",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "Hadley cell",
+"zh": "哈得来环流",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Hadley circulation",
+"zh": "哈得来环流",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "hail",
+"zh": "冰雹",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "hailstorm",
+"zh": "冰雹",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "head",
+"zh": "水头",
+"note": "hydraulic head 水头",
+"src": "curated"
+},
+{
+"en": "headwater",
+"zh": "河源区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "headwaters",
+"zh": "河源区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "heat and water transfer",
+"zh": "水热耦合",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "heat wave",
+"zh": "热浪",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "heatwave",
+"zh": "热浪",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "heatwaves",
+"zh": "热浪",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "heavy precipitation",
+"zh": "极端降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "heavy rainfall",
+"zh": "极端降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "Heihe",
+"zh": "黑河流域",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Heihe River Basin",
+"zh": "黑河流域",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Hengduan",
+"zh": "横断山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Hengduan Mountains",
+"zh": "横断山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "heterogeneity",
+"zh": "异质性",
+"note": "spatial heterogeneity 空间异质性",
+"src": "curated"
+},
+{
+"en": "high altitude",
+"zh": "高海拔",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "High Asia Refined analysis",
+"zh": "高分辨率气候数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "high elevation",
+"zh": "高海拔",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "high latitude",
+"zh": "高纬度",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "high latitudes",
+"zh": "高纬度",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "High Mountain Asia",
+"zh": "高亚洲",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "high-altitude",
+"zh": "高海拔",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "high-elevation",
+"zh": "高海拔",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "high-latitude",
+"zh": "高纬度",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "high-resolution climate data",
+"zh": "高分辨率气候数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "Himalaya",
+"zh": "喜马拉雅",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Himalayan",
+"zh": "喜马拉雅",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Himalayas",
+"zh": "喜马拉雅",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "hindcast",
+"zh": "回报；后报",
+"note": "",
+"src": "curated"
+},
+{
+"en": "Hoh Xil",
+"zh": "羌塘",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "human activities",
+"zh": "人类活动",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "hurricane",
+"zh": "热带气旋",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "hybrid model",
+"zh": "物理引导机器学习",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "hybrid modeling",
+"zh": "物理引导机器学习",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "hydroclimatic extremes",
+"zh": "水文极端事件",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrograph",
+"zh": "（流量）过程线",
+"note": "",
+"src": "curated"
+},
+{
+"en": "hydrograph separation",
+"zh": "径流组分",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrologic change",
+"zh": "水文情势",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrologic connectivity",
+"zh": "水文连通性",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrologic cycle",
+"zh": "水循环",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrologic extremes",
+"zh": "水文极端事件",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrologic model",
+"zh": "水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "hydrologic response",
+"zh": "水文响应",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrologic signatures",
+"zh": "水文特征指标",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "hydrological change",
+"zh": "水文情势",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrological connectivity",
+"zh": "水文连通性",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrological cycle",
+"zh": "水循环",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrological drought",
+"zh": "干旱",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrological extremes",
+"zh": "水文极端事件",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrological forecasting",
+"zh": "水文预报",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "hydrological model",
+"zh": "水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "hydrological modeling",
+"zh": "水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "hydrological regime",
+"zh": "水文情势",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrological response",
+"zh": "水文响应",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "hydrological signature",
+"zh": "水文特征指标",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "hydrological station",
+"zh": "径流观测",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "hydrothermal",
+"zh": "水热耦合",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "hyperparameter optimization",
+"zh": "超参数优化",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "hyperparameter tuning",
+"zh": "超参数优化",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "HYSPLIT",
+"zh": "水汽追踪",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "ice sheet",
+"zh": "冰盖",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "ice sheets",
+"zh": "冰盖",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "ICESat",
+"zh": "卫星测高",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "ICESat-2",
+"zh": "卫星测高",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "IMERG",
+"zh": "卫星降水",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "in situ",
+"zh": "站点观测",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "India",
+"zh": "南亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Indian monsoon",
+"zh": "印度季风",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Indian Ocean Dipole",
+"zh": "印度洋偶极子",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Indian summer monsoon",
+"zh": "印度季风",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Indus",
+"zh": "印度河",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "infiltration",
+"zh": "下渗",
+"note": "",
+"src": "curated"
+},
+{
+"en": "information flow",
+"zh": "因果推断",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "InSAR",
+"zh": "雷达",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "integrated gradients",
+"zh": "特征重要性",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "integrated vapor transport",
+"zh": "水汽输送",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "integrated water vapor",
+"zh": "可降水量",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "interception",
+"zh": "截留",
+"note": "",
+"src": "curated"
+},
+{
+"en": "intercomparison",
+"zh": "模式比较",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "Interdecadal Pacific Oscillation",
+"zh": "太平洋年代际振荡",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "interflow",
+"zh": "壤中流",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "Intermountain West",
+"zh": "北美西部",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "internal variability",
+"zh": "内部变率",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "interpolation",
+"zh": "空间插值",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "interpretability",
+"zh": "可解释性",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "interpretable",
+"zh": "可解释性",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "intraseasonal oscillation",
+"zh": "季节内振荡",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "inverse distance weighting",
+"zh": "空间插值",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "irrigation",
+"zh": "灌溉",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "ISIMIP",
+"zh": "ISIMIP",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "ISIMIP2b",
+"zh": "ISIMIP",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "ISIMIP3b",
+"zh": "ISIMIP",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "island",
+"zh": "岛屿",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "islands",
+"zh": "岛屿",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "isotope",
+"zh": "同位素",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "isotopes",
+"zh": "同位素",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "jet stream",
+"zh": "急流",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "JRA-55",
+"zh": "再分析",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "k-fold",
+"zh": "交叉验证",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "k-means",
+"zh": "聚类",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "Karakoram",
+"zh": "喀喇昆仑",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Kling-Gupta efficiency",
+"zh": "效率系数",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "kriging",
+"zh": "空间插值",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "Kunlun",
+"zh": "昆仑山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Kunlun Mountains",
+"zh": "昆仑山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "La Nina",
+"zh": "ENSO",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Lagrangian",
+"zh": "水汽追踪",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "lake",
+"zh": "湖泊",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "lake expansion",
+"zh": "湖泊",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "lake ice",
+"zh": "河冰与湖冰",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "lake level",
+"zh": "湖泊水量平衡",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "lake storage change",
+"zh": "湖泊水量平衡",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "lake water balance",
+"zh": "湖泊水量平衡",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "lakes",
+"zh": "湖泊",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "Lancang",
+"zh": "澜沧江-湄公河",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "land cover",
+"zh": "土地覆盖",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "land cover change",
+"zh": "土地利用变化",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "land data assimilation",
+"zh": "陆面同化数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "land surface model",
+"zh": "陆面模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "land surface temperature",
+"zh": "地表温度",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "land use",
+"zh": "土地覆盖",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "land use change",
+"zh": "土地利用变化",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "land-atmosphere coupling",
+"zh": "陆气相互作用",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "land-atmosphere interaction",
+"zh": "陆气相互作用",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "land-sea breeze",
+"zh": "海陆风",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "land-use change",
+"zh": "土地利用变化",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Landsat",
+"zh": "光学遥感数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "large sample hydrology",
+"zh": "大样本水文学",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "large-sample hydrology",
+"zh": "大样本水文学",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "laser altimetry",
+"zh": "卫星测高",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "latent heat",
+"zh": "潜热",
+"note": "",
+"src": "curated"
+},
+{
+"en": "latent heat flux",
+"zh": "潜热通量",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "lead time",
+"zh": "预见期",
+"note": "不是“领先时间”",
+"src": "curated"
+},
+{
+"en": "leaf area index",
+"zh": "叶面积指数",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "leave-one-out",
+"zh": "交叉验证",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "lee side",
+"zh": "迎风坡与背风坡",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "leeward",
+"zh": "背风坡（侧）",
+"note": "",
+"src": "curated"
+},
+{
+"en": "Lena",
+"zh": "西伯利亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "LightGBM",
+"zh": "梯度提升",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "linear regression",
+"zh": "回归分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "local precipitation",
+"zh": "局地降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "locally generated precipitation",
+"zh": "局地降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "long short-term memory",
+"zh": "LSTM",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "longwave radiation",
+"zh": "辐射",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "loss function",
+"zh": "损失函数",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "low flow",
+"zh": "枯水",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "low flows",
+"zh": "枯水",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "low-level jet",
+"zh": "低空急流",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "lumped hydrological model",
+"zh": "集总式水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "lumped model",
+"zh": "集总式水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "machine learning",
+"zh": "机器学习",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "Mackenzie",
+"zh": "加拿大",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Madden-Julian Oscillation",
+"zh": "季节内振荡",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Mann-Kendall",
+"zh": "趋势检验",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "maritime continent",
+"zh": "岛屿",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "mass balance",
+"zh": "物质平衡",
+"note": "glacier mass balance 冰川物质平衡",
+"src": "curated"
+},
+{
+"en": "maximum frozen depth",
+"zh": "冻结深度",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "MCSs",
+"zh": "中尺度对流系统",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "mean absolute error",
+"zh": "误差指标",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "measurement error",
+"zh": "观测误差",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "megadrought",
+"zh": "干旱",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "Mekong",
+"zh": "澜沧江-湄公河",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "meltwater",
+"zh": "冰川融水",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "MERRA-2",
+"zh": "再分析",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "mesoscale convective system",
+"zh": "中尺度对流系统",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "mesoscale convective systems",
+"zh": "中尺度对流系统",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "meteorological drought",
+"zh": "干旱",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "microphysics",
+"zh": "云微物理",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "microwave remote sensing",
+"zh": "微波遥感",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "mid-latitude",
+"zh": "中纬度",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "mid-latitude westerlies",
+"zh": "西风",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "mid-latitudes",
+"zh": "中纬度",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "midlatitude",
+"zh": "中纬度",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "midlatitude cyclone",
+"zh": "温带气旋",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "MK test",
+"zh": "趋势检验",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "MOD16",
+"zh": "蒸散发产品",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "model evaluation",
+"zh": "模型评估",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "model intercomparison",
+"zh": "模式比较",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "MODIS",
+"zh": "光学遥感数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "moist static energy",
+"zh": "湿静能",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "moisture convergence",
+"zh": "水汽输送",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "moisture flux",
+"zh": "水汽通量",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "moisture recycling",
+"zh": "降水再循环",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "moisture source",
+"zh": "水汽来源",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "moisture sources",
+"zh": "水汽来源",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "moisture tracking",
+"zh": "水汽追踪",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "moisture transport",
+"zh": "水汽输送",
+"note": "",
+"src": "curated"
+},
+{
+"en": "monsoon",
+"zh": "季风",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "monsoon precipitation",
+"zh": "季风",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Monte Carlo",
+"zh": "不确定性量化",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "mountain",
+"zh": "山区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "mountain breeze",
+"zh": "山谷风",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "mountain precipitation",
+"zh": "山区降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "mountain-valley breeze",
+"zh": "山谷风",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "mountainous",
+"zh": "山区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "mountainous precipitation",
+"zh": "山区降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "mountains",
+"zh": "山区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "multi-model ensemble",
+"zh": "集合模拟",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "multiple regression",
+"zh": "回归分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "Nam Co",
+"zh": "纳木错",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Namco",
+"zh": "纳木错",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Nash-Sutcliffe efficiency",
+"zh": "效率系数",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "natural variability",
+"zh": "内部变率",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "near-surface temperature",
+"zh": "气温",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "near-surface wind",
+"zh": "风速",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "Nepal",
+"zh": "南亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "net primary productivity",
+"zh": "植被生产力",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "neural network",
+"zh": "深度学习",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "neural networks",
+"zh": "深度学习",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "neural operator",
+"zh": "神经算子",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "New Zealand",
+"zh": "新西兰",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Noah-MP",
+"zh": "陆面模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "nonstationarity",
+"zh": "非平稳性",
+"note": "",
+"src": "curated"
+},
+{
+"en": "North Atlantic Oscillation",
+"zh": "北大西洋涛动",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "North China",
+"zh": "华北",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "North China Plain",
+"zh": "华北",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Northern Annular Mode",
+"zh": "北极涛动",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Northwest China",
+"zh": "西北干旱区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Norway",
+"zh": "斯堪的纳维亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Nu River",
+"zh": "怒江-萨尔温江",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "numerical experiment",
+"zh": "数值试验",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "Nyainqentanglha",
+"zh": "念青唐古拉山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Nyenchen Tanglha",
+"zh": "念青唐古拉山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "objective function",
+"zh": "损失函数",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "observational uncertainty",
+"zh": "观测误差",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "optimal fingerprinting",
+"zh": "指纹法归因",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "orographic",
+"zh": "地形（性）的",
+"note": "orographic precipitation 地形降水",
+"src": "curated"
+},
+{
+"en": "orographic amplification",
+"zh": "地形降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "orographic enhancement",
+"zh": "地形降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "orographic precipitation",
+"zh": "地形降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "orographic rainfall",
+"zh": "地形降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "out-of-sample",
+"zh": "泛化能力",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "overfitting",
+"zh": "泛化能力",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "overland flow",
+"zh": "地表径流",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "p-value",
+"zh": "显著性检验",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "Pacific Decadal Oscillation",
+"zh": "太平洋年代际振荡",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Pakistan",
+"zh": "南亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "palaeoclimate",
+"zh": "古气候",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "paleoclimate",
+"zh": "古气候",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Pamir",
+"zh": "帕米尔",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Pamirs",
+"zh": "帕米尔",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "pan-Arctic",
+"zh": "北极",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Pangu-Weather",
+"zh": "AI 天气预报",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "parameter calibration",
+"zh": "参数率定",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "parameter estimation",
+"zh": "参数率定",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "parameterisation",
+"zh": "参数化方案",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "parameterization",
+"zh": "参数化（方案）",
+"note": "",
+"src": "curated"
+},
+{
+"en": "parameterization scheme",
+"zh": "参数化方案",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "passive microwave",
+"zh": "微波遥感",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "pathway",
+"zh": "路径",
+"note": "Shared Socioeconomic Pathways 共享社会经济路径",
+"src": "curated"
+},
+{
+"en": "PCR-GLOBWB",
+"zh": "全球水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "peak water",
+"zh": "峰值水量",
+"note": "冰川融水达到峰值的时间点",
+"src": "curated"
+},
+{
+"en": "Pearson",
+"zh": "相关分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "peatland",
+"zh": "湿地",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "percentile",
+"zh": "百分位",
+"note": "the 95th percentile 第 95 百分位",
+"src": "curated"
+},
+{
+"en": "permafrost",
+"zh": "多年冻土",
+"note": "",
+"src": "curated"
+},
+{
+"en": "permafrost carbon",
+"zh": "冻土碳",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "permafrost carbon feedback",
+"zh": "冻土碳",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "permafrost degradation",
+"zh": "冻土退化",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "permafrost distribution",
+"zh": "冻土分布图",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "permafrost extent",
+"zh": "冻土分布图",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "permafrost hydrology",
+"zh": "冻土径流",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "permafrost map",
+"zh": "冻土分布图",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "permafrost model",
+"zh": "冻土模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "permafrost runoff",
+"zh": "冻土径流",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "permafrost temperature",
+"zh": "地温",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "permafrost thaw",
+"zh": "冻土退化",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "permafrost thawing",
+"zh": "冻土退化",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "permutation importance",
+"zh": "特征重要性",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "perspective",
+"zh": "综述",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "Pettitt",
+"zh": "突变检验",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "phenology",
+"zh": "物候",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "physics-guided",
+"zh": "物理引导机器学习",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "physics-informed",
+"zh": "物理引导机器学习",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "planetary boundary layer",
+"zh": "边界层",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "planetary wave",
+"zh": "罗斯贝波",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "polar amplification",
+"zh": "极地放大",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "post-processing",
+"zh": "偏差校正",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "postprocessing",
+"zh": "偏差校正",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "potential evapotranspiration",
+"zh": "潜在蒸散发",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "pre-trained model",
+"zh": "基础模型",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "precipitable water",
+"zh": "可降水量",
+"note": "",
+"src": "curated"
+},
+{
+"en": "precipitation",
+"zh": "降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "precipitation efficiency",
+"zh": "降水效率",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "precipitation extremes",
+"zh": "极端降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "precipitation gradient",
+"zh": "降水梯度",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "precipitation lapse rate",
+"zh": "降水梯度",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "precipitation phase",
+"zh": "降水相态",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "precipitation recycling",
+"zh": "降水再循环",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "precipitation variability",
+"zh": "降水变率",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "precipitation-elevation relationship",
+"zh": "高程依赖",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "prediction in ungauged basins",
+"zh": "无资料流域预测",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "pretrained model",
+"zh": "基础模型",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "principal component analysis",
+"zh": "降维",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "proglacial lake",
+"zh": "冰川湖",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "projection",
+"zh": "预估",
+"note": "气候预估，不是“投影”",
+"src": "curated"
+},
+{
+"en": "PyGEM",
+"zh": "冰川模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "Qiangtang",
+"zh": "羌塘",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Qilian",
+"zh": "祁连山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Qilian Mountains",
+"zh": "祁连山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Qinghai Lake",
+"zh": "青海湖",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Qinghai-Tibet Plateau",
+"zh": "青藏高原",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Qinghai-Tibetan Plateau",
+"zh": "青藏高原",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "quantile delta mapping",
+"zh": "分位数映射",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "quantile mapping",
+"zh": "分位数映射",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "radar",
+"zh": "雷达",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "radiation",
+"zh": "辐射",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "radiative forcing",
+"zh": "辐射强迫",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "radiosonde",
+"zh": "探空",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "radiosondes",
+"zh": "探空",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "rain gauge",
+"zh": "站点观测",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "rain on snow",
+"zh": "雨落雪",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "rain shadow",
+"zh": "迎风坡与背风坡",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "rain-on-snow",
+"zh": "雨落雪",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "rain-snow partitioning",
+"zh": "降水相态",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "rainfall",
+"zh": "降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "rainfall variability",
+"zh": "降水变率",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "rainfall-runoff model",
+"zh": "水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "Randolph Glacier Inventory",
+"zh": "冰川编目",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "random forest",
+"zh": "随机森林",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "random forests",
+"zh": "随机森林",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "reanalysis",
+"zh": "再分析（资料）",
+"note": "ERA5 是再分析资料",
+"src": "curated"
+},
+{
+"en": "recession",
+"zh": "退水",
+"note": "recession curve 退水曲线",
+"src": "curated"
+},
+{
+"en": "recharge",
+"zh": "补给",
+"note": "groundwater recharge 地下水补给",
+"src": "curated"
+},
+{
+"en": "recurrent neural network",
+"zh": "循环神经网络",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "recycling ratio",
+"zh": "降水再循环",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "reference evapotranspiration",
+"zh": "潜在蒸散发",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "regime",
+"zh": "情势；状况",
+"note": "flow regime 径流情势；thermal regime 热状况",
+"src": "curated"
+},
+{
+"en": "regional climate model",
+"zh": "区域气候模式",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "regionalization",
+"zh": "无资料流域预测",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "regression",
+"zh": "回归分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "relative humidity",
+"zh": "相对湿度",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "remote sensing",
+"zh": "遥感",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "reservoir",
+"zh": "水库",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "reservoir operation",
+"zh": "水库",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "reservoirs",
+"zh": "水库",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "resolution",
+"zh": "分辨率",
+"note": "spatial resolution 空间分辨率",
+"src": "curated"
+},
+{
+"en": "return period",
+"zh": "重现期",
+"note": "",
+"src": "curated"
+},
+{
+"en": "review",
+"zh": "综述",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "risk assessment",
+"zh": "气候风险",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "river flow",
+"zh": "径流",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "river ice",
+"zh": "河冰与湖冰",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "river routing",
+"zh": "汇流",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "river source",
+"zh": "河源区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "rock fragments",
+"zh": "砾石",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "rock glacier",
+"zh": "石冰川",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "rock glaciers",
+"zh": "石冰川",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "Rockies",
+"zh": "落基山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Rocky Mountains",
+"zh": "落基山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "root mean square error",
+"zh": "误差指标",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "root zone",
+"zh": "根区",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "rooting depth",
+"zh": "根区",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "Rossby wave",
+"zh": "罗斯贝波",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Rossby waves",
+"zh": "罗斯贝波",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "routing",
+"zh": "汇流演算",
+"note": "flow routing / river routing",
+"src": "curated"
+},
+{
+"en": "runoff",
+"zh": "径流",
+"note": "runoff generation 产流；surface runoff 地表径流",
+"src": "curated"
+},
+{
+"en": "runoff change",
+"zh": "径流变化",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "runoff coefficient",
+"zh": "径流系数",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "runoff components",
+"zh": "径流组分",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "runoff composition",
+"zh": "径流组分",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "runoff generation",
+"zh": "产流",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "runoff prediction",
+"zh": "径流预估",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "runoff projection",
+"zh": "径流预估",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "runoff ratio",
+"zh": "径流系数",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "runoff routing",
+"zh": "汇流",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "runoff trend",
+"zh": "径流变化",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "Sahel",
+"zh": "非洲",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Salween",
+"zh": "怒江-萨尔温江",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "satellite",
+"zh": "遥感",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "satellite precipitation",
+"zh": "卫星降水",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "Scandinavia",
+"zh": "斯堪的纳维亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "scenario",
+"zh": "情景",
+"note": "emission scenario 排放情景",
+"src": "curated"
+},
+{
+"en": "scenario simulation",
+"zh": "数值试验",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "sea breeze",
+"zh": "海陆风",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "sea ice",
+"zh": "海冰",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "sea surface temperature",
+"zh": "海温",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "seasonal forecast",
+"zh": "水文预报",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "seasonal frozen soil",
+"zh": "季节冻土",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "seasonally frozen ground",
+"zh": "季节冻土",
+"note": "",
+"src": "curated"
+},
+{
+"en": "sediment",
+"zh": "泥沙",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "sediment load",
+"zh": "泥沙",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "sediment yield",
+"zh": "泥沙",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "self-attention",
+"zh": "Transformer",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "self-organizing map",
+"zh": "聚类",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "Selin Co",
+"zh": "色林错",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "semi-arid",
+"zh": "干旱区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Sen's slope",
+"zh": "趋势检验",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "sensible heat",
+"zh": "感热",
+"note": "",
+"src": "curated"
+},
+{
+"en": "sensible heat flux",
+"zh": "感热通量",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "sensitivity analysis",
+"zh": "敏感性分析",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "sensitivity experiment",
+"zh": "数值试验",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "Sentinel-1",
+"zh": "雷达",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "Sentinel-2",
+"zh": "光学遥感数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "seq2seq",
+"zh": "时间序列预测",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "sequence-to-sequence",
+"zh": "时间序列预测",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "Serling Co",
+"zh": "色林错",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "shortwave radiation",
+"zh": "辐射",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "Siberia",
+"zh": "西伯利亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Sierra Nevada",
+"zh": "内华达山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "signal",
+"zh": "信号",
+"note": "climate change signal 气候变化信号",
+"src": "curated"
+},
+{
+"en": "signal-to-noise ratio",
+"zh": "信号出现时间",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "significance",
+"zh": "显著性",
+"note": "statistically significant 统计显著",
+"src": "curated"
+},
+{
+"en": "significance test",
+"zh": "显著性检验",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "Siling Co",
+"zh": "色林错",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "skill",
+"zh": "（预报/模拟）技巧",
+"note": "forecast skill 预报技巧；skill score 技巧评分",
+"src": "curated"
+},
+{
+"en": "snow",
+"zh": "积雪",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snow cover",
+"zh": "积雪",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snow cover days",
+"zh": "积雪日数",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snow cover duration",
+"zh": "积雪日数",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snow cover extent",
+"zh": "积雪范围",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snow cover fraction",
+"zh": "积雪范围",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snow cover product",
+"zh": "积雪产品",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "snow depth",
+"zh": "积雪深度",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snow drift",
+"zh": "风吹雪",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snow drought",
+"zh": "雪旱",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snow fraction",
+"zh": "降水相态",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "snow model",
+"zh": "积雪模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "snow product",
+"zh": "积雪产品",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "snow scheme",
+"zh": "积雪模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "snow season length",
+"zh": "积雪日数",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snow sublimation",
+"zh": "升华",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snow water equivalent",
+"zh": "雪水当量",
+"note": "SWE",
+"src": "curated"
+},
+{
+"en": "snow-covered area",
+"zh": "积雪范围",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snowfall",
+"zh": "降雪",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "snowfall fraction",
+"zh": "降水相态",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "snowmelt",
+"zh": "融雪径流",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snowmelt runoff",
+"zh": "融雪径流",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snowpack",
+"zh": "积雪",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "snowpack model",
+"zh": "积雪模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "soil freeze depth",
+"zh": "冻结深度",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "soil freeze-thaw",
+"zh": "土壤冻融",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "soil hydraulic properties",
+"zh": "土壤性质",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "soil moisture",
+"zh": "土壤水分；土壤湿度",
+"note": "",
+"src": "curated"
+},
+{
+"en": "soil organic carbon",
+"zh": "土壤有机质",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "soil organic matter",
+"zh": "土壤有机质",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "soil properties",
+"zh": "土壤性质",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "soil temperature",
+"zh": "地温",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "soil texture",
+"zh": "土壤性质",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "solar radiation",
+"zh": "辐射",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "solid precipitation",
+"zh": "降雪",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "sounding",
+"zh": "探空",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "source region",
+"zh": "河源区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "source region of the Yellow River",
+"zh": "黄河源区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "South Asia",
+"zh": "南亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "South Asian High",
+"zh": "南亚高压",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "South Asian monsoon",
+"zh": "印度季风",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Southeast Asia",
+"zh": "东南亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Southern Alps",
+"zh": "新西兰",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "sparse observations",
+"zh": "数据稀缺",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "spatial interpolation",
+"zh": "空间插值",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "spatiotemporal",
+"zh": "时空的",
+"note": "",
+"src": "curated"
+},
+{
+"en": "Spearman",
+"zh": "相关分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "stable isotopes",
+"zh": "同位素",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "stage",
+"zh": "水位",
+"note": "river stage 是水位，不是“阶段”",
+"src": "curated"
+},
+{
+"en": "standardized precipitation evapotranspiration index",
+"zh": "干旱指数",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "standardized precipitation index",
+"zh": "干旱指数",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "static stability",
+"zh": "大气稳定度",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "station",
+"zh": "站点",
+"note": "",
+"src": "curated"
+},
+{
+"en": "station observations",
+"zh": "站点观测",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "statistical downscaling",
+"zh": "降尺度",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "statistical significance",
+"zh": "显著性检验",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "stratiform precipitation",
+"zh": "层状降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "stratiform rainfall",
+"zh": "层状降水",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "streamflow",
+"zh": "径流；河川流量",
+"note": "",
+"src": "curated"
+},
+{
+"en": "streamflow change",
+"zh": "径流变化",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "streamflow components",
+"zh": "径流组分",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "streamflow elasticity",
+"zh": "水文弹性",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "streamflow forecast",
+"zh": "水文预报",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "streamflow forecasting",
+"zh": "径流预估",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "streamflow observations",
+"zh": "径流观测",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "streamflow prediction",
+"zh": "径流预估",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "streamflow projection",
+"zh": "径流预估",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "streamflow trend",
+"zh": "径流变化",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "sublimation",
+"zh": "升华",
+"note": "",
+"src": "curated"
+},
+{
+"en": "subseasonal",
+"zh": "水文预报",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "subsurface flow",
+"zh": "壤中流",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "subsurface stormflow",
+"zh": "壤中流",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "subtropical high",
+"zh": "副热带高压",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "subtropical jet",
+"zh": "急流",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "supercooled soil water",
+"zh": "未冻水",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "support vector machine",
+"zh": "支持向量机",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "support vector regression",
+"zh": "支持向量机",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "supraglacial debris",
+"zh": "表碛",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "surface air temperature",
+"zh": "气温",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "surface albedo",
+"zh": "反照率",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "surface energy balance",
+"zh": "能量平衡",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "surface runoff",
+"zh": "地表径流",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "surge-type glacier",
+"zh": "冰川跃动",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "surging glacier",
+"zh": "冰川跃动",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "surrogate model",
+"zh": "代理模型",
+"note": "",
+"src": "curated"
+},
+{
+"en": "Syr Darya",
+"zh": "中亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "T-index",
+"zh": "度日模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "t-test",
+"zh": "显著性检验",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "Taiwan",
+"zh": "岛屿",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "talik",
+"zh": "融区",
+"note": "多年冻土区中的非冻结层",
+"src": "curated"
+},
+{
+"en": "taliks",
+"zh": "融区",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "Tanggula",
+"zh": "唐古拉山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Tanggula Mountains",
+"zh": "唐古拉山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Tarim",
+"zh": "塔里木河",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Tarim Basin",
+"zh": "塔里木河",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Tarim River",
+"zh": "塔里木河",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "teleconnection",
+"zh": "遥相关",
+"note": "",
+"src": "curated"
+},
+{
+"en": "teleconnections",
+"zh": "遥相关",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "temperature index",
+"zh": "度日模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "TerraClimate",
+"zh": "高分辨率气候数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "terrestrial water storage",
+"zh": "陆地水储量",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "thawing index",
+"zh": "冻融指数",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "thermodynamic component",
+"zh": "热力贡献",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "thermodynamic contribution",
+"zh": "热力贡献",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "thermodynamic effect",
+"zh": "热力贡献",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "thermodynamic response",
+"zh": "热力贡献",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "thermokarst",
+"zh": "热融喀斯特",
+"note": "",
+"src": "curated"
+},
+{
+"en": "thermokarst lake",
+"zh": "热融喀斯特",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "thermokarst lakes",
+"zh": "热融喀斯特",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "Third Pole",
+"zh": "青藏高原",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Three-River Source",
+"zh": "黄河源区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "thunderstorm",
+"zh": "雷暴",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "thunderstorms",
+"zh": "雷暴",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "Tianshan",
+"zh": "天山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Tibetan High",
+"zh": "南亚高压",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "Tibetan Plateau",
+"zh": "青藏高原",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Tien Shan",
+"zh": "天山",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "time of emergence",
+"zh": "信号出现时间",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "time series forecasting",
+"zh": "时间序列预测",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "time series prediction",
+"zh": "时间序列预测",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "tipping point",
+"zh": "临界点",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "tipping points",
+"zh": "临界点",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "ToE",
+"zh": "信号出现时间",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "topography",
+"zh": "数字高程模型",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "total column water vapor",
+"zh": "可降水量",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "TPReanalysis",
+"zh": "高分辨率气候数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "transfer learning",
+"zh": "迁移学习",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "Transformer",
+"zh": "Transformer",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "transpiration",
+"zh": "蒸腾",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "tree ring",
+"zh": "古气候",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "tree rings",
+"zh": "古气候",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "trend",
+"zh": "趋势",
+"note": "",
+"src": "curated"
+},
+{
+"en": "trend analysis",
+"zh": "趋势检验",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "trends",
+"zh": "趋势",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "tropical",
+"zh": "热带",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "tropical cyclone",
+"zh": "热带气旋",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "tropics",
+"zh": "热带",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "typhoon",
+"zh": "热带气旋",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "U-Net",
+"zh": "卷积神经网络",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "uncertainties",
+"zh": "不确定性",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "uncertainty",
+"zh": "不确定性",
+"note": "",
+"src": "curated"
+},
+{
+"en": "uncertainty quantification",
+"zh": "不确定性量化",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "undercatch",
+"zh": "观测误差",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "unfrozen water",
+"zh": "未冻水",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "unfrozen water content",
+"zh": "未冻水",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "ungauged basin",
+"zh": "无资料流域预测",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "ungauged basins",
+"zh": "无资料流域预测",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "updraft",
+"zh": "垂直运动",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "upper Yangtze",
+"zh": "长江源区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "upper Yellow River",
+"zh": "黄河源区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "upslope flow",
+"zh": "山谷风",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "urban",
+"zh": "城市化",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "urbanisation",
+"zh": "城市化",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "urbanization",
+"zh": "城市化",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "validation",
+"zh": "验证",
+"note": "",
+"src": "curated"
+},
+{
+"en": "valley wind",
+"zh": "山谷风",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "vapor pressure deficit",
+"zh": "饱和水汽压差",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "vapour pressure deficit",
+"zh": "饱和水汽压差",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "variance decomposition",
+"zh": "方差分解",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "variance partitioning",
+"zh": "方差分解",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "vegetation",
+"zh": "植被",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "vegetation phenology",
+"zh": "物候",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "vertical motion",
+"zh": "垂直运动",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "vertical velocity",
+"zh": "垂直运动",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "vertical wind shear",
+"zh": "风切变",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "Walker circulation",
+"zh": "沃克环流",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "WAM-2layers",
+"zh": "水汽追踪",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "warm front",
+"zh": "锋面",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "water availability",
+"zh": "水资源",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water balance",
+"zh": "水量平衡",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water budget",
+"zh": "水量平衡",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water consumption",
+"zh": "用水",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water cycle",
+"zh": "水循环",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water demand",
+"zh": "用水",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water quality",
+"zh": "水质",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water resources",
+"zh": "水资源",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water scarcity",
+"zh": "水安全",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water security",
+"zh": "水安全",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water stress",
+"zh": "水安全",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water supply",
+"zh": "水资源",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water tower",
+"zh": "水塔",
+"note": "Asian Water Tower 亚洲水塔",
+"src": "curated"
+},
+{
+"en": "water towers",
+"zh": "水塔",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water use",
+"zh": "用水",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water use efficiency",
+"zh": "水分利用效率",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "water vapor flux",
+"zh": "水汽通量",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "water vapor transport",
+"zh": "水汽输送",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "water vapour flux",
+"zh": "水汽通量",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "water vapour transport",
+"zh": "水汽输送",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "water withdrawal",
+"zh": "用水",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "water-heat coupling",
+"zh": "水热耦合",
+"note": "",
+"src": "冰冻圈"
+},
+{
+"en": "WaterGAP",
+"zh": "全球水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "watershed",
+"zh": "流域",
+"note": "",
+"src": "水文过程与水资源"
+},
+{
+"en": "wave train",
+"zh": "罗斯贝波",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "wavelet",
+"zh": "小波分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "wavelet analysis",
+"zh": "小波分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "wavelet coherence",
+"zh": "小波分析",
+"note": "",
+"src": "统计与评估方法"
+},
+{
+"en": "weather extremes",
+"zh": "极端事件",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "weather radar",
+"zh": "雷达",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "WEB-DHM",
+"zh": "分布式水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "westerlies",
+"zh": "西风带",
+"note": "",
+"src": "curated"
+},
+{
+"en": "westerly",
+"zh": "西风",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "westerly jet",
+"zh": "急流",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "western disturbances",
+"zh": "西风",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "western North America",
+"zh": "北美西部",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "western Pacific subtropical high",
+"zh": "副热带高压",
+"note": "",
+"src": "气候变化与气候动力"
+},
+{
+"en": "western United States",
+"zh": "北美西部",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "western US",
+"zh": "北美西部",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "wet bulb temperature",
+"zh": "湿球温度",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "wet-bulb temperature",
+"zh": "湿球温度",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "wetland",
+"zh": "湿地",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "wetlands",
+"zh": "湿地",
+"note": "",
+"src": "陆面过程与生态"
+},
+{
+"en": "wind shear",
+"zh": "风切变",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "wind speed",
+"zh": "风速",
+"note": "",
+"src": "降水与大气过程"
+},
+{
+"en": "windward",
+"zh": "迎风坡（侧）",
+"note": "",
+"src": "curated"
+},
+{
+"en": "windward slope",
+"zh": "迎风坡与背风坡",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "WorldClim",
+"zh": "高分辨率气候数据",
+"note": "",
+"src": "数据与观测"
+},
+{
+"en": "worldwide",
+"zh": "全球",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "XGBoost",
+"zh": "梯度提升",
+"note": "",
+"src": "机器学习与人工智能"
+},
+{
+"en": "Xinanjiang",
+"zh": "集总式水文模型",
+"note": "",
+"src": "模型与模拟方法"
+},
+{
+"en": "Xinjiang",
+"zh": "西北干旱区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Yangtze",
+"zh": "长江",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Yangtze River",
+"zh": "长江",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Yangtze River source",
+"zh": "长江源区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Yarlung Tsangpo",
+"zh": "雅鲁藏布江",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Yarlung Zangbo",
+"zh": "雅鲁藏布江",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Yellow River",
+"zh": "黄河",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Yellow River Basin",
+"zh": "黄河",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Yellow River source",
+"zh": "黄河源区",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "Yenisei",
+"zh": "西伯利亚",
+"note": "",
+"src": "区域与流域"
+},
+{
+"en": "yield",
+"zh": "产水量；产量",
+"note": "water yield 产水量；crop yield 作物产量",
+"src": "curated"
+},
+{
+"en": "Yukon",
+"zh": "阿拉斯加与育空",
+"note": "",
+"src": "区域与流域"
+}
+]
+}

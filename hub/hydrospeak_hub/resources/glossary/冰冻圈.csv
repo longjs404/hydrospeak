@@ -1,0 +1,41 @@
+term,kind,aliases
+冰冻圈,对象,cryosphere|cryospheric|冰冻圈水文
+冰川,对象,glacier|glaciers
+冰川变化,主题,glacier change|glacier mass balance|glacier retreat|冰川物质平衡|冰川退缩
+冰川径流,主题,glacier runoff|glacial runoff|glacier melt runoff|冰川融水径流
+冰川融水,主题,glacier meltwater|glacier melt|meltwater|glacial melt
+径流峰值,主题,peak water|峰值水量
+冰川湖,对象,glacial lake|glacial lakes|proglacial lake|冰湖
+冰湖溃决洪水,主题,glacial lake outburst flood|GLOF|GLOFs|冰湖溃决
+表碛,对象,debris cover|debris-covered glacier|debris-covered glaciers|supraglacial debris
+冰川跃动,主题,glacier surge|surging glacier|surge-type glacier
+平衡线高度,主题,equilibrium line altitude|ELA
+冰盖,对象,ice sheet|ice sheets|Greenland ice sheet|Antarctic ice sheet|格陵兰冰盖
+积雪,对象,snow cover|snowpack|snow|雪水当量|snow water equivalent|SWE
+融雪径流,主题,snowmelt runoff|snowmelt|融雪|积雪融水
+积雪深度,主题,snow depth
+积雪范围,主题,snow cover extent|snow cover fraction|snow-covered area|积雪面积
+积雪日数,主题,snow cover duration|snow cover days|snow season length
+雪旱,主题,snow drought
+雨落雪,主题,rain-on-snow|rain on snow|ROS
+升华,主题,sublimation|snow sublimation
+风吹雪,主题,blowing snow|snow drift|drifting snow
+冻土,对象,frozen ground|frozen soil|冻土水文
+多年冻土,对象,permafrost|永久冻土
+季节冻土,对象,seasonally frozen ground|seasonal frozen soil|季节性冻土
+冻土退化,主题,permafrost degradation|permafrost thaw|permafrost thawing|冻土融化
+冻土径流,主题,permafrost runoff|permafrost hydrology|frozen ground hydrology
+活动层,对象,active layer|active layer thickness|ALT
+土壤冻融,主题,freeze-thaw|freezing and thawing|soil freeze-thaw|冻融
+地下冰,对象,ground ice|ground ice melt|地下冰融化
+热融喀斯特,主题,thermokarst|thermokarst lake|thermokarst lakes|热融湖塘
+融区,对象,talik|taliks
+冻结深度,主题,frost depth|freezing depth|soil freeze depth|maximum frozen depth|最大冻结深度
+地温,主题,ground temperature|soil temperature|permafrost temperature|土壤温度
+冻融指数,方法,freezing index|thawing index|冻结指数|融化指数
+冻土碳,主题,permafrost carbon|permafrost carbon feedback
+河冰与湖冰,对象,river ice|lake ice|河冰|湖冰
+石冰川,对象,rock glacier|rock glaciers
+未冻水,主题,unfrozen water|unfrozen water content|supercooled soil water|未冻水含量
+水热耦合,主题,coupled water and heat|hydrothermal|water-heat coupling|heat and water transfer|水热传输|水热过程
+焓方法,方法,enthalpy|enthalpy-based|焓

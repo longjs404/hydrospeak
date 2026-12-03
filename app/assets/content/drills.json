@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "id": "stress", "title": "词重音", "desc": "多音节专业词读错重音，母语者往往听不懂。大写的音节读重、读长。",
+      "items": [
+        {"text": "hydrology", "ipa": "/haɪˈdrɑːlədʒi/", "stress": "hy-DROL-o-gy", "zh": "水文学"},
+        {"text": "hydrological", "ipa": "/ˌhaɪdrəˈlɑːdʒɪkəl/", "stress": "hy-dro-LOG-i-cal", "zh": "水文的", "tip": "形容词重音后移"},
+        {"text": "meteorology", "ipa": "/ˌmiːtiəˈrɑːlədʒi/", "stress": "me-te-o-ROL-o-gy", "zh": "气象学"},
+        {"text": "meteorological", "ipa": "/ˌmiːtiərəˈlɑːdʒɪkəl/", "stress": "me-te-o-ro-LOG-i-cal", "zh": "气象的"},
+        {"text": "precipitation", "ipa": "/prɪˌsɪpɪˈteɪʃən/", "stress": "pre-cip-i-TA-tion", "zh": "降水", "tip": "-tion 前一个音节重读"},
+        {"text": "evaporation", "ipa": "/ɪˌvæpəˈreɪʃən/", "stress": "e-vap-o-RA-tion", "zh": "蒸发"},
+        {"text": "evapotranspiration", "ipa": "/ɪˌvæpoʊˌtrænspəˈreɪʃən/", "stress": "e-vap-o-tran-spi-RA-tion", "zh": "蒸散发"},
+        {"text": "anomaly", "ipa": "/əˈnɑːməli/", "stress": "a-NOM-a-ly", "zh": "距平；异常"},
+        {"text": "heterogeneity", "ipa": "/ˌhetəroʊdʒəˈniːəti/", "stress": "het-er-o-ge-NE-i-ty", "zh": "异质性"},
+        {"text": "variability", "ipa": "/ˌveriəˈbɪləti/", "stress": "var-i-a-BIL-i-ty", "zh": "变率", "tip": "-ity 前一个音节重读"},
+        {"text": "seasonality", "ipa": "/ˌsiːzəˈnæləti/", "stress": "sea-son-AL-i-ty", "zh": "季节性"},
+        {"text": "permafrost", "ipa": "/ˈpɝːməfrɔːst/", "stress": "PER-ma-frost", "zh": "多年冻土"},
+        {"text": "cryosphere", "ipa": "/ˈkraɪoʊˌsfɪr/", "stress": "CRY-o-sphere", "zh": "冰冻圈"},
+        {"text": "orographic", "ipa": "/ˌɔːrəˈɡræfɪk/", "stress": "or-o-GRAPH-ic", "zh": "地形的", "tip": "-ic 前一个音节重读"},
+        {"text": "topography", "ipa": "/təˈpɑːɡrəfi/", "stress": "to-POG-ra-phy", "zh": "地形"},
+        {"text": "climatology", "ipa": "/ˌklaɪməˈtɑːlədʒi/", "stress": "cli-ma-TOL-o-gy", "zh": "气候态；气候学"},
+        {"text": "parameterization", "ipa": "/pəˌræmətərəˈzeɪʃən/", "stress": "pa-ram-e-ter-i-ZA-tion", "zh": "参数化"},
+        {"text": "infiltration", "ipa": "/ˌɪnfɪlˈtreɪʃən/", "stress": "in-fil-TRA-tion", "zh": "下渗"},
+        {"text": "aquifer", "ipa": "/ˈækwəfər/", "stress": "AQ-ui-fer", "zh": "含水层"},
+        {"text": "sublimation", "ipa": "/ˌsʌbləˈmeɪʃən/", "stress": "sub-li-MA-tion", "zh": "升华"},
+        {"text": "thermodynamic", "ipa": "/ˌθɝːmoʊdaɪˈnæmɪk/", "stress": "ther-mo-dy-NAM-ic", "zh": "热力学的"},
+        {"text": "statistical", "ipa": "/stəˈtɪstɪkəl/", "stress": "sta-TIS-ti-cal", "zh": "统计的"},
+        {"text": "simulation", "ipa": "/ˌsɪmjəˈleɪʃən/", "stress": "sim-u-LA-tion", "zh": "模拟"},
+        {"text": "uncertainty", "ipa": "/ʌnˈsɝːtnti/", "stress": "un-CER-tain-ty", "zh": "不确定性"},
+        {"text": "interannual", "ipa": "/ˌɪntərˈænjuəl/", "stress": "in-ter-AN-nu-al", "zh": "年际的"},
+        {"text": "monsoon", "ipa": "/mɑːnˈsuːn/", "stress": "mon-SOON", "zh": "季风"},
+        {"text": "hypothesis", "ipa": "/haɪˈpɑːθəsɪs/", "stress": "hy-POTH-e-sis", "zh": "假设"},
+        {"text": "phenomenon", "ipa": "/fəˈnɑːmənɑːn/", "stress": "phe-NOM-e-non", "zh": "现象", "tip": "复数 phenomena"},
+        {"text": "algorithm", "ipa": "/ˈælɡərɪðəm/", "stress": "AL-go-rithm", "zh": "算法"},
+        {"text": "differentiable", "ipa": "/ˌdɪfəˈrenʃiəbəl/", "stress": "dif-fer-EN-ti-a-ble", "zh": "可微分的"},
+        {"text": "interpolation", "ipa": "/ɪnˌtɝːpəˈleɪʃən/", "stress": "in-ter-po-LA-tion", "zh": "插值"},
+        {"text": "correlation", "ipa": "/ˌkɔːrəˈleɪʃən/", "stress": "cor-re-LA-tion", "zh": "相关"},
+        {"text": "significant", "ipa": "/sɪɡˈnɪfɪkənt/", "stress": "sig-NIF-i-cant", "zh": "显著的"},
+        {"text": "mechanism", "ipa": "/ˈmekənɪzəm/", "stress": "MECH-a-nism", "zh": "机制"},
+        {"text": "magnitude", "ipa": "/ˈmæɡnətuːd/", "stress": "MAG-ni-tude", "zh": "量级"},
+        {"text": "analysis", "ipa": "/əˈnæləsɪs/", "stress": "a-NAL-y-sis", "zh": "分析", "tip": "复数 analyses /əˈnæləsiːz/"},
+        {"text": "geography", "ipa": "/dʒiˈɑːɡrəfi/", "stress": "ge-OG-ra-phy", "zh": "地理学"},
+        {"text": "Celsius", "ipa": "/ˈselsiəs/", "stress": "CEL-si-us", "zh": "摄氏度"}
+      ]
+    },
+    {
+      "id": "sounds", "title": "易错音", "desc": "中文里没有或容易混的音。先听再读，评测会标出读错的词。",
+      "items": [
+        {"text": "The thickness of the active layer increases as the ground thaws through the summer.", "focus": "th /θ/ /ð/", "zh": "舌尖放在上下齿之间，不要读成 s 或 z"},
+        {"text": "Water vapor and vegetation vary with elevation on the west slope.", "focus": "v 和 w", "zh": "v 上齿轻咬下唇；w 嘴唇收圆，不碰牙齿"},
+        {"text": "Rain, runoff and river flow respond quickly to heavy rainfall.", "focus": "r 和 l", "zh": "r 舌尖不碰上颚；l 舌尖抵住上齿龈"},
+        {"text": "Glacier mass loss affects streamflow in August.", "focus": "词尾辅音", "zh": "词尾的 s、ss、ts 要发出来，不要加元音，也不要吞掉"},
+        {"text": "We observed that runoff increased and the snow cover decreased.", "focus": "-ed 词尾", "zh": "observed /d/，increased /t/，decreased /t/"},
+        {"text": "We need to fill this gap and feel confident about the heat budget.", "focus": "长短元音 /iː/ /ɪ/", "zh": "need、feel、heat 拉长；fill、this 短而松"},
+        {"text": "The mass balance of the basin was negative in the last decade.", "focus": "/æ/ 和 /e/", "zh": "mass、balance、last 嘴张大；decade、negative 的 e 嘴小"},
+        {"text": "Spring streamflow strongly reflects snowmelt in the upstream basins.", "focus": "辅音连缀", "zh": "spr、str 中间不要加元音"},
+        {"text": "The model captures how the glacier responds to warming.", "focus": "第三人称 -s", "zh": "captures、responds 的 s 不能省"}
+      ]
+    },
+    {
+      "id": "places", "title": "地名", "desc": "汇报里常提的河流、山脉和城市的英文读法。",
+      "items": [
+        {"text": "the Tibetan Plateau", "ipa": "/tɪˈbetn plæˈtoʊ/", "zh": "青藏高原", "tip": "美式 plateau 重音在后"},
+        {"text": "the Himalayas", "ipa": "/ˌhɪməˈleɪəz/", "zh": "喜马拉雅山脉"},
+        {"text": "the Karakoram", "ipa": "/ˌkærəˈkɔːrəm/", "zh": "喀喇昆仑山"},
+        {"text": "the Hindu Kush", "ipa": "/ˌhɪnduː ˈkʊʃ/", "zh": "兴都库什山"},
+        {"text": "the Pamir", "ipa": "/pəˈmɪr/", "zh": "帕米尔高原"},
+        {"text": "the Brahmaputra", "ipa": "/ˌbrɑːməˈpuːtrə/", "zh": "布拉马普特拉河（雅鲁藏布江下游）"},
+        {"text": "the Indus", "ipa": "/ˈɪndəs/", "zh": "印度河"},
+        {"text": "the Ganges", "ipa": "/ˈɡændʒiːz/", "zh": "恒河"},
+        {"text": "the Mekong", "ipa": "/ˌmeɪˈkɔːŋ/", "zh": "湄公河（澜沧江下游）"},
+        {"text": "the Yangtze", "ipa": "/ˈjæŋtsi/", "zh": "长江"},
+        {"text": "the Arctic", "ipa": "/ˈɑːrktɪk/", "zh": "北极", "tip": "第一个 c 要读出来"},
+        {"text": "Antarctica", "ipa": "/ænˈtɑːrktɪkə/", "zh": "南极洲"},
+        {"text": "Utrecht", "ipa": "/ˈjuːtrekt/", "zh": "乌得勒支"},
+        {"text": "Zurich", "ipa": "/ˈzʊrɪk/", "zh": "苏黎世"},
+        {"text": "Copenhagen", "ipa": "/ˌkoʊpənˈheɪɡən/", "zh": "哥本哈根"},
+        {"text": "Ghent", "ipa": "/ɡent/", "zh": "根特"}
+      ]
+    },
+    {
+      "id": "numbers", "title": "数字、单位与公式", "desc": "做汇报最容易卡住的地方。左边是幻灯片上的写法，评测按右边的读法打分。",
+      "items": [
+        {"display": "R² = 0.85", "text": "R squared equals zero point eight five", "zh": "决定系数"},
+        {"display": "p < 0.05", "text": "p is less than zero point zero five", "zh": "显著性水平"},
+        {"display": "−2.3 mm per decade", "text": "minus two point three millimeters per decade", "zh": "每十年减少 2.3 毫米"},
+        {"display": "0.3 °C per decade", "text": "zero point three degrees Celsius per decade", "zh": "每十年升温 0.3 °C"},
+        {"display": "1981–2020", "text": "from nineteen eighty-one to twenty twenty", "zh": "年份：两位两位读"},
+        {"display": "the 2050s", "text": "the twenty fifties", "zh": "21 世纪 50 年代"},
+        {"display": "3.2 × 10⁻³", "text": "three point two times ten to the minus three", "zh": "科学计数法"},
+        {"display": "500 m³ s⁻¹", "text": "five hundred cubic meters per second", "zh": "流量单位"},
+        {"display": "2.5 × 10⁴ km²", "text": "two point five times ten to the four square kilometers", "zh": "面积"},
+        {"display": "4,500 m a.s.l.", "text": "four thousand five hundred meters above sea level", "zh": "海拔"},
+        {"display": "~40%", "text": "about forty percent", "zh": "约 40%"},
+        {"display": "NSE = 0.72", "text": "an N S E of zero point seven two", "zh": "纳什效率系数，字母逐个读"},
+        {"display": "RMSE = 12.4 mm", "text": "an R M S E of twelve point four millimeters", "zh": "均方根误差"},
+        {"display": "Fig. 3b", "text": "figure three b", "zh": "图号"},
+        {"display": "Eq. (2)", "text": "equation two", "zh": "公式编号"},
+        {"display": "Wang et al. (2019)", "text": "Wang et al. twenty nineteen", "zh": "et al. 读作 /et ˈæl/"},
+        {"display": "−5 °C", "text": "minus five degrees Celsius", "zh": "零下 5 度"}
+      ]
+    },
+    {
+      "id": "usuk", "title": "英美差异", "desc": "你练美式，但同事里英式、欧洲口音很多，听到要能反应过来。",
+      "items": [
+        {"text": "plateau", "us": "/plæˈtoʊ/", "uk": "/ˈplætəʊ/", "zh": "高原：美式重音在后"},
+        {"text": "glacier", "us": "/ˈɡleɪʃər/", "uk": "/ˈɡlæsiə/", "zh": "冰川"},
+        {"text": "data", "us": "/ˈdeɪtə/", "uk": "/ˈdeɪtə/ 或 /ˈdɑːtə/", "zh": "数据"},
+        {"text": "schedule", "us": "/ˈskedʒuːl/", "uk": "/ˈʃedjuːl/", "zh": "日程"},
+        {"text": "process", "us": "/ˈprɑːses/", "uk": "/ˈprəʊses/", "zh": "过程"},
+        {"text": "laboratory", "us": "/ˈlæbrətɔːri/", "uk": "/ləˈbɒrətri/", "zh": "实验室：重音位置不同"},
+        {"text": "route", "us": "/ruːt/ 或 /raʊt/", "uk": "/ruːt/", "zh": "路线"},
+        {"text": "either", "us": "/ˈiːðər/", "uk": "/ˈaɪðə/", "zh": "两种都常见"},
+        {"text": "research", "us": "/ˈriːsɝːtʃ/（名词）", "uk": "/rɪˈsɜːtʃ/", "zh": "美式名词常把重音放前面"}
+      ]
+    },
+    {
+      "id": "signpost", "title": "汇报常用句", "desc": "报告里串联内容的句子，跟读到不用想就能说出来。",
+      "items": [
+        {"text": "Let me start with the motivation for this study.", "zh": "先讲一下研究动机。"},
+        {"text": "Here we focus on the source region of the Yellow River.", "zh": "这里我们聚焦黄河源区。"},
+        {"text": "This figure shows the spatial pattern of annual precipitation.", "zh": "这张图是年降水的空间分布。"},
+        {"text": "As you can see, the trend is strongest at high elevations.", "zh": "可以看到，高海拔地区趋势最强。"},
+        {"text": "To put this in context, the warming rate here is about twice the global average.", "zh": "作为对比，这里的升温速率约是全球平均的两倍。"},
+        {"text": "Our results suggest that permafrost thaw increases winter baseflow.", "zh": "结果表明多年冻土融化增加了冬季基流。"},
+        {"text": "That's a great question. Let me answer it in two parts.", "zh": "好问题，我分两部分回答。"},
+        {"text": "I'm not entirely sure, but my guess is that the effect is small.", "zh": "我不完全确定，但我估计影响不大。"},
+        {"text": "To sum up, there are three main takeaways.", "zh": "总结一下，有三点主要结论。"},
+        {"text": "Thank you for your attention. I'm happy to take any questions.", "zh": "谢谢大家，欢迎提问。"}
+      ]
+    }
+  ]
+}

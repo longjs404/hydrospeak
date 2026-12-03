@@ -1,0 +1,40 @@
+term,kind,aliases
+径流,主题,runoff|streamflow|discharge|river flow|河川径流|流量
+基流,主题,baseflow|base flow
+地表径流,主题,surface runoff|overland flow|坡面流
+壤中流,主题,interflow|subsurface flow|subsurface stormflow
+产流,主题,runoff generation|产流机制|产流过程
+汇流,主题,flow routing|river routing|runoff routing|汇流过程
+径流系数,主题,runoff coefficient|runoff ratio
+径流组分,主题,runoff components|runoff composition|streamflow components|径流成分|hydrograph separation|径流分割|baseflow separation|基流分割|流量过程线分割
+径流预估,主题,runoff projection|streamflow projection|future runoff|未来径流|径流预测|runoff prediction|streamflow prediction|streamflow forecasting|径流模拟
+径流变化,主题,runoff change|streamflow change|runoff trend|streamflow trend|径流趋势
+洪水,主题,flood|floods|flooding|洪涝|洪峰
+洪水预报,主题,flood forecasting|flood forecast|flood prediction
+干旱,主题,drought|droughts|meteorological drought|hydrological drought|megadrought
+骤旱,主题,flash drought|flash droughts
+枯水,主题,low flow|low flows|枯水期|dry season flow
+蒸散发,主题,evapotranspiration|evaporation|蒸发|蒸散|ET|流域蒸发
+潜在蒸散发,主题,potential evapotranspiration|PET|reference evapotranspiration|参考作物蒸散
+土壤湿度,对象,soil moisture|土壤水分
+下渗,主题,infiltration
+地下水,对象,groundwater|ground water
+地下水补给,主题,groundwater recharge|recharge
+陆地水储量,主题,terrestrial water storage|TWS|GRACE|GRACE-FO|重力卫星
+水资源,主题,water resources|water availability|可用水资源|water supply
+水安全,主题,water security|water stress|water scarcity|水资源短缺
+水循环,主题,water cycle|hydrological cycle|hydrologic cycle|水文循环
+水量平衡,主题,water balance|water budget
+水文响应,主题,hydrological response|hydrologic response
+水文情势,主题,hydrological regime|hydrological change|hydrologic change|flow regime|水文变化
+水文极端事件,主题,hydrological extremes|hydroclimatic extremes|hydrologic extremes
+水文连通性,主题,hydrological connectivity|hydrologic connectivity
+流域,对象,basin|catchment|watershed
+湖泊,对象,lake|lakes|lake expansion|湖泊扩张
+湖泊水量平衡,主题,lake water balance|lake storage change|lake level|湖泊水储量|湖泊水位
+水库,对象,reservoir|reservoirs|dam|dams|水库调度|reservoir operation
+灌溉,主题,irrigation
+用水,主题,water use|water withdrawal|water demand|water consumption|需水
+泥沙,主题,sediment|sediment load|sediment yield|输沙
+水质,主题,water quality
+水塔,主题,water tower|water towers

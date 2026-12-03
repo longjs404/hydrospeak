@@ -1,0 +1,431 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../app_state.dart';
+import '../core/settings.dart';
+import '../core/util.dart';
+import '../services/hub.dart';
+import '../services/llm.dart';
+import 'common.dart';
+
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.watch<AppState>();
+    return Scaffold(
+      appBar: AppBar(title: const Text('设置')),
+      body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
+        const SectionTitle('Hub（口袋盘电脑上的同步和论文服务）'),
+        _HubSection(app: app),
+        const SectionTitle('学习与提醒'),
+        _StudySection(app: app),
+        const SectionTitle('服务（只需在一台设备上填写，自动加密同步到另外两台）'),
+        _ProvidersSection(app: app),
+        const SectionTitle('关于'),
+        Card(
+          child: Column(children: [
+            ListTile(title: const Text('HydroSpeak 0.1.0'), subtitle: Text('本机 ID：${app.log.deviceId}\n本机事件 ${app.db.select('SELECT count(*) AS n FROM events').first['n']} 条')),
+            ListTile(
+              leading: const Icon(Icons.build_outlined),
+              title: const Text('重建本地数据'),
+              subtitle: const Text('按全部学习记录重新计算卡片状态和统计；数据不会丢失'),
+              onTap: () {
+                app.log.rebuild();
+                showMessage(context, '已重建');
+              },
+            ),
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
+class _HubSection extends StatefulWidget {
+  const _HubSection({required this.app});
+
+  final AppState app;
+
+  @override
+  State<_HubSection> createState() => _HubSectionState();
+}
+
+class _HubSectionState extends State<_HubSection> {
+  late final url = TextEditingController(text: widget.app.settings.hubUrl);
+  late final token = TextEditingController(text: widget.app.settings.hubToken);
+  late final name = TextEditingController(text: widget.app.settings.deviceName);
+  String result = '';
+  bool testing = false;
+
+  Future<void> _save() async {
+    final s = widget.app.settings;
+    s.setLocal('hub_url', HubClient.normalize(url.text));
+    s.setLocal('hub_token', token.text.trim());
+    s.setLocal('device_name', name.text.trim());
+    url.text = s.hubUrl;
+  }
+
+  Future<void> _test() async {
+    await _save();
+    setState(() {
+      testing = true;
+      result = '';
+    });
+    final hub = widget.app.hub();
+    if (hub == null) {
+      setState(() {
+        testing = false;
+        result = '请先填写地址和令牌';
+      });
+      return;
+    }
+    try {
+      await hub.health();
+      final info = await hub.info();
+      final lib = asMap(info['library']);
+      final devices = asList(info['devices']).map(asMap).map((d) => '${asStr(d['name'], '未命名')}（${asStr(d['platform'])}）').join('、');
+      result = '连接成功。'
+          '${lib['state'] == 'ok' ? '文献库 ${lib['records']} 条，PDF ${lib['with_pdf']} 篇。' : '文献库：${asStr(lib['message'])}'}'
+          '${devices.isEmpty ? '' : '\n已同步过的设备：$devices'}';
+      final ok = await widget.app.sync.syncNow();
+      result += ok ? '\n同步完成：${widget.app.sync.message}' : '\n同步失败：${widget.app.sync.message}';
+    } on Exception catch (e) {
+      result = e.toString();
+    } finally {
+      hub.close();
+      if (mounted) setState(() => testing = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            TextField(
+              controller: url,
+              decoration: const InputDecoration(
+                labelText: 'Hub 地址',
+                hintText: '例如 100.101.102.103:8790 或 my-pc.tail1234.ts.net:8790',
+                helperText: '在口袋盘电脑的 Hub 窗口上可以看到 Tailscale 地址',
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(controller: token, decoration: const InputDecoration(labelText: '令牌'), obscureText: true),
+            const SizedBox(height: 12),
+            TextField(controller: name, decoration: const InputDecoration(labelText: '这台设备的名字', hintText: '例如 办公室电脑、笔记本、手机')),
+            const SizedBox(height: 12),
+            Row(children: [
+              FilledButton(onPressed: testing ? null : _test, child: Text(testing ? '正在测试…' : '保存并测试')),
+              const SizedBox(width: 8),
+              OutlinedButton(onPressed: () => widget.app.sync.syncNow(), child: const Text('立即同步')),
+            ]),
+            if (result.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: SelectableText(result)),
+          ]),
+        ),
+      );
+}
+
+class _StudySection extends StatelessWidget {
+  const _StudySection({required this.app});
+
+  final AppState app;
+
+  Future<void> _pickTime(BuildContext context, String key, String current) async {
+    final p = current.split(':');
+    final t = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: int.tryParse(p.first) ?? 22, minute: int.tryParse(p.last) ?? 0),
+    );
+    if (t == null) return;
+    app.settings.setSynced(key, '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}');
+    await app.rescheduleReminders();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = app.settings;
+    return Card(
+      child: Column(children: [
+        ListTile(
+          title: const Text('每天目标'),
+          trailing: DropdownButton<int>(
+            value: s.dailyMinutes,
+            items: [for (final m in const [10, 15, 20, 30, 45]) DropdownMenuItem(value: m, child: Text('$m 分钟'))],
+            onChanged: (v) {
+              if (v == null) return;
+              s.setSynced('daily_minutes', v);
+              app.rescheduleReminders();
+            },
+          ),
+        ),
+        ListTile(
+          title: const Text('每天最多新卡'),
+          trailing: DropdownButton<int>(
+            value: s.newPerDay,
+            items: [for (final m in const [5, 10, 15, 20, 30]) DropdownMenuItem(value: m, child: Text('$m 张'))],
+            onChanged: (v) => v == null ? null : s.setSynced('new_per_day', v),
+          ),
+        ),
+        ListTile(
+          title: const Text('每日提醒'),
+          subtitle: Text(app.reminders.status.isEmpty ? '三台设备共用这个时间' : app.reminders.status),
+          trailing: TextButton(onPressed: () => _pickTime(context, 'reminder_time', s.reminderTime), child: Text(s.reminderTime)),
+        ),
+        SwitchListTile(
+          title: const Text('没练完再提醒一次'),
+          subtitle: const Text('给一个 3 分钟迷你练习，保住连续天数'),
+          value: s.followupEnabled,
+          onChanged: (v) {
+            s.setSynced('followup_enabled', v);
+            app.rescheduleReminders();
+          },
+          secondary: TextButton(onPressed: () => _pickTime(context, 'followup_time', s.followupTime), child: Text(s.followupTime)),
+        ),
+        ListTile(
+          title: const Text('提醒权限与测试'),
+          subtitle: const Text('安卓：允许通知和“闹钟和提醒”；国产系统还要允许自启动、关闭电池优化'),
+          trailing: OutlinedButton(
+            onPressed: () async {
+              await app.reminders.requestPermissions();
+              await app.reminders.showTest();
+              await app.rescheduleReminders();
+            },
+            child: const Text('测试'),
+          ),
+        ),
+        ListTile(
+          title: const Text('朗读语速'),
+          subtitle: Slider(
+            value: s.speechRate.clamp(0.6, 1.3),
+            min: 0.6,
+            max: 1.3,
+            divisions: 7,
+            label: s.speechRate.toStringAsFixed(1),
+            onChanged: (v) => s.setSynced('speech_rate', double.parse(v.toStringAsFixed(1))),
+          ),
+        ),
+        SwitchListTile(
+          title: const Text('安静模式（本机）'),
+          subtitle: const Text('不方便出声时只做看和听的练习，对话改为打字'),
+          value: s.quietMode,
+          onChanged: (v) => s.setLocal('quiet_mode', v),
+        ),
+      ]),
+    );
+  }
+}
+
+class _ProvidersSection extends StatefulWidget {
+  const _ProvidersSection({required this.app});
+
+  final AppState app;
+
+  @override
+  State<_ProvidersSection> createState() => _ProvidersSectionState();
+}
+
+class _Field {
+  const _Field(this.section, this.key, this.label, {this.secret = false, this.hint = ''});
+
+  final String section;
+  final String key;
+  final String label;
+  final bool secret;
+  final String hint;
+}
+
+class _ProvidersSectionState extends State<_ProvidersSection> {
+  late ProviderConfig cfg = ProviderConfig(Map<String, dynamic>.from(_deepCopy(widget.app.settings.providers.raw)));
+  final Map<String, TextEditingController> ctrls = {};
+  final Map<String, String> testResult = {};
+  bool dirty = false;
+
+  static Map<String, dynamic> _deepCopy(Map<String, dynamic> m) =>
+      m.map((k, v) => MapEntry(k, v is Map ? _deepCopy(asMap(v)) : (v is List ? List.of(v) : v)));
+
+  static const providers = <String, (String, String, List<_Field>, List<String>)>{
+    'deepseek': ('DeepSeek', '对话、释义、纠错', [
+      _Field('deepseek', 'api_key', 'API Key', secret: true),
+      _Field('deepseek', 'model', '模型', hint: 'deepseek-flash'),
+    ], ['llm']),
+    'dashscope': ('通义千问（阿里云百炼）', '对话、语音识别、朗读', [
+      _Field('dashscope', 'api_key', 'API Key', secret: true),
+      _Field('dashscope', 'base_url', '接口地址', hint: 'https://dashscope.aliyuncs.com'),
+      _Field('dashscope', 'chat_model', '对话模型', hint: 'qwen-plus'),
+      _Field('dashscope', 'asr_model', '识别模型', hint: 'qwen3-asr-flash'),
+      _Field('dashscope', 'tts_model', '朗读模型', hint: 'qwen3-tts-flash'),
+      _Field('dashscope', 'tts_voice', '女声', hint: 'Jennifer（美式）'),
+      _Field('dashscope', 'tts_voice_male', '男声', hint: 'Ryan'),
+    ], ['llm', 'asr', 'tts']),
+    'azure': ('Azure 语音', '发音评测（含韵律）、美式朗读、识别', [
+      _Field('azure', 'key', '密钥', secret: true),
+      _Field('azure', 'region', '区域', hint: 'eastasia'),
+      _Field('azure', 'voice', '女声', hint: 'en-US-AvaNeural'),
+      _Field('azure', 'voice_male', '男声', hint: 'en-US-AndrewNeural'),
+    ], ['pron', 'tts', 'asr']),
+    'xfyun': ('讯飞开放平台', '发音评测、识别、朗读', [
+      _Field('xfyun', 'app_id', 'APPID'),
+      _Field('xfyun', 'api_key', 'APIKey', secret: true),
+      _Field('xfyun', 'api_secret', 'APISecret', secret: true),
+      _Field('xfyun', 'tts_voice', '发音人（vcn）', hint: 'xiaoyan；开通英文发音人后可填其 vcn'),
+    ], ['pron', 'asr', 'tts']),
+    'custom': ('其它 OpenAI 兼容接口', 'Kimi、智谱、OpenAI 等', [
+      _Field('custom', 'label', '名称'),
+      _Field('custom', 'base_url', '接口地址', hint: 'https://api.example.com/v1'),
+      _Field('custom', 'api_key', 'API Key', secret: true),
+      _Field('custom', 'model', '模型'),
+    ], ['llm']),
+  };
+
+  static const capNames = {'llm': '大模型', 'tts': '朗读', 'asr': '语音识别', 'pron': '发音评测'};
+  static const providerNames = {
+    'deepseek': 'DeepSeek',
+    'dashscope': '通义千问',
+    'azure': 'Azure',
+    'xfyun': '讯飞',
+    'custom': '其它接口',
+    'system': '系统朗读（离线）',
+    'asr': '识别比对（兜底）',
+  };
+
+  TextEditingController _ctrl(_Field f) => ctrls.putIfAbsent('${f.section}.${f.key}', () {
+        final c = TextEditingController(text: cfg.get(f.section, f.key));
+        c.addListener(() {
+          if (c.text != cfg.get(f.section, f.key)) {
+            cfg.set(f.section, f.key, c.text.trim());
+            if (!dirty) setState(() => dirty = true);
+          }
+        });
+        return c;
+      });
+
+  Future<void> _save() async {
+    await widget.app.settings.saveProviders(cfg);
+    setState(() => dirty = false);
+    widget.app.sync.scheduleSoon();
+    if (mounted) showMessage(context, '已保存，会自动同步到另外两台设备');
+  }
+
+  Future<void> _test(String id, String cap) async {
+    if (dirty) await _save();
+    setState(() => testResult['$id.$cap'] = '测试中…');
+    String r;
+    if (cap == 'llm') {
+      final p = buildLlmProviders(cfg).where((x) => x.id == id).firstOrNull;
+      if (p == null) {
+        r = '未填写完整';
+      } else {
+        try {
+          final text = await p.chat([const ChatMsg.user('Reply with exactly one word: OK')], maxTokens: 20);
+          r = '成功：$text';
+        } on Exception catch (e) {
+          r = '失败：$e';
+        }
+      }
+    } else {
+      r = await widget.app.speech.testProvider(id, cap);
+    }
+    if (mounted) setState(() => testResult['$id.$cap'] = r);
+  }
+
+  Future<void> _editOrder(String cap) async {
+    final order = List<String>.from(cfg.order(cap));
+    final all = switch (cap) {
+      'llm' => ['deepseek', 'dashscope', 'custom'],
+      'tts' => ['azure', 'dashscope', 'xfyun', 'system'],
+      'asr' => ['dashscope', 'azure', 'xfyun'],
+      _ => ['azure', 'xfyun', 'asr'],
+    };
+    for (final a in all) {
+      if (!order.contains(a)) order.add(a);
+    }
+    final r = await showDialog<List<String>>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setS) => AlertDialog(
+          title: Text('${capNames[cap]}：使用顺序'),
+          content: SizedBox(
+            width: 360,
+            height: 60.0 * order.length,
+            child: ReorderableListView(
+              buildDefaultDragHandles: true,
+              onReorderItem: (a, b) => setS(() => order.insert(b, order.removeAt(a))),
+              children: [
+                for (final id in order)
+                  ListTile(
+                    key: ValueKey(id),
+                    title: Text(providerNames[id] ?? id),
+                    subtitle: Text(cfg.has(id) ? '已配置' : '未配置（会跳过）'),
+                    trailing: const Icon(Icons.drag_handle),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('取消')),
+            FilledButton(onPressed: () => Navigator.pop(ctx, order), child: const Text('确定')),
+          ],
+        ),
+      ),
+    );
+    if (r != null) {
+      setState(() {
+        cfg.setOrder(cap, r);
+        dirty = true;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(children: [
+        Card(
+          child: Column(children: [
+            for (final cap in capNames.keys)
+              ListTile(
+                title: Text('${capNames[cap]}的使用顺序'),
+                subtitle: Text(cfg.order(cap).map((id) => '${providerNames[id] ?? id}${cfg.has(id) ? '' : '（未配置）'}').join(' → ')),
+                trailing: const Icon(Icons.swap_vert),
+                onTap: () => _editOrder(cap),
+              ),
+          ]),
+        ),
+        for (final e in providers.entries)
+          Card(
+            child: ExpansionTile(
+              title: Text(e.value.$1),
+              subtitle: Text('${e.value.$2}${cfg.has(e.key) ? ' · 已配置' : ''}'),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              children: [
+                for (final f in e.value.$3)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: TextField(
+                      controller: _ctrl(f),
+                      obscureText: f.secret,
+                      decoration: InputDecoration(labelText: f.label, hintText: f.hint),
+                    ),
+                  ),
+                const SizedBox(height: 8),
+                Wrap(spacing: 8, children: [
+                  for (final cap in e.value.$4)
+                    OutlinedButton(onPressed: () => _test(e.key, cap), child: Text('测试${capNames[cap]}')),
+                ]),
+                for (final cap in e.value.$4)
+                  if (testResult['${e.key}.$cap'] != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: SelectableText('${capNames[cap]}：${testResult['${e.key}.$cap']}'),
+                    ),
+              ],
+            ),
+          ),
+        if (dirty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: FilledButton.icon(onPressed: _save, icon: const Icon(Icons.save), label: const Text('保存服务设置')),
+          ),
+      ]);
+}

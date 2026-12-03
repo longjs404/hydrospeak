@@ -1,0 +1,168 @@
+name: 测试与打包
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.50.1'
+  PYTHON_VERSION: '3.12'
+
+jobs:
+  test:
+    name: 测试（Flutter + Hub）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Flutter 静态检查与测试
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Hub 测试
+        working-directory: hub
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest -q
+
+  android:
+    name: 安卓 APK
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: 签名密钥（仓库机密里有就用，没有就用调试签名）
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > app/android/app/hydrospeak-release.jks
+            printf 'storeFile=hydrospeak-release.jks\nstorePassword=%s\nkeyAlias=hydrospeak\nkeyPassword=%s\n' "$KEY_PASSWORD" "$KEY_PASSWORD" > app/android/app/key.properties
+            echo "使用固定签名"
+          else
+            echo "::warning::没有配置 ANDROID_KEYSTORE_BASE64，本次 APK 用调试签名，不能覆盖安装固定签名的版本"
+          fi
+      - name: 打包
+        working-directory: app
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | sed -E 's/version: *([0-9.]+).*/\1/')
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          flutter pub get
+          flutter build apk --release --build-number=${{ github.run_number }} --target-platform android-arm,android-arm64
+          mkdir -p ../dist
+          cp build/app/outputs/flutter-apk/app-release.apk "../dist/HydroSpeak-${VERSION}-${{ github.run_number }}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: dist/*.apk
+          retention-days: 30
+
+  windows:
+    name: Windows 安装包 + Hub
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: 版本号
+        shell: bash
+        run: |
+          VERSION=$(grep '^version:' app/pubspec.yaml | sed -E 's/version: *([0-9.]+).*/\1/')
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - name: 编译 Windows 应用
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter build windows --release --build-number=${{ github.run_number }}
+      - name: 安装包（Inno Setup）
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          & $iscc "/DAppVersion=$env:VERSION" "/DBuildNumber=${{ github.run_number }}" packaging\windows\HydroSpeak.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path app\build\windows\x64\runner\Release\* -DestinationPath "dist\HydroSpeak-$env:VERSION-portable.zip"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: 打包 Hub
+        working-directory: hub
+        shell: pwsh
+        run: |
+          python -m pip install -r requirements.txt pyinstaller
+          python -m PyInstaller --noconfirm --clean --distpath dist --workpath build packaging\hub.spec
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # 冒烟测试：不开窗口启动 Hub，确认健康检查能通
+          $env:HYDROSPEAK_HUB_HOME = "$PWD\smoke_home"
+          $p = Start-Process -FilePath dist\HydroSpeakHub\HydroSpeakHub.exe -ArgumentList "--no-window" -PassThru
+          $ok = $false
+          for ($i = 0; $i -lt 30; $i++) {
+            Start-Sleep -Seconds 1
+            try { $r = Invoke-RestMethod http://127.0.0.1:8790/api/health; if ($r.name -eq 'hydrospeak-hub') { $ok = $true; break } } catch {}
+          }
+          Stop-Process -Id $p.Id -Force
+          if (-not $ok) { Write-Error "Hub 冒烟测试失败"; exit 1 }
+          Compress-Archive -Path dist\HydroSpeakHub -DestinationPath "..\dist\HydroSpeakHub-$env:VERSION.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/*
+          retention-days: 30
+
+  release:
+    name: 发布到 Releases（latest）
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: 发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la dist
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            gh release create "$GITHUB_REF_NAME" dist/* --title "HydroSpeak $GITHUB_REF_NAME" --notes "正式版 $GITHUB_REF_NAME"
+          else
+            gh release delete latest --yes --cleanup-tag || true
+            gh release create latest dist/* --prerelease --target "$GITHUB_SHA" \
+              --title "最新构建 #${{ github.run_number }}" \
+              --notes "main 分支最新提交 ${GITHUB_SHA::7} 自动打包。Windows 装 HydroSpeak-Setup；手机装 .apk；口袋盘电脑解压 HydroSpeakHub 后双击运行。"
+          fi

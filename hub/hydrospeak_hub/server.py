@@ -1,0 +1,132 @@
+"""Hub 的 HTTP 接口。除 / 和 /api/health 外都要求令牌（请求头 Authorization: Bearer <令牌>，
+或者在链接里带 ?token=<令牌>，后者用于在系统 PDF 阅读器里直接打开原文）。"""
+from __future__ import annotations
+
+import hmac
+import html
+import time
+from pathlib import Path
+
+from fastapi import Body, Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi.responses import FileResponse, HTMLResponse
+
+from . import __version__
+from .library import Library, LibraryError
+from .netinfo import addresses
+from .syncstore import SyncError, SyncStore
+from .terms import TermJob
+
+
+def create_app(cfg: dict, home: Path) -> FastAPI:
+    app = FastAPI(title="HydroSpeak Hub", version=__version__, docs_url=None, redoc_url=None)
+    store = SyncStore(Path(home) / "sync.db")
+    library = Library(cfg["library"], Path(home) / "cache")
+    terms = TermJob(library, Path(home) / "cache" / "terms", cfg["library"].get("own_docs_dir") or "")
+    app.state.store, app.state.library, app.state.terms, app.state.cfg = store, library, terms, cfg
+
+    def auth(authorization: str | None = Header(default=None), token: str | None = Query(default=None)) -> None:
+        given = ""
+        if authorization and authorization.lower().startswith("bearer "):
+            given = authorization[7:].strip()
+        elif token:
+            given = token.strip()
+        if not given or not hmac.compare_digest(given.encode("utf-8"), str(cfg["token"]).encode("utf-8")):
+            raise HTTPException(status_code=401, detail="令牌不正确：请在应用设置里填写 Hub 窗口上显示的令牌")
+
+    def lib_call(fn, *args):
+        try:
+            return fn(*args)
+        except KeyError:
+            raise HTTPException(status_code=404, detail="找不到这篇文献（可能已从 EndNote 删除）")
+        except LibraryError as e:
+            raise HTTPException(status_code=503, detail=str(e))
+
+    @app.get("/", response_class=HTMLResponse)
+    def index(request: Request):
+        local = request.client is not None and request.client.host in ("127.0.0.1", "::1", "localhost")
+        port = cfg["server"]["port"]
+        lines = [f"<li>{html.escape(a['label'])}：http://{html.escape(a['host'])}:{port}</li>" for a in addresses()]
+        try:
+            st = library.refresh()
+            lib = f"已读取 {st['records']} 条文献（PDF {st['with_pdf']}，要点笔记 {st['with_md']}）"
+        except LibraryError as e:
+            lib = f"文献库不可用：{e}"
+        token = html.escape(cfg["token"]) if local else "（只在 Hub 所在电脑上显示）"
+        return (f"<!doctype html><meta charset='utf-8'><title>HydroSpeak Hub</title>"
+                f"<body style='font-family:Microsoft YaHei UI,sans-serif;max-width:720px;margin:40px auto;color:#142033'>"
+                f"<h2 style='color:#1f5fc8'>HydroSpeak Hub {__version__} 正在运行</h2><p>在应用的设置里填写下面任一地址和令牌：</p>"
+                f"<ul>{''.join(lines)}</ul><p>令牌：<code>{token}</code></p><p>{html.escape(lib)}</p>"
+                f"<p>同步事件：{store.stats()['events']} 条；设备：{len(store.devices())} 台</p></body>")
+
+    @app.get("/api/health")
+    def health():
+        return {"ok": True, "name": "hydrospeak-hub", "version": __version__, "time": int(time.time() * 1000)}
+
+    @app.get("/api/info", dependencies=[Depends(auth)])
+    def info():
+        try:
+            lib = library.refresh()
+        except LibraryError as e:
+            lib = {"state": "error", "message": str(e)}
+        return {"version": __version__, "library": lib, "sync": store.stats(), "devices": store.devices(),
+                "terms": terms.status(), "time": int(time.time() * 1000)}
+
+    # ---------- 同步 ----------
+    @app.post("/api/sync/push", dependencies=[Depends(auth)])
+    def push(body: dict = Body(...)):
+        try:
+            return store.push(body.get("device_id"), body.get("events") or [], body.get("device_name") or "",
+                              body.get("platform") or "")
+        except SyncError as e:
+            raise HTTPException(status_code=400, detail=str(e))
+
+    @app.get("/api/sync/pull", dependencies=[Depends(auth)])
+    def pull(after: int = 0, limit: int = 1000, exclude: str = "", device_name: str = "", platform: str = ""):
+        if exclude:
+            store.touch(exclude, device_name, platform)
+        return store.pull(after, limit, exclude)
+
+    @app.get("/api/profile", dependencies=[Depends(auth)])
+    def get_profile():
+        return store.get_blob("profile") or {"data": "", "updated": 0}
+
+    @app.put("/api/profile", dependencies=[Depends(auth)])
+    def put_profile(body: dict = Body(...)):
+        try:
+            return store.put_blob("profile", body.get("data") or "")
+        except SyncError as e:
+            raise HTTPException(status_code=400, detail=str(e))
+
+    # ---------- 文献库 ----------
+    @app.post("/api/library/refresh", dependencies=[Depends(auth)])
+    def refresh():
+        return lib_call(library.refresh, True)
+
+    @app.get("/api/papers", dependencies=[Depends(auth)])
+    def papers():
+        return {"papers": lib_call(library.papers), "library": library.status}
+
+    @app.get("/api/papers/{rid}", dependencies=[Depends(auth)])
+    def paper(rid: int):
+        return lib_call(library.paper, rid)
+
+    @app.get("/api/papers/{rid}/text", dependencies=[Depends(auth)])
+    def paper_text(rid: int):
+        return lib_call(library.paper_text, rid)
+
+    @app.get("/api/papers/{rid}/pdf", dependencies=[Depends(auth)])
+    def paper_pdf(rid: int):
+        path = lib_call(library.pdf_file, rid)
+        return FileResponse(path, media_type="application/pdf", filename=f"paper-{rid}.pdf",
+                            content_disposition_type="inline")
+
+    # ---------- 术语 ----------
+    @app.post("/api/terms/scan", dependencies=[Depends(auth)])
+    def terms_scan(max_papers: int = 0):
+        return terms.start(max_papers)
+
+    @app.get("/api/terms", dependencies=[Depends(auth)])
+    def terms_get():
+        return {"status": terms.status(), "result": terms.result()}
+
+    return app

@@ -1,0 +1,30 @@
+term,kind,aliases
+机器学习,方法,machine learning|ML
+深度学习,方法,deep learning|neural network|neural networks|神经网络|DL
+LSTM,方法,long short-term memory|长短期记忆
+循环神经网络,方法,recurrent neural network|RNN|GRU|gated recurrent unit
+Transformer,方法,transformer|self-attention|attention mechanism
+卷积神经网络,方法,convolutional neural network|CNN|ConvLSTM|U-Net
+图神经网络,方法,graph neural network|GNN|graph convolutional network|GCN
+随机森林,方法,random forest|random forests|RF
+梯度提升,方法,gradient boosting|XGBoost|LightGBM|GBDT|CatBoost
+支持向量机,方法,support vector machine|SVM|support vector regression|SVR
+可微分建模,方法,differentiable modeling|differentiable modelling|differentiable parameter learning|differentiable model|dPL|可微分模型|可微分
+物理引导机器学习,方法,physics-informed|physics-guided|hybrid modeling|hybrid model|混合模型|物理约束
+数据驱动,方法,data-driven|data driven|数据驱动模型
+可解释性,方法,explainable|interpretability|interpretable|XAI|SHAP
+特征重要性,方法,feature importance|permutation importance|integrated gradients|积分梯度
+迁移学习,方法,transfer learning
+基础模型,方法,foundation model|foundation models|pretrained model|pre-trained model|预训练模型|大模型
+AI 天气预报,方法,AI weather forecasting|data-driven weather forecasting|Pangu-Weather|GraphCast|FourCastNet|FuXi|伏羲|盘古
+生成模型,方法,generative model|diffusion model|generative adversarial network|GAN|扩散模型
+神经算子,方法,neural operator|Fourier neural operator|FNO|DeepONet
+自动微分,方法,automatic differentiation|autodiff|backpropagation|反向传播
+损失函数,方法,loss function|objective function|目标函数
+泛化能力,主题,generalization|generalisation|overfitting|out-of-sample|extrapolation|泛化|过拟合|外推
+因果推断,方法,causal inference|causal discovery|causality|Granger causality|information flow|因果|信息流
+聚类,方法,clustering|k-means|self-organizing map|SOM|聚类分析
+降维,方法,dimensionality reduction|principal component analysis|PCA|empirical orthogonal function|EOF|主成分分析|经验正交函数
+超参数优化,方法,hyperparameter tuning|hyperparameter optimization|超参数
+不确定性量化,方法,uncertainty quantification|Bayesian|Monte Carlo|贝叶斯|蒙特卡洛
+时间序列预测,方法,time series forecasting|time series prediction|sequence-to-sequence|seq2seq|时间序列

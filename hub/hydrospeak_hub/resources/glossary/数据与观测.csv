@@ -1,0 +1,23 @@
+term,kind,aliases
+再分析,数据,reanalysis|ERA5|ERA5-Land|MERRA-2|JRA-55
+CMIP6,数据,CMIP5|CMIP|SSP|RCP|共享社会经济路径
+ISIMIP,数据,ISIMIP3b|ISIMIP2b
+卫星降水,数据,satellite precipitation|GPM|IMERG|TRMM
+站点观测,数据,gauge|rain gauge|station observations|in situ|台站观测|观测站
+格点降水数据,数据,gridded precipitation|CMFD|APHRODITE|GPCC|CHIRPS
+光学遥感数据,数据,MODIS|Landsat|Sentinel-2|光学遥感
+雷达,数据,radar|weather radar|SAR|InSAR|Sentinel-1|合成孔径雷达|降水雷达
+微波遥感,数据,passive microwave|microwave remote sensing|SMAP|SMOS|AMSR-E|AMSR2
+卫星测高,数据,altimetry|ICESat|ICESat-2|laser altimetry|激光测高
+数字高程模型,数据,digital elevation model|DEM|SRTM|topography|地形数据
+通量观测,数据,eddy covariance|flux tower|FLUXNET|涡度相关|通量塔
+探空,数据,radiosonde|radiosondes|sounding|探空观测
+径流观测,数据,streamflow observations|discharge observations|gauging station|hydrological station|GRDC|水文站
+蒸散发产品,数据,evapotranspiration product|GLEAM|MOD16
+冰川编目,数据,glacier inventory|Randolph Glacier Inventory|RGI|GLIMS
+冻土分布图,数据,permafrost map|permafrost distribution|permafrost extent|冻土分布
+积雪产品,数据,snow cover product|snow product|GlobSnow
+陆面同化数据,数据,GLDAS|CLDAS|land data assimilation|陆面数据同化
+高分辨率气候数据,数据,high-resolution climate data|CHELSA|WorldClim|TerraClimate|High Asia Refined analysis|TPReanalysis
+数据稀缺,主题,data scarcity|data-scarce|data sparse|sparse observations|观测稀少|资料稀缺
+观测误差,主题,observational uncertainty|gauge undercatch|undercatch|measurement error|雨量计漏测

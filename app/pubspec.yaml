@@ -1,0 +1,71 @@
+name: hydrospeak
+description: "HydroSpeak: hydrometeorology English trainer"
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.5+1
+  http: ^1.6.0
+  sqlite3: ^3.9.2
+  path_provider: ^2.1.6
+  path: ^1.9.1
+  uuid: ^4.6.0
+  crypto: ^3.0.8
+  cryptography: ^2.9.0
+  fsrs: ^2.0.1
+  web_socket_channel: ^3.0.3
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  record: ^7.2.0
+  audioplayers: ^6.8.1
+  flutter_tts: ^4.2.5
+  url_launcher: ^6.3.3
+  flutter_secure_storage: ^10.3.4
+  intl: ^0.20.3
+  xml: ^7.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  async: ^2.13.1
+  stream_channel: ^2.1.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content/
+    - assets/icon/
+
+# 本地测试（Linux）用系统自带的 SQLite；Windows 和安卓打包时由 sqlite3 包自动下载官方预编译库
+hooks:
+  user_defines:
+    sqlite3:
+      source:
+        linux: system
+        default: sqlite3
+      name:
+        linux: /usr/lib/x86_64-linux-gnu/libsqlite3.so.0
+
+flutter_launcher_icons:
+  android: true
+  image_path: "assets/icon/app_icon.png"
+  adaptive_icon_background: "#1F5FC8"
+  adaptive_icon_foreground: "assets/icon/app_icon_fg.png"
+  min_sdk_android: 21
+  windows:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    icon_size: 256
