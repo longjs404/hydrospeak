@@ -250,6 +250,10 @@ class HubClient {
         final data = jsonDecode(utf8.decode(r.bytes, allowMalformed: true));
         if (data is Map) detail = asStr(data['detail']);
       } catch (_) {}
+      if (r.status == 404 && detail == 'Not Found') {
+        // 路由不存在：Hub 还是旧版本
+        throw HubException('Hub 版本太旧，没有这项功能：请在口袋盘电脑上换成最新的 HydroSpeakHub（仓库 Releases → latest）', status: 404);
+      }
       throw HubException(detail.isNotEmpty ? detail : 'Hub 返回错误 ${r.status}', status: r.status);
     }
   }

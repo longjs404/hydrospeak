@@ -1,4 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:hydrospeak/app_state.dart';
 import 'package:hydrospeak/core/db.dart';
 import 'package:hydrospeak/core/events.dart';
 import 'package:hydrospeak/core/projector.dart';
@@ -177,6 +182,20 @@ void main() {
     d.settings.setLocal('hub_token', 'wrong');
     expect(await d.sync.syncNow(), isFalse);
     expect(d.sync.message, contains('令牌'));
+  });
+
+  test('Hub 还是旧版本、没有新接口时提示更新 Hub', () async {
+    final c = HubClient('hub.test:8790', 'tok',
+        client: MockClient((req) async => req.url.path.contains('/vocab')
+            ? http.Response('{"detail":"Not Found"}', 404)
+            : http.Response('{"detail":"找不到这篇文献（可能已从 EndNote 删除）"}', 404)));
+    await expectLater(c.vocab(7), throwsA(predicate((e) => '$e'.contains('Hub 版本太旧'))));
+    await expectLater(c.annotationStatus(7), throwsA(predicate((e) => '$e'.contains('找不到这篇文献'))));
+  });
+
+  test('版本号和 pubspec.yaml 一致', () {
+    final line = File('pubspec.yaml').readAsLinesSync().firstWhere((l) => l.startsWith('version:'));
+    expect(line.split(':').last.trim().split('+').first, AppState.version);
   });
 
   test('工具函数', () {

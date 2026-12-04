@@ -37,7 +37,7 @@ class SettingsPage extends StatelessWidget {
         const SectionTitle('关于'),
         Card(
           child: Column(children: [
-            ListTile(title: const Text('HydroSpeak 0.1.0'), subtitle: Text('本机 ID：${app.log.deviceId}\n本机事件 ${app.db.select('SELECT count(*) AS n FROM events').first['n']} 条')),
+            ListTile(title: const Text('HydroSpeak ${AppState.version}'), subtitle: Text('本机 ID：${app.log.deviceId}\n本机事件 ${app.db.select('SELECT count(*) AS n FROM events').first['n']} 条')),
             ListTile(
               leading: const Icon(Icons.build_outlined),
               title: const Text('重建本地数据'),
