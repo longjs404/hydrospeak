@@ -94,7 +94,7 @@ def _setup_logging(home: Path) -> Path:
 
 def main() -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from hydrospeak_hub import __version__, config, connect
+    from hydrospeak_hub import __version__, config, connect, relay
     from hydrospeak_hub.netinfo import addresses
 
     home = config.home()
@@ -129,8 +129,28 @@ def main() -> int:
         _message_box("HydroSpeak Hub 无法启动", f"服务启动失败，详见日志：{log_dir}")
         return 1
     logging.info("Hub %s 已启动，端口 %s", __version__, port)
+    relay_box: dict = {"worker": None}
+
+    def start_relay():
+        old = relay_box["worker"]
+        if old is not None:
+            old.stop()
+            relay_box["worker"] = None
+        rc = cfg.get("relay") or {}
+        if rc.get("enabled") and rc.get("bucket") and rc.get("access_key_id"):
+            try:
+                w = relay.RelayWorker(rc, cfg["token"], relay.forward_local(port, cfg["token"]))
+                w.start()
+                relay_box["worker"] = w
+                logging.info("OSS 中转已启动：%s/%s", rc.get("endpoint"), rc.get("bucket"))
+            except Exception as e:  # noqa: BLE001
+                logging.error("OSS 中转启动失败：%s", e)
+
+    start_relay()
 
     def stop():
+        if relay_box["worker"] is not None:
+            relay_box["worker"].stop()
         server.should_exit = True
         thread.join(timeout=5)
 
@@ -237,6 +257,97 @@ def main() -> int:
     tk.Button(code_row, text="显示二维码", command=show_qr, relief="groove", padx=10, pady=2, font=font).pack(
         side="left", padx=(10, 0))
     tk.Label(code_row, textvariable=status_var, bg=WHITE, fg="#1d7a3a", font=small).pack(side="left", padx=10)
+
+    relay_var = tk.StringVar()
+
+    def refresh_relay_status():
+        w = relay_box["worker"]
+        rc = cfg.get("relay") or {}
+        if w is None:
+            relay_var.set("OSS 中转：未启用（没有 Tailscale 时，手机可经你的阿里云 OSS 连到 Hub）"
+                          if not rc.get("enabled") else "OSS 中转：启动失败，详见日志")
+        else:
+            st = w.status()
+            relay_var.set(f"OSS 中转：{'出错：' + st['error'] if st['error'] else '运行中'}，"
+                          f"已转发 {st['handled']} 个请求（{rc.get('bucket')}）")
+        root.after(3000, refresh_relay_status)
+
+    def relay_dialog():
+        rc = dict(cfg.get("relay") or {})
+        top = tk.Toplevel(root)
+        top.title("OSS 中转设置")
+        top.configure(bg=WHITE)
+        top.resizable(False, False)
+        frm = tk.Frame(top, bg=WHITE, padx=18, pady=14)
+        frm.pack()
+        tk.Label(frm, text="在阿里云开通 OSS、建一个私有存储桶和只能访问它的 AccessKey（步骤见仓库 docs/OSS.md），"
+                           "填在下面。数据用令牌加密后才放进存储桶。", bg=WHITE, fg=GREY, font=small, wraplength=430,
+                 justify="left").grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 8))
+        fields = [("Endpoint", "endpoint", "例如 oss-cn-beijing.aliyuncs.com"), ("Bucket", "bucket", ""),
+                  ("AccessKey ID", "access_key_id", ""), ("AccessKey Secret", "access_key_secret", ""),
+                  ("前缀", "prefix", "")]
+        entries = {}
+        for i, (label, key, hint) in enumerate(fields, start=1):
+            tk.Label(frm, text=label, bg=WHITE, fg=INK, font=small).grid(row=i, column=0, sticky="w", pady=3)
+            e = tk.Entry(frm, width=40, font=font, show="•" if key == "access_key_secret" else "")
+            e.insert(0, rc.get(key, "hydrospeak/" if key == "prefix" else ""))
+            e.grid(row=i, column=1, sticky="w", pady=3)
+            entries[key] = e
+        enabled = tk.BooleanVar(value=bool(rc.get("enabled")))
+        tk.Checkbutton(frm, text="启用 OSS 中转", variable=enabled, bg=WHITE, font=small).grid(
+            row=len(fields) + 1, column=1, sticky="w")
+        msg = tk.StringVar()
+        tk.Label(frm, textvariable=msg, bg=WHITE, fg=INK, font=small, wraplength=430, justify="left").grid(
+            row=len(fields) + 3, column=0, columnspan=2, sticky="w", pady=(6, 0))
+
+        def collect() -> dict:
+            out = {k: e.get().strip() for k, e in entries.items()}
+            out["endpoint"] = out["endpoint"].replace("https://", "").replace("http://", "").strip("/")
+            host = out["endpoint"]
+            out["region"] = host[4:].split(".")[0].replace("-internal", "") if host.startswith("oss-") else ""
+            out["prefix"] = (out["prefix"] or "hydrospeak/").rstrip("/") + "/"
+            out["enabled"] = enabled.get()
+            return out
+
+        def test():
+            c = collect()
+            if not all(c[k] for k in ("endpoint", "region", "bucket", "access_key_id", "access_key_secret")):
+                msg.set("请把五项都填好（Endpoint 形如 oss-cn-beijing.aliyuncs.com）")
+                return
+            msg.set("正在测试…")
+
+            def run():
+                try:
+                    text = relay.self_test(c, cfg["token"])
+                except Exception as e:  # noqa: BLE001
+                    text = f"测试失败：{e}"
+                root.after(0, lambda: msg.set(text))
+
+            threading.Thread(target=run, daemon=True).start()
+
+        def save():
+            c = collect()
+            cfg["relay"] = c
+            config.save(cfg)
+            start_relay()
+            top.destroy()
+            messagebox.showinfo("已保存", "OSS 中转设置已保存。\n\n请在手机和另一台电脑上重新扫码或粘贴连接码，"
+                                         "它们才会知道怎么经 OSS 连到 Hub。")
+
+        btn = tk.Frame(frm, bg=WHITE)
+        btn.grid(row=len(fields) + 2, column=1, sticky="w", pady=(8, 0))
+        tk.Button(btn, text="测试连接", command=test, relief="groove", padx=10, font=small).pack(side="left")
+        tk.Button(btn, text="保存", command=save, bg=BLUE, fg=WHITE, relief="flat", padx=14, font=small).pack(
+            side="left", padx=8)
+        tk.Button(btn, text="取消", command=top.destroy, relief="groove", padx=10, font=small).pack(side="left")
+
+    relay_row = tk.Frame(body, bg=WHITE)
+    relay_row.pack(anchor="w", fill="x", pady=(10, 0))
+    tk.Label(relay_row, textvariable=relay_var, bg=WHITE, fg=GREY, font=small, wraplength=380, justify="left").pack(
+        side="left")
+    tk.Button(relay_row, text="设置…", command=relay_dialog, relief="groove", padx=8, font=small).pack(
+        side="left", padx=8)
+    refresh_relay_status()
 
     lib_var = tk.StringVar()
 

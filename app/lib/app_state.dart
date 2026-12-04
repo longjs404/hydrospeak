@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
+import 'core/connection.dart';
 import 'core/content.dart';
 import 'core/db.dart';
 import 'core/dictionary.dart';
@@ -21,6 +22,7 @@ import 'core/util.dart';
 import 'services/audio.dart';
 import 'services/hub.dart';
 import 'services/hub_connection.dart';
+import 'services/relay.dart';
 import 'services/llm.dart';
 import 'services/reminders.dart';
 import 'services/speech.dart';
@@ -106,7 +108,7 @@ class AppState extends ChangeNotifier {
       scenarios: await rootBundle.loadString('assets/content/scenarios.json'),
       drills: await rootBundle.loadString('assets/content/drills.json'),
     );
-    final connection = HubConnection(settings);
+    final connection = HubConnection(settings, relayFactory: (cfg, token) => RelayRoute(cfg, token));
     final state = AppState._(
       db: db,
       log: log,
@@ -132,11 +134,12 @@ class AppState extends ChangeNotifier {
       String deviceId = 'test-device',
       SecretStore? secrets,
       http.Client Function()? httpFactory,
+      HubRoute Function(RelayConfig relay, String token)? relayFactory,
       OfflineDictionary? dictionary}) {
     final d = db ?? AppDatabase.memory();
     final log = EventLog(d, Projector(d), deviceId: deviceId);
     final settings = Settings(d, log, secrets ?? MemorySecretStore());
-    final connection = HubConnection(settings, httpFactory: httpFactory);
+    final connection = HubConnection(settings, httpFactory: httpFactory, relayFactory: relayFactory);
     return AppState._(
       db: d,
       log: log,

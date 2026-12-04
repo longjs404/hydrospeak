@@ -10,6 +10,7 @@ import '../core/settings.dart';
 import '../core/util.dart';
 import '../services/hub.dart';
 import '../services/llm.dart';
+import '../services/relay.dart';
 import 'common.dart';
 import 'scan_page.dart';
 
@@ -24,6 +25,8 @@ class SettingsPage extends StatelessWidget {
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
         const SectionTitle('Hub（口袋盘电脑上的同步和论文服务）'),
         _HubSection(app: app),
+        const SectionTitle('OSS 中转（没有 Tailscale 时用）'),
+        _RelaySection(app: app),
         const SectionTitle('学习与提醒'),
         _StudySection(app: app),
         const SectionTitle('生词标注（精读高亮、写入 PDF）'),
@@ -191,6 +194,106 @@ class _HubSectionState extends State<_HubSection> {
           ]),
         ),
       );
+}
+
+class _RelaySection extends StatefulWidget {
+  const _RelaySection({required this.app});
+
+  final AppState app;
+
+  @override
+  State<_RelaySection> createState() => _RelaySectionState();
+}
+
+class _RelaySectionState extends State<_RelaySection> {
+  String result = '';
+  bool busy = false;
+
+  Future<void> _test() async {
+    final cfg = widget.app.settings.relay;
+    final token = widget.app.settings.hubToken;
+    if (cfg == null || token.isEmpty) return;
+    setState(() {
+      busy = true;
+      result = '';
+    });
+    final route = RelayRoute(cfg, token);
+    try {
+      result = await route.selfTest();
+    } on Exception catch (e) {
+      result = '$e';
+    } finally {
+      route.close();
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> _edit() async {
+    final cur = widget.app.settings.relay;
+    final c = {
+      'endpoint': TextEditingController(text: cur?.endpoint ?? ''),
+      'bucket': TextEditingController(text: cur?.bucket ?? ''),
+      'access_key_id': TextEditingController(text: cur?.accessKeyId ?? ''),
+      'access_key_secret': TextEditingController(text: cur?.accessKeySecret ?? ''),
+      'prefix': TextEditingController(text: cur?.prefix ?? 'hydrospeak/'),
+    };
+    const labels = {
+      'endpoint': 'Endpoint（例如 oss-cn-beijing.aliyuncs.com）',
+      'bucket': 'Bucket',
+      'access_key_id': 'AccessKey ID',
+      'access_key_secret': 'AccessKey Secret',
+      'prefix': '前缀',
+    };
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('OSS 中转'),
+        content: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Text('一般不用手填：在 Hub 窗口设置好 OSS 中转后，重新扫码或粘贴连接码即可。', style: TextStyle(fontSize: 12)),
+            for (final e in c.entries)
+              TextField(
+                controller: e.value,
+                obscureText: e.key == 'access_key_secret',
+                decoration: InputDecoration(labelText: labels[e.key]),
+              ),
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('取消')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('保存')),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    final cfg = RelayConfig.fromJson({for (final e in c.entries) e.key: e.value.text});
+    await widget.app.settings.saveRelay(cfg);
+    if (cfg == null && mounted) showMessage(context, '没有填全，已清除 OSS 中转设置');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cfg = widget.app.settings.relay;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(cfg == null
+              ? '未设置。手机不能开 Tailscale（例如要用别的 VPN）或不在同一网络时，可以经你自己的阿里云 OSS 存储桶连到 Hub；'
+                  '在 Hub 窗口里设置好后，重新扫码或粘贴连接码。'
+              : '已设置：${cfg.bucket}（${cfg.region}）。直连地址都连不上时，自动改走 OSS 中转；打开没缓存过的论文要等几秒。'),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            if (cfg != null) FilledButton.tonal(onPressed: busy ? null : _test, child: Text(busy ? '正在测试…' : '测试中转')),
+            OutlinedButton(onPressed: busy ? null : _edit, child: Text(cfg == null ? '手动填写' : '修改')),
+            if (cfg != null)
+              TextButton(onPressed: busy ? null : () => widget.app.settings.saveRelay(null), child: const Text('不用中转')),
+          ]),
+          if (result.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: SelectableText(result)),
+        ]),
+      ),
+    );
+  }
 }
 
 class _VocabSection extends StatelessWidget {
