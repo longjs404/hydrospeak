@@ -6,21 +6,25 @@ import '../../services/prompts.dart';
 import '../common.dart';
 import '../speak/practice_page.dart';
 
-/// 划词释义：先查内置术语表（领域含义），再请大模型结合上下文解释。
-Future<void> showWordSheet(BuildContext context, String word, String sentence, {Map<String, dynamic> source = const {}}) =>
+/// 划词释义：先给出个人术语库、内置术语表或离线词典的结果（不用等），需要时再请大模型结合上下文解释。
+/// [item] 是 Hub 挑出的生词（可选）；[onKnown] 在点“已认识”后回调，用于刷新高亮。
+Future<void> showWordSheet(BuildContext context, String word, String sentence,
+        {Map<String, dynamic> source = const {}, Map<String, dynamic>? item, void Function(String key)? onKnown}) =>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => _WordSheet(word: word, sentence: sentence, source: source),
+      builder: (_) => _WordSheet(word: word, sentence: sentence, source: source, item: item, onKnown: onKnown),
     );
 
 class _WordSheet extends StatefulWidget {
-  const _WordSheet({required this.word, required this.sentence, required this.source});
+  const _WordSheet({required this.word, required this.sentence, required this.source, this.item, this.onKnown});
 
   final String word;
   final String sentence;
   final Map<String, dynamic> source;
+  final Map<String, dynamic>? item;
+  final void Function(String key)? onKnown;
 
   @override
   State<_WordSheet> createState() => _WordSheetState();
@@ -31,18 +35,27 @@ class _WordSheetState extends State<_WordSheet> {
   bool loading = false;
   bool saved = false;
   late final AppState app = appOf(context, listen: false);
+  late final quick = app.quickLookup(widget.word);
+  late final bool isTerm = asStr(widget.item?['kind']) == 'term' || quick.source == '术语表' || quick.source == '我的术语库';
+
+  /// 记“已认识”用的键：Hub 生词的 key，或词典原形。
+  String get knownKey => asStr(widget.item?['key'], quick.entry?.lemma ?? widget.word.trim().toLowerCase());
+
+  String get headword => asStr(ai?['term'], asStr(widget.item?['text'], widget.word.trim()));
 
   @override
   void initState() {
     super.initState();
-    if (app.llm.available) WidgetsBinding.instance.addPostFrameCallback((_) => _ask());
+    if (app.llm.available && quick.zh.isEmpty && asStr(widget.item?['zh']).isEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _ask());
+    }
   }
 
   Future<void> _ask() async {
     setState(() => loading = true);
     final g = app.content.glossary.lookup(widget.word);
-    final r = await guarded(context,
-        () => app.llm.chatJson(Prompts.define(widget.word, widget.sentence, glossaryHint: g == null ? '' : '${g.en} = ${g.zh}')));
+    final hint = g != null ? '${g.en} = ${g.zh}' : (quick.zh.isEmpty ? '' : '${widget.word}: ${quick.zh}');
+    final r = await guarded(context, () => app.llm.chatJson(Prompts.define(widget.word, widget.sentence, glossaryHint: hint)));
     if (mounted) {
       setState(() {
         ai = r;
@@ -53,75 +66,97 @@ class _WordSheetState extends State<_WordSheet> {
 
   void _save() {
     final g = app.content.glossary.lookup(widget.word);
-    final term = asStr(ai?['term'], widget.word).trim();
-    final zh = asStr(ai?['zh'], g?.zh ?? '');
-    app.study.upsertTerm({
-      'term': term,
-      'zh': zh,
-      'ipa': asStr(ai?['ipa']),
-      'stress': asStr(ai?['stress']),
-      'note': [asStr(ai?['meaning']), asStr(ai?['note']), g?.note ?? ''].where((s) => s.isNotEmpty).join('；'),
-      'examples': [
-        {'text': widget.sentence, ...widget.source},
-      ],
-      'source': 'reading',
-    });
+    final term = headword;
+    final zh = asStr(ai?['zh'], asStr(widget.item?['zh'], quick.zh));
+    final ipa = asStr(ai?['ipa'], asStr(widget.item?['ipa'], quick.ipa));
+    if (isTerm) {
+      app.study.upsertTerm({
+        'term': term,
+        'zh': zh,
+        'ipa': ipa,
+        'stress': asStr(ai?['stress']),
+        'note': [asStr(ai?['meaning']), asStr(ai?['note']), g?.note ?? ''].where((s) => s.isNotEmpty).join('；'),
+        'examples': [
+          {'text': widget.sentence, ...widget.source},
+        ],
+        'source': 'reading',
+      });
+    }
     app.study.addCard(
-      kind: 'term',
+      kind: isTerm ? 'term' : 'word',
       front: '$zh${asStr(ai?['pos']).isEmpty ? '' : '（${asStr(ai?['pos'])}）'}',
       back: term,
-      note: [asStr(ai?['ipa']), asStr(ai?['stress']), widget.sentence].where((s) => s.isNotEmpty).join('\n'),
+      note: [if (ipa.isNotEmpty) '/$ipa/', asStr(ai?['stress']), widget.sentence].where((s) => s.isNotEmpty).join('\n'),
       source: {'from': 'reading', ...widget.source},
     );
     setState(() => saved = true);
   }
 
+  void _known() {
+    app.docs.setKnown(knownKey, true);
+    widget.onKnown?.call(knownKey);
+    Navigator.pop(context);
+    showMessage(context, '“$knownKey”已标为认识：以后不再高亮，也不会写进 PDF（在 设置 › 生词标注 里可以撤销）');
+  }
+
   @override
   Widget build(BuildContext context) {
     final g = app.content.glossary.lookup(widget.word);
-    final mine = app.study.term(widget.word);
     final theme = Theme.of(context);
+    final entry = quick.entry;
+    final ipa = asStr(ai?['ipa'], asStr(widget.item?['ipa'], quick.ipa));
+    final zh = asStr(widget.item?['zh'], quick.zh);
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + MediaQuery.viewInsetsOf(context).bottom),
         child: SingleChildScrollView(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Expanded(child: Text(asStr(ai?['term'], widget.word), style: theme.textTheme.headlineSmall)),
-              SpeakButton(asStr(ai?['term'], widget.word)),
-              SpeakButton(asStr(ai?['term'], widget.word), rate: 0.7, icon: Icons.slow_motion_video),
+              Expanded(child: Text(headword, style: theme.textTheme.headlineSmall)),
+              SpeakButton(headword),
+              SpeakButton(headword, rate: 0.7, icon: Icons.slow_motion_video),
             ]),
-            if (ai != null && (asStr(ai!['ipa']).isNotEmpty || asStr(ai!['stress']).isNotEmpty))
-              Text('${asStr(ai!['ipa'])}   ${asStr(ai!['stress'])}', style: theme.textTheme.titleMedium),
-            if (g != null)
+            if (ipa.isNotEmpty || asStr(ai?['stress']).isNotEmpty)
+              Text('/$ipa/   ${asStr(ai?['stress'])}', style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.primary)),
+            if (zh.isNotEmpty)
               Card(
                 color: theme.colorScheme.secondaryContainer,
                 child: ListTile(
-                  leading: const Icon(Icons.water_drop_outlined),
-                  title: Text('术语表：${g.zh}'),
-                  subtitle: g.note.isEmpty ? null : Text(g.note),
+                  leading: Icon(isTerm ? Icons.water_drop_outlined : Icons.menu_book_outlined),
+                  title: Text(zh),
+                  subtitle: Text([
+                    quick.source.isEmpty ? 'Hub 词表' : quick.source,
+                    if (entry != null && entry.lemma != entry.word) '原形 ${entry.lemma}',
+                    if (entry != null && entry.tagText.isNotEmpty) entry.tagText,
+                    if (g != null && g.note.isNotEmpty) g.note,
+                  ].join(' · ')),
                 ),
               ),
-            if (mine != null) Text('已在我的术语库里：${mine['zh']}', style: theme.textTheme.bodySmall),
             if (loading) const Padding(padding: EdgeInsets.all(16), child: Center(child: CircularProgressIndicator())),
             if (ai != null) ...[
               const SizedBox(height: 8),
-              Text('${asStr(ai!['pos'])}  ${asStr(ai!['zh'])}', style: theme.textTheme.titleMedium),
+              Text('结合上下文：${asStr(ai!['pos'])}  ${asStr(ai!['zh'])}', style: theme.textTheme.titleMedium),
               const SizedBox(height: 4),
               Text(asStr(ai!['meaning'])),
               for (final c in asList(ai!['collocations'])) Bullet(asStr(c)),
               if (asStr(ai!['note']).isNotEmpty)
                 Padding(padding: const EdgeInsets.only(top: 6), child: Text(asStr(ai!['note']), style: theme.textTheme.bodySmall)),
             ],
-            if (!app.llm.available && g == null) const Text('术语表里没有这个词；配置大模型后可以看到结合上下文的释义。'),
+            if (!app.llm.available && zh.isEmpty) const Text('词典里没有这个词；配置大模型后可以看到结合上下文的释义。'),
+            if (widget.sentence.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(widget.sentence, style: theme.textTheme.bodySmall, maxLines: 4, overflow: TextOverflow.ellipsis),
+              ),
             const SizedBox(height: 12),
-            Row(children: [
-              if (!loading && ai == null && app.llm.available) TextButton(onPressed: _ask, child: const Text('AI 释义')),
-              const Spacer(),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              if (!loading && ai == null && app.llm.available)
+                OutlinedButton.icon(onPressed: _ask, icon: const Icon(Icons.auto_awesome, size: 18), label: const Text('结合上下文解释')),
+              OutlinedButton.icon(onPressed: _known, icon: const Icon(Icons.done_all, size: 18), label: const Text('已认识')),
               FilledButton.icon(
-                onPressed: saved || (ai == null && g == null) ? null : _save,
+                onPressed: saved || (ai == null && zh.isEmpty) ? null : _save,
                 icon: Icon(saved ? Icons.check : Icons.bookmark_add_outlined),
-                label: Text(saved ? '已加入术语库和卡片' : '加入术语库'),
+                label: Text(saved ? '已加入' : (isTerm ? '加入术语库和复习' : '加入词汇本')),
               ),
             ]),
           ]),

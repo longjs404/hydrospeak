@@ -238,6 +238,19 @@ class Settings extends ChangeNotifier {
 
   double get speechRate => synced('speech_rate', 1.0);
 
+  /// 生词难度档：1 多（四级以上）、2 适中、3 少（只标少见的词）。
+  int get vocabLevel => synced('vocab_level', 2);
+
+  bool get vocabTerms => synced('vocab_terms', true);
+
+  bool get vocabWords => synced('vocab_words', true);
+
+  /// 写入 PDF 时同一个词标几次：page 每页一次、doc 全文一次、all 每次出现。
+  String get annotDensity => synced('annot_density', 'page');
+
+  /// highlight 高亮、underline 下划线。
+  String get annotStyle => synced('annot_style', 'highlight');
+
   // ---------- 服务配置 ----------
   Future<void> saveProviders(ProviderConfig cfg, {bool markDirty = true, int? updated}) async {
     providers = cfg;

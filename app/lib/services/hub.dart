@@ -301,9 +301,10 @@ class HubClient {
           wait: const Duration(seconds: 90));
 
   /// 把生词标注写进 EndNote 关联的 PDF 原文件（先去掉 HydroSpeak 以前加的标注）。
-  Future<Map<String, dynamic>> annotate(int id, List<Map<String, dynamic>> items, {String density = 'page'}) =>
+  Future<Map<String, dynamic>> annotate(int id, List<Map<String, dynamic>> items,
+          {String density = 'page', String style = 'highlight'}) =>
       _send('POST', '/api/papers/$id/annotations',
-          body: {'items': items, 'density': density}, wait: const Duration(seconds: 120));
+          body: {'items': items, 'density': density, 'style': style}, wait: const Duration(seconds: 120));
 
   Future<Map<String, dynamic>> removeAnnotations(int id) =>
       _send('DELETE', '/api/papers/$id/annotations', wait: const Duration(seconds: 120));

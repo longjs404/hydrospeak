@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import hmac
 import html
+import json
 import time
 from pathlib import Path
 
 from fastapi import Body, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse
 
-from . import __version__
+from . import __version__, annotate, vocab
 from .library import Library, LibraryError
 from .netinfo import addresses
 from .syncstore import SyncError, SyncStore
@@ -104,7 +105,13 @@ def create_app(cfg: dict, home: Path) -> FastAPI:
 
     @app.get("/api/papers", dependencies=[Depends(auth)])
     def papers():
-        return {"papers": lib_call(library.papers), "library": library.status}
+        rows = lib_call(library.papers)
+        idx = annot_index()
+        for r in rows:
+            a = idx.get(str(r["id"]))
+            if a:
+                r["annotated"] = a.get("count", 0)
+        return {"papers": rows, "library": library.status}
 
     @app.get("/api/papers/{rid}", dependencies=[Depends(auth)])
     def paper(rid: int):
@@ -119,6 +126,77 @@ def create_app(cfg: dict, home: Path) -> FastAPI:
         path = lib_call(library.pdf_file, rid)
         return FileResponse(path, media_type="application/pdf", filename=f"paper-{rid}.pdf",
                             content_disposition_type="inline")
+
+    # ---------- 生词：挑选、写入 PDF ----------
+    backups = Path(home) / "pdf_backup"
+    index_path = Path(home) / "cache" / "annotations.json"
+
+    def annot_index() -> dict:
+        try:
+            return json.loads(index_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+
+    def annot_index_set(rid: int, value: dict | None) -> None:
+        idx = annot_index()
+        if value is None:
+            idx.pop(str(rid), None)
+        else:
+            idx[str(rid)] = value
+        index_path.parent.mkdir(parents=True, exist_ok=True)
+        index_path.write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")
+
+    def annot_call(fn, *args, **kw):
+        try:
+            return fn(*args, **kw)
+        except annotate.AnnotateError as e:
+            raise HTTPException(status_code=409, detail=str(e))
+
+    @app.get("/api/papers/{rid}/vocab", dependencies=[Depends(auth)])
+    def paper_vocab(rid: int, level: int = 2, terms: int = 1, words: int = 1):
+        text = lib_call(library.paper_text, rid)
+        events = store.events_of(("doc.put", "term.upsert"))
+        items = vocab.select(text.get("paras") or [], events, level=level, want_terms=bool(terms), want_words=bool(words))
+        return {"items": items, "level": level, "status": text.get("status", ""),
+                "annotated": annot_index().get(str(rid))}
+
+    @app.get("/api/papers/{rid}/annotations", dependencies=[Depends(auth)])
+    def paper_annotations(rid: int):
+        pdf = lib_call(library.pdf_file, rid)
+        res = annot_call(annotate.count, pdf)
+        res["backup"] = (backups / str(rid) / pdf.name).is_file()
+        res["file"] = pdf.name
+        return res
+
+    @app.post("/api/papers/{rid}/annotations", dependencies=[Depends(auth)])
+    def paper_annotate(rid: int, body: dict = Body(...)):
+        pdf = lib_call(library.pdf_file, rid)
+        items = [i for i in (body.get("items") or []) if isinstance(i, dict) and i.get("key")]
+        if not items:
+            raise HTTPException(status_code=400, detail="没有要标注的词")
+        res = annot_call(annotate.annotate, pdf, items,
+                         backups / str(rid) if cfg.get("annotate", {}).get("backup", True) else None,
+                         density=str(body.get("density") or "page"), style=str(body.get("style") or "highlight"))
+        annot_index_set(rid, {"count": res["added"], "time": int(time.time() * 1000)})
+        return res
+
+    @app.delete("/api/papers/{rid}/annotations", dependencies=[Depends(auth)])
+    def paper_unannotate(rid: int):
+        pdf = lib_call(library.pdf_file, rid)
+        res = annot_call(annotate.remove, pdf)
+        annot_index_set(rid, None)
+        return res
+
+    @app.post("/api/papers/{rid}/annotations/restore", dependencies=[Depends(auth)])
+    def paper_restore(rid: int):
+        pdf = lib_call(library.pdf_file, rid)
+        res = annot_call(annotate.restore, pdf, backups / str(rid))
+        annot_index_set(rid, None)
+        return res
+
+    @app.get("/api/dict", dependencies=[Depends(auth)])
+    def dict_lookup(w: str):
+        return {"entry": vocab.dictionary().lookup(w)}
 
     # ---------- 术语 ----------
     @app.post("/api/terms/scan", dependencies=[Depends(auth)])

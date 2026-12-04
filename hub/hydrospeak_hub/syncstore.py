@@ -119,6 +119,19 @@ class SyncStore:
                 "platform=coalesce(nullif(excluded.platform,''), devices.platform), last_seen=excluded.last_seen",
                 (device_id, name or "", platform or "", _now_ms()))
 
+    def events_of(self, types: tuple) -> list:
+        """某几类事件（按时间先后），供 Hub 自己用，例如“已认识”的词、个人术语库。"""
+        q = f"SELECT type, data, ts, id FROM events WHERE type IN ({','.join('?' * len(types))}) ORDER BY ts, id"
+        with self._connect() as c:
+            rows = c.execute(q, list(types)).fetchall()
+        out = []
+        for t, d, ts, _ in rows:
+            try:
+                out.append((t, json.loads(d), ts))
+            except ValueError:
+                pass
+        return out
+
     def devices(self) -> list:
         with self._connect() as con:
             rows = con.execute("select d.device_id, d.name, d.platform, d.last_seen, "

@@ -21,6 +21,13 @@ abstract final class Ev {
   static const roleplayFinish = 'roleplay.finish';
   static const mistakeAdd = 'mistake.add';
   static const settingSet = 'settings.set';
+
+  /// 通用文档：{coll, id, data} 或 {coll, id, deleted: true}，同一 (coll, id) 以最后写入的为准。
+  /// 新功能（已认识的词、面试答案、口语日记、幻灯片、精听材料……）都用它，不必每次加新表。
+  static const docPut = 'doc.put';
+
+  /// 通用记录：{coll, ...}，只追加（发音评分、讲解计时等统计用）。
+  static const record = 'rec.add';
 }
 
 class AppEvent {

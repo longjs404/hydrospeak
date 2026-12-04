@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "hub" / "hydrospeak_hub" / "resources" / "glossary"
 OUT = ROOT / "app" / "assets" / "content" / "glossary.json"
+HUB_OUT = ROOT / "hub" / "hydrospeak_hub" / "resources" / "glossary.json"
 
 # (英文, 中文, 提示)
 CURATED = [
@@ -56,6 +57,9 @@ CURATED = [
     ("uncertainty", "不确定性", ""),
     ("spatiotemporal", "时空的", ""),
     ("heterogeneity", "异质性", "spatial heterogeneity 空间异质性"),
+    ("alpine", "高山的；高寒（区）", "alpine meadow 高寒草甸"),
+    ("active layer thickness", "活动层厚度", ""),
+    ("evaporation", "蒸发", "与 evapotranspiration（蒸散发）不同"),
     ("nonstationarity", "非平稳性", ""),
     ("return period", "重现期", ""),
     ("percentile", "百分位", "the 95th percentile 第 95 百分位"),
@@ -100,26 +104,52 @@ CURATED = [
 ]
 
 
+def _base(text: str) -> str:
+    """比较用：小写，每个词去掉复数词尾。"""
+    out = []
+    for w in re.findall(r"[a-z0-9]+", text.lower()):
+        if len(w) > 4 and w.endswith("ies"):
+            w = w[:-3] + "y"
+        elif len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):
+            w = w[:-1]
+        out.append(w)
+    return " ".join(out)
+
+
 def main() -> None:
     entries: dict = {}
     for en, zh, note in CURATED:
         entries[en.lower()] = {"en": en, "zh": zh, "note": note, "src": "curated"}
+    # LitDesk 的分主题术语表是给论文“打主题标签”用的：每行第一个英文别名才是中文术语的译名，
+    # 后面的别名只是相关说法（例如 蒸散发 的别名里有 evaporation）。相关说法标为 rel，不当作释义用。
+    cjk = re.compile(r"[\u4e00-\u9fff]")
     for path in sorted(SRC.glob("*.csv")):
         topic = path.stem
         with open(path, encoding="utf-8-sig", newline="") as f:
             for row in csv.DictReader(f):
-                zh = (row.get("term") or "").strip()
-                for alias in [zh] + (row.get("aliases") or "").split("|"):
-                    a = alias.strip()
-                    if not a or not re.fullmatch(r"[A-Za-z][A-Za-z0-9 '\-.]*", a) or a.isupper() and len(a) <= 4:
-                        continue
+                term = (row.get("term") or "").strip()
+                aliases = [a.strip() for a in (row.get("aliases") or "").split("|") if a.strip()]
+                zh = term if cjk.search(term) else next((a for a in aliases if cjk.search(a)), "")
+                if not zh:
+                    continue
+                english = [a for a in [term] + aliases
+                           if re.fullmatch(r"[A-Za-z][A-Za-z0-9 '\-.]*", a) and not (a.isupper() and len(a) <= 4)]
+                if not english:
+                    continue
+                primary = _base(english[0])
+                for a in english:
                     key = a.lower()
                     if key not in entries:
-                        entries[key] = {"en": a, "zh": zh, "note": "", "src": topic}
+                        e = {"en": a, "zh": zh, "note": "", "src": topic}
+                        if _base(a) != primary:
+                            e["rel"] = True
+                        entries[key] = e
     OUT.parent.mkdir(parents=True, exist_ok=True)
     data = sorted(entries.values(), key=lambda e: e["en"].lower())
-    OUT.write_text(json.dumps({"version": 1, "terms": data}, ensure_ascii=False, indent=0), encoding="utf-8")
-    print(f"{len(data)} terms -> {OUT}")
+    text = json.dumps({"version": 1, "terms": data}, ensure_ascii=False, indent=0)
+    for out in (OUT, HUB_OUT):                      # Hub 选生词时用同一份术语表
+        out.write_text(text, encoding="utf-8")
+        print(f"{len(data)} terms -> {out}")
 
 
 if __name__ == "__main__":

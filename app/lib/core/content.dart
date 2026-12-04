@@ -19,8 +19,9 @@ class Glossary {
     }
   }
 
+  /// 标了 rel 的条目只是某个主题的相关说法（例如 evaporation 归在“蒸散发”主题下），不是译名，不收录。
   factory Glossary.fromJson(String text) {
-    final terms = asList(asMap(jsonDecode(text))['terms']).map(asMap);
+    final terms = asList(asMap(jsonDecode(text))['terms']).map(asMap).where((t) => t['rel'] != true);
     return Glossary(terms.map((t) => GlossaryEntry(asStr(t['en']), asStr(t['zh']), asStr(t['note']))));
   }
 

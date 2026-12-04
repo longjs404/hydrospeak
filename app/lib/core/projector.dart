@@ -33,7 +33,8 @@ class Projector {
   }
 
   void rebuild() {
-    for (final t in ['cards', 'reviews', 'card_state', 'practice', 'terms', 'papers', 'sessions', 'mistakes', 'settings_synced']) {
+    for (final t in ['cards', 'reviews', 'card_state', 'practice', 'terms', 'papers', 'sessions', 'mistakes', 'settings_synced',
+      'docs', 'records']) {
       db.exec('DELETE FROM $t');
     }
     final rows = db.select('SELECT id, device_id, seq, ts, type, data FROM events ORDER BY ts, id');
@@ -150,6 +151,20 @@ class Projector {
             'INSERT INTO settings_synced(k, v, ts) VALUES(?,?,?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, '
             'ts = excluded.ts WHERE excluded.ts >= settings_synced.ts',
             [asStr(d['key']), jsonEncode(d['value']), e.ts]);
+      case Ev.docPut:
+        final coll = asStr(d['coll']), id = asStr(d['id']);
+        if (coll.isEmpty || id.isEmpty) return;
+        final deleted = d['deleted'] == true;
+        db.exec(
+            'INSERT INTO docs(coll, id, data, ts, eid, deleted) VALUES(?,?,?,?,?,?) ON CONFLICT(coll, id) DO UPDATE SET '
+            'data = excluded.data, ts = excluded.ts, eid = excluded.eid, deleted = excluded.deleted '
+            'WHERE excluded.ts > docs.ts OR (excluded.ts = docs.ts AND excluded.eid > docs.eid)',
+            [coll, id, deleted ? '{}' : jsonEncode(d['data'] ?? const {}), e.ts, e.id, deleted ? 1 : 0]);
+      case Ev.record:
+        final coll = asStr(d['coll']);
+        if (coll.isEmpty) return;
+        db.exec('INSERT OR IGNORE INTO records(event_id, coll, ts, day, data) VALUES(?,?,?,?,?)',
+            [e.id, coll, e.ts, dayKey(DateTime.fromMillisecondsSinceEpoch(e.ts)), jsonEncode(d)]);
       default:
         break; // 新版本才认识的事件：保留在 events 表里，旧版本忽略
     }

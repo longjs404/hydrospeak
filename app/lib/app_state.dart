@@ -4,11 +4,14 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
 import 'core/content.dart';
 import 'core/db.dart';
+import 'core/dictionary.dart';
+import 'core/docs.dart';
 import 'core/events.dart';
 import 'core/projector.dart';
 import 'core/settings.dart';
@@ -48,7 +51,7 @@ class AppState extends ChangeNotifier {
     required this.player,
     required this.platform,
     required this.connection,
-  }) {
+  }) : docs = Docs(db, log) {
     log.addListener(_onLocalChange);
     settings.addListener(notifyListeners);
     sync.addListener(notifyListeners);
@@ -68,6 +71,15 @@ class AppState extends ChangeNotifier {
   final String platform;
   final HubConnection connection;
 
+  /// 同步的通用文档和记录（已认识的词、面试答案、口语日记等）。
+  final Docs docs;
+
+  /// 离线英汉词典（启动后在后台载入，载入前为 null）。
+  OfflineDictionary? dictionary;
+
+  /// 本地投影的版本：新版本认识了新的事件类型时，按全部事件重算一次。
+  static const projectionVersion = '2';
+
   static String get platformName => Platform.isAndroid ? 'android' : (Platform.isWindows ? 'windows' : Platform.operatingSystem);
 
   static Future<AppState> create() async {
@@ -80,6 +92,10 @@ class AppState extends ChangeNotifier {
       db.setMeta('device_id', deviceId);
     }
     final log = EventLog(db, Projector(db), deviceId: deviceId);
+    if (db.meta('proj_version') != projectionVersion) {
+      log.rebuild();
+      db.setMeta('proj_version', projectionVersion);
+    }
     final settings = Settings(db, log, SecureSecretStore());
     await settings.load();
     if (settings.deviceName.isEmpty) {
@@ -110,11 +126,17 @@ class AppState extends ChangeNotifier {
   }
 
   /// 测试用：内存数据库、内存密钥，不碰任何插件。
-  static AppState test({required Content content, AppDatabase? db, String deviceId = 'test-device', SecretStore? secrets}) {
+  static AppState test(
+      {required Content content,
+      AppDatabase? db,
+      String deviceId = 'test-device',
+      SecretStore? secrets,
+      http.Client Function()? httpFactory,
+      OfflineDictionary? dictionary}) {
     final d = db ?? AppDatabase.memory();
     final log = EventLog(d, Projector(d), deviceId: deviceId);
     final settings = Settings(d, log, secrets ?? MemorySecretStore());
-    final connection = HubConnection(settings);
+    final connection = HubConnection(settings, httpFactory: httpFactory);
     return AppState._(
       db: d,
       log: log,
@@ -129,11 +151,37 @@ class AppState extends ChangeNotifier {
       recorder: VoiceRecorder(),
       player: VoicePlayer(),
       platform: 'test',
-    );
+    )..dictionary = dictionary;
+  }
+
+  /// 载入离线词典（几百毫秒，在后台 isolate 里解压）。
+  Future<void> loadDictionary() async {
+    if (dictionary != null) return;
+    try {
+      final data = await rootBundle.load('assets/content/dict_en_zh.tsv.gz');
+      dictionary = await OfflineDictionary.fromGzip(data.buffer.asUint8List());
+      notifyListeners();
+    } catch (e) {
+      debugPrint('词典载入失败：$e');
+    }
+  }
+
+  /// 查词：个人术语库 > 内置术语表（领域含义） > 离线词典。
+  ({String zh, String ipa, String source, DictEntry? entry}) quickLookup(String word) {
+    final mine = study.term(word);
+    final entry = dictionary?.lookup(word);
+    if (mine != null && asStr(mine['zh']).isNotEmpty) {
+      return (zh: asStr(mine['zh']), ipa: asStr(mine['ipa'], entry?.ipa ?? ''), source: '我的术语库', entry: entry);
+    }
+    final g = content.glossary.lookup(word);
+    if (g != null) return (zh: g.zh, ipa: entry?.ipa ?? '', source: '术语表', entry: entry);
+    if (entry != null) return (zh: entry.zh, ipa: entry.ipa, source: '词典', entry: entry);
+    return (zh: '', ipa: '', source: '', entry: null);
   }
 
   /// 启动后：同步、安排提醒。
   Future<void> startBackground() async {
+    unawaited(loadDictionary());
     reminders.isDoneToday = () => study.doneToday(settings.dailyMinutes);
     sync.start();
     unawaited(sync.syncNow(quiet: true).then((_) => rescheduleReminders()));

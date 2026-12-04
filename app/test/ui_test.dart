@@ -28,7 +28,7 @@ Future<AppState> pumpApp(WidgetTester tester, {Size size = const Size(420, 900)}
 void main() {
   test('内置内容可以解析', () {
     final c = loadContent();
-    expect(c.glossary.length, greaterThan(500));
+    expect(c.glossary.length, greaterThan(400));
     expect(c.glossary.lookup('basins')!.zh, '流域');
     expect(c.glossary.lookup('Active Layer')!.zh, '活动层');
     expect(c.glossary.findIn('Permafrost degradation increases winter baseflow in the basin.').map((e) => e.zh),

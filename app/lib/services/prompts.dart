@@ -122,4 +122,16 @@ ${jsonEncode(items)}'''),
             'terminology. Output only the translation.'),
         ChatMsg.user(en),
       ];
+
+  /// 生词按上下文给出最贴切的简短中文释义（写入 PDF 标注、高亮悬停时显示）。
+  static List<ChatMsg> vocabGloss(List<Map<String, String>> items) => [
+        const ChatMsg.system('You are a bilingual (English-Chinese) dictionary editor for hydrology and meteorology papers. '
+            '$learner Always answer with a single JSON object.'),
+        ChatMsg.user('''For each word or term below, give the ONE Chinese meaning that fits its example sentence from a
+scientific paper, as short as a dictionary gloss (at most 12 Chinese characters, with part of speech for single words,
+e.g. "v. 加剧"; standard Chinese terminology for domain terms, e.g. "蒸散发"). Return
+{"items": [{"key": same as input, "zh": the short gloss}]}
+Items:
+${jsonEncode(items)}'''),
+      ];
 }

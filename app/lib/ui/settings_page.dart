@@ -26,6 +26,8 @@ class SettingsPage extends StatelessWidget {
         _HubSection(app: app),
         const SectionTitle('学习与提醒'),
         _StudySection(app: app),
+        const SectionTitle('生词标注（精读高亮、写入 PDF）'),
+        _VocabSection(app: app),
         const SectionTitle('服务（只需在一台设备上填写，自动加密同步到另外两台）'),
         _ProvidersSection(app: app),
         const SectionTitle('关于'),
@@ -189,6 +191,112 @@ class _HubSectionState extends State<_HubSection> {
           ]),
         ),
       );
+}
+
+class _VocabSection extends StatelessWidget {
+  const _VocabSection({required this.app});
+
+  final AppState app;
+
+  Future<void> _manageKnown(BuildContext context) async {
+    await showModalBottomSheet(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setSheet) {
+        final words = app.docs.knownWords().toList()..sort();
+        return SizedBox(
+          height: MediaQuery.sizeOf(ctx).height * 0.6,
+          child: words.isEmpty
+              ? const EmptyHint(icon: Icons.inbox_outlined, text: '还没有标为“已认识”的词')
+              : ListView(children: [
+                  Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 8), child: Text('已认识的词 ${words.length} 个：不再高亮、不写进 PDF')),
+                  for (final w in words)
+                    ListTile(
+                      dense: true,
+                      title: Text(w),
+                      trailing: TextButton(
+                        onPressed: () {
+                          app.docs.setKnown(w, false);
+                          setSheet(() {});
+                        },
+                        child: const Text('恢复标注'),
+                      ),
+                    ),
+                ]),
+        );
+      }),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = app.settings;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('标多少生词'),
+          const SizedBox(height: 6),
+          SegmentedButton<int>(
+            segments: const [
+              ButtonSegment(value: 1, label: Text('多')),
+              ButtonSegment(value: 2, label: Text('适中')),
+              ButtonSegment(value: 3, label: Text('少')),
+            ],
+            selected: {s.vocabLevel},
+            onSelectionChanged: (v) => s.setSynced('vocab_level', v.first),
+          ),
+          const Padding(
+            padding: EdgeInsets.only(top: 4, bottom: 8),
+            child: Text('多：四级以上的词都标；适中：较少见的词和术语；少：只标少见的术语。按 COCA 词频和考试词表判断。',
+                style: TextStyle(fontSize: 12, color: Colors.black54)),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('专业术语（术语表和我的术语库）'),
+            value: s.vocabTerms,
+            onChanged: (v) => s.setSynced('vocab_terms', v),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('难词（学术词汇、少见词）'),
+            value: s.vocabWords,
+            onChanged: (v) => s.setSynced('vocab_words', v),
+          ),
+          Row(children: [
+            const Expanded(child: Text('写入 PDF 时同一个词')),
+            DropdownButton<String>(
+              value: s.annotDensity,
+              items: const [
+                DropdownMenuItem(value: 'page', child: Text('每页标一次')),
+                DropdownMenuItem(value: 'doc', child: Text('全文标一次')),
+                DropdownMenuItem(value: 'all', child: Text('每次出现都标')),
+              ],
+              onChanged: (v) => s.setSynced('annot_density', v ?? 'page'),
+            ),
+          ]),
+          Row(children: [
+            const Expanded(child: Text('PDF 里的样式')),
+            DropdownButton<String>(
+              value: s.annotStyle,
+              items: const [
+                DropdownMenuItem(value: 'highlight', child: Text('高亮（术语蓝、难词黄）')),
+                DropdownMenuItem(value: 'underline', child: Text('下划线')),
+              ],
+              onChanged: (v) => s.setSynced('annot_style', v ?? 'highlight'),
+            ),
+          ]),
+          const SizedBox(height: 4),
+          OutlinedButton.icon(
+            onPressed: () => _manageKnown(context),
+            icon: const Icon(Icons.done_all),
+            label: Text('已认识的词（${app.docs.knownWords().length}）'),
+          ),
+        ]),
+      ),
+    );
+  }
 }
 
 class _StudySection extends StatelessWidget {

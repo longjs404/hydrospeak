@@ -9,7 +9,7 @@ import 'common.dart';
 import 'speak/practice_page.dart';
 import 'today_page.dart';
 
-const kindNames = {'sentence': '原文句子', 'phrase': '搭配与常用句', 'term': '术语', 'correction': '纠错'};
+const kindNames = {'sentence': '原文句子', 'phrase': '搭配与常用句', 'term': '术语', 'word': '词汇', 'correction': '纠错'};
 
 /// “复习”标签页：概况、开始复习、卡片列表。
 class ReviewPage extends StatefulWidget {
