@@ -18,6 +18,8 @@ class DashScopeSpeech implements TtsProvider, AsrProvider {
     required this.ttsModel,
     required this.voice,
     required this.voiceMale,
+    this.voiceZh = 'Cherry',
+    this.voiceZhMale = 'Ethan',
     http.Client? client,
     this.timeout = const Duration(seconds: 60),
   })  : base = baseUrl.trim().replaceAll(RegExp(r'/+$'), ''),
@@ -29,6 +31,8 @@ class DashScopeSpeech implements TtsProvider, AsrProvider {
   final String ttsModel;
   final String voice;
   final String voiceMale;
+  final String voiceZh;
+  final String voiceZhMale;
   final Duration timeout;
   final http.Client _http;
 
@@ -65,7 +69,8 @@ class DashScopeSpeech implements TtsProvider, AsrProvider {
   }
 
   @override
-  Future<TtsAudio> synthesize(String text, {bool male = false, double rate = 1.0, bool wav = false}) async {
+  Future<TtsAudio> synthesize(String text, {bool male = false, double rate = 1.0, bool wav = false, String lang = 'en'}) async {
+    final v = lang == 'zh' ? (male ? voiceZhMale : voiceZh) : (male ? voiceMale : voice);
     final parts = <Uint8List>[];
     for (final chunk in chunkText(text)) {
       final r = await _http
@@ -73,7 +78,7 @@ class DashScopeSpeech implements TtsProvider, AsrProvider {
               headers: _headers,
               body: jsonEncode({
                 'model': ttsModel,
-                'input': {'text': chunk, 'voice': male ? voiceMale : voice, 'language_type': 'English'},
+                'input': {'text': chunk, 'voice': v, 'language_type': lang == 'zh' ? 'Chinese' : 'English'},
               }))
           .timeout(timeout);
       if (r.statusCode != 200) throw SpeechException(_err(r));

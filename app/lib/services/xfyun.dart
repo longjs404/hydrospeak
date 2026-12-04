@@ -92,6 +92,8 @@ class XfyunSpeech implements TtsProvider, AsrProvider, PronProvider {
     required this.apiSecret,
     required this.voice,
     required this.voiceMale,
+    this.voiceZh = 'xiaoyan',
+    this.voiceZhMale = 'aisjiuxu',
     required this.connect,
     this.timeout = const Duration(seconds: 40),
   });
@@ -101,6 +103,8 @@ class XfyunSpeech implements TtsProvider, AsrProvider, PronProvider {
   final String apiSecret;
   final String voice;
   final String voiceMale;
+  final String voiceZh;
+  final String voiceZhMale;
   final WebSocketChannel Function(Uri) connect;
   final Duration timeout;
 
@@ -151,7 +155,7 @@ class XfyunSpeech implements TtsProvider, AsrProvider, PronProvider {
   }
 
   @override
-  Future<TtsAudio> synthesize(String text, {bool male = false, double rate = 1.0, bool wav = false}) async {
+  Future<TtsAudio> synthesize(String text, {bool male = false, double rate = 1.0, bool wav = false, String lang = 'en'}) async {
     final uri = xfyunAuthUrl('tts-api.xfyun.cn', '/v2/tts', apiKey, apiSecret);
     final msgs = await _session(uri, (sink) async {
       sink.add(jsonEncode({
@@ -159,7 +163,7 @@ class XfyunSpeech implements TtsProvider, AsrProvider, PronProvider {
         'business': {
           'aue': 'raw',
           'auf': 'audio/L16;rate=16000',
-          'vcn': male ? voiceMale : voice,
+          'vcn': lang == 'zh' ? (male ? voiceZhMale : voiceZh) : (male ? voiceMale : voice),
           'speed': (50 * rate).clamp(0, 100).round(),
           'volume': 50,
           'pitch': 50,

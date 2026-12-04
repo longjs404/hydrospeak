@@ -15,6 +15,8 @@ class AzureSpeech implements TtsProvider, AsrProvider, PronProvider {
     required this.region,
     required this.voice,
     required this.voiceMale,
+    this.voiceZh = 'zh-CN-XiaoxiaoNeural',
+    this.voiceZhMale = 'zh-CN-YunxiNeural',
     http.Client? client,
     this.timeout = const Duration(seconds: 40),
   }) : _http = client ?? http.Client();
@@ -23,6 +25,8 @@ class AzureSpeech implements TtsProvider, AsrProvider, PronProvider {
   final String region;
   final String voice;
   final String voiceMale;
+  final String voiceZh;
+  final String voiceZhMale;
   final Duration timeout;
   final http.Client _http;
 
@@ -42,15 +46,16 @@ class AzureSpeech implements TtsProvider, AsrProvider, PronProvider {
       .replaceAll('"', '&quot;')
       .replaceAll("'", '&apos;');
 
-  static String ssml(String text, String voice, double rate) {
+  static String ssml(String text, String voice, double rate, {String lang = 'en'}) {
     final pct = ((rate - 1) * 100).round();
     final r = pct == 0 ? '0%' : (pct > 0 ? '+$pct%' : '$pct%');
-    return "<speak version='1.0' xml:lang='en-US'><voice name='${escapeXml(voice)}'>"
+    return "<speak version='1.0' xml:lang='${lang == 'zh' ? 'zh-CN' : 'en-US'}'><voice name='${escapeXml(voice)}'>"
         "<prosody rate='$r'>${escapeXml(text)}</prosody></voice></speak>";
   }
 
   @override
-  Future<TtsAudio> synthesize(String text, {bool male = false, double rate = 1.0, bool wav = false}) async {
+  Future<TtsAudio> synthesize(String text, {bool male = false, double rate = 1.0, bool wav = false, String lang = 'en'}) async {
+    final v = lang == 'zh' ? (male ? voiceZhMale : voiceZh) : (male ? voiceMale : voice);
     final r = await _http
         .post(Uri.parse('https://$region.tts.speech.microsoft.com/cognitiveservices/v1'),
             headers: {
@@ -59,7 +64,7 @@ class AzureSpeech implements TtsProvider, AsrProvider, PronProvider {
               'X-Microsoft-OutputFormat': wav ? 'riff-16khz-16bit-mono-pcm' : 'audio-24khz-48kbitrate-mono-mp3',
               'User-Agent': 'HydroSpeak',
             },
-            body: utf8.encode(ssml(text, male ? voiceMale : voice, rate)))
+            body: utf8.encode(ssml(text, v, rate, lang: lang)))
         .timeout(timeout);
     if (r.statusCode != 200) throw SpeechException(_err(r));
     return TtsAudio(r.bodyBytes, wav ? 'wav' : 'mp3');
@@ -107,6 +112,7 @@ class AzureSpeech implements TtsProvider, AsrProvider, PronProvider {
         'Dimension': 'Comprehensive',
         'EnableMiscue': 'True',
         'EnableProsodyAssessment': 'True',
+        'PhonemeAlphabet': 'IPA',
       })));
 
   static double? _score(Map<String, dynamic> m, String name) =>
@@ -125,6 +131,9 @@ class AzureSpeech implements TtsProvider, AsrProvider, PronProvider {
             'Mispronunciation' => 'mispronunciation',
             _ => '',
           },
+          phonemes: [
+            for (final p in asList(w['Phonemes']).map(asMap)) (asStr(p['Phoneme']), _score(p, 'AccuracyScore')),
+          ],
         ),
     ];
     return PronResult(

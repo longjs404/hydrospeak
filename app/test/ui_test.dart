@@ -45,7 +45,7 @@ void main() {
   testWidgets('手机尺寸：六个页面都能打开', (tester) async {
     final app = await pumpApp(tester);
     expect(find.textContaining('今天已练'), findsOneWidget);
-    for (final label in ['复习', '精读', '口语', '术语', '设置', '今日']) {
+    for (final label in ['复习', '精读', '口语', '进度', '设置', '今日']) {
       await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: label);

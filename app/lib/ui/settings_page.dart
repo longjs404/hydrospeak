@@ -458,6 +458,15 @@ class _StudySection extends StatelessWidget {
           },
           secondary: TextButton(onPressed: () => _pickTime(context, 'followup_time', s.followupTime), child: Text(s.followupTime)),
         ),
+        SwitchListTile(
+          title: const Text('每周日 21:00 推送周报'),
+          subtitle: const Text('这一周的练习时长、发音和语速变化，以及下周建议'),
+          value: s.weeklyReport,
+          onChanged: (v) {
+            s.setSynced('weekly_report', v);
+            app.rescheduleReminders();
+          },
+        ),
         ListTile(
           title: const Text('提醒权限与测试'),
           subtitle: const Text('安卓：允许通知和“闹钟和提醒”；国产系统还要允许自启动、关闭电池优化'),

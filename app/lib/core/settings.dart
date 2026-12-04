@@ -41,6 +41,8 @@ class ProviderConfig {
       'tts_model': 'qwen3-tts-flash',
       'tts_voice': 'Jennifer',
       'tts_voice_male': 'Ryan',
+      'tts_voice_zh': 'Cherry',
+      'tts_voice_zh_male': 'Ethan',
     },
     'custom': {'api_key': '', 'base_url': '', 'model': '', 'label': '其它兼容接口'},
     'azure': {
@@ -48,8 +50,18 @@ class ProviderConfig {
       'region': 'eastasia',
       'voice': 'en-US-AvaNeural',
       'voice_male': 'en-US-AndrewNeural',
+      'voice_zh': 'zh-CN-XiaoxiaoNeural',
+      'voice_zh_male': 'zh-CN-YunxiNeural',
     },
-    'xfyun': {'app_id': '', 'api_key': '', 'api_secret': '', 'tts_voice': 'xiaoyan', 'tts_voice_male': 'xiaoyan'},
+    'xfyun': {
+      'app_id': '',
+      'api_key': '',
+      'api_secret': '',
+      'tts_voice': 'xiaoyan',
+      'tts_voice_male': 'xiaoyan',
+      'tts_voice_zh': 'xiaoyan',
+      'tts_voice_zh_male': 'aisjiuxu',
+    },
     'order': {
       'llm': ['deepseek', 'dashscope', 'custom'],
       'tts': ['azure', 'dashscope', 'xfyun', 'system'],
@@ -233,6 +245,8 @@ class Settings extends ChangeNotifier {
   String get followupTime => synced('followup_time', '22:45');
 
   int get dailyMinutes => synced('daily_minutes', 15);
+
+  bool get weeklyReport => synced('weekly_report', true);
 
   int get newPerDay => synced('new_per_day', 15);
 

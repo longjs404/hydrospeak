@@ -122,12 +122,16 @@ class Study {
     return r.isEmpty ? null : StudyCard.fromRow(r.first);
   }
 
-  List<StudyCard> allCards({String? kind, String query = '', int limit = 500}) {
+  List<StudyCard> allCards({String? kind, List<String>? kinds, String query = '', int limit = 500, String order = 'new'}) {
     final where = <String>['c.deleted = 0'];
     final params = <Object?>[];
     if (kind != null) {
       where.add('c.kind = ?');
       params.add(kind);
+    }
+    if (kinds != null && kinds.isNotEmpty) {
+      where.add('c.kind IN (${List.filled(kinds.length, '?').join(',')})');
+      params.addAll(kinds);
     }
     if (query.trim().isNotEmpty) {
       where.add('(c.front LIKE ? OR c.back LIKE ?)');
@@ -135,7 +139,14 @@ class Study {
     }
     params.add(limit);
     return db
-        .select('$_cardSelect WHERE ${where.join(' AND ')} ORDER BY c.created_ts DESC LIMIT ?', params)
+        .select(
+            '$_cardSelect WHERE ${where.join(' AND ')} ORDER BY ${switch (order) {
+              'due' => 'coalesce(s.due, 0)',
+              'az' => 'lower(c.back)',
+              'hard' => 'coalesce(s.lapses, 0) DESC, c.created_ts DESC',
+              _ => 'c.created_ts DESC',
+            }} LIMIT ?',
+            params)
         .map(StudyCard.fromRow)
         .toList();
   }

@@ -58,7 +58,7 @@ class _PracticePageState extends State<PracticePage> with PracticeTimer {
 
   Future<void> _assess(Pcm pcm) async {
     final app = appOf(context, listen: false);
-    final r = await app.speech.assess(pcm, item.text);
+    final r = await app.assess(pcm, item.text, source: widget.kind);
     practiceItems++;
     if (!mounted) return;
     setState(() {

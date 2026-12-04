@@ -35,7 +35,8 @@ abstract class TtsProvider {
 
   /// [rate]：1.0 为正常语速；不支持调语速的服务返回正常语速音频，由播放器调速。
   /// [wav]：要求返回 WAV（测试识别和评测时用）；本来就返回 WAV 的服务忽略此参数。
-  Future<TtsAudio> synthesize(String text, {bool male = false, double rate = 1.0, bool wav = false});
+  /// [lang]：en 美式英语（默认）、zh 普通话（英中英朗读时读中文）。
+  Future<TtsAudio> synthesize(String text, {bool male = false, double rate = 1.0, bool wav = false, String lang = 'en'});
 
   bool get supportsRate => false;
 }
@@ -50,7 +51,7 @@ abstract class AsrProvider {
 }
 
 class WordScore {
-  WordScore(this.word, this.score, this.error);
+  WordScore(this.word, this.score, this.error, {this.phonemes = const []});
 
   final String word;
   final double? score;
@@ -58,7 +59,15 @@ class WordScore {
   /// '' / omission / insertion / mispronunciation
   final String error;
 
-  Map<String, dynamic> toJson() => {'w': word, 's': score, 'e': error};
+  /// 音素得分（Azure 按国际音标给出）：[(音素, 得分)]。
+  final List<(String, double?)> phonemes;
+
+  Map<String, dynamic> toJson() => {
+        'w': word,
+        's': score,
+        'e': error,
+        if (phonemes.isNotEmpty) 'p': [for (final (ph, s) in phonemes) [ph, s]],
+      };
 }
 
 class PronResult {
@@ -154,6 +163,8 @@ class SpeechRouter {
           region: c.get('azure', 'region'),
           voice: c.get('azure', 'voice'),
           voiceMale: c.get('azure', 'voice_male'),
+          voiceZh: c.get('azure', 'voice_zh'),
+          voiceZhMale: c.get('azure', 'voice_zh_male'),
           client: _http())
       : null;
 
@@ -165,6 +176,8 @@ class SpeechRouter {
           ttsModel: c.get('dashscope', 'tts_model'),
           voice: c.get('dashscope', 'tts_voice'),
           voiceMale: c.get('dashscope', 'tts_voice_male'),
+          voiceZh: c.get('dashscope', 'tts_voice_zh'),
+          voiceZhMale: c.get('dashscope', 'tts_voice_zh_male'),
           client: _http())
       : null;
 
@@ -175,6 +188,8 @@ class SpeechRouter {
           apiSecret: c.get('xfyun', 'api_secret'),
           voice: c.get('xfyun', 'tts_voice'),
           voiceMale: c.get('xfyun', 'tts_voice_male'),
+          voiceZh: c.get('xfyun', 'tts_voice_zh'),
+          voiceZhMale: c.get('xfyun', 'tts_voice_zh_male'),
           connect: _ws)
       : null;
 
@@ -224,13 +239,13 @@ class SpeechRouter {
   bool get canAssess => pronProviders().isNotEmpty;
 
   /// 合成语音并缓存到文件；所有云端服务都失败时返回 null，由调用方改用系统朗读。
-  Future<File?> ttsFile(String text, {bool male = false, double rate = 1.0}) async {
+  Future<File?> ttsFile(String text, {bool male = false, double rate = 1.0, String lang = 'en'}) async {
     final t = text.trim();
     if (t.isEmpty) return null;
     final errors = <String>[];
     for (final p in ttsProviders()) {
       final r = p.supportsRate ? rate : 1.0;
-      final key = shortHash('${p.id}|${male ? 'm' : 'f'}|$r|$t');
+      final key = shortHash('${p.id}|${male ? 'm' : 'f'}|$r|${lang == 'en' ? '' : '$lang|'}$t');
       final dir = cacheDir;
       if (dir != null) {
         for (final ext in ['mp3', 'wav']) {
@@ -242,7 +257,7 @@ class SpeechRouter {
         }
       }
       try {
-        final audio = await p.synthesize(t, male: male, rate: r);
+        final audio = await p.synthesize(t, male: male, rate: r, lang: lang);
         lastProvider['tts'] = p.label;
         final base = dir ?? Directory.systemTemp;
         if (!base.existsSync()) base.createSync(recursive: true);

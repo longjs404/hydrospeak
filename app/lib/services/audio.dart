@@ -88,7 +88,7 @@ class VoicePlayer extends ChangeNotifier {
     current = tag;
     playing = true;
     notifyListeners();
-    final done = Completer<void>();
+    final done = _done = Completer<void>();
     late final StreamSubscription<void> sub;
     sub = _player.onPlayerComplete.listen((_) {
       if (!done.isCompleted) done.complete();
@@ -105,12 +105,16 @@ class VoicePlayer extends ChangeNotifier {
     }
   }
 
-  Future<void> speakSystem(String text, {double rate = 1.0, String? tag}) async {
+  Future<void> speakSystem(String text, {double rate = 1.0, String? tag, String lang = 'en'}) async {
     await stop();
     if (!_ttsReady) {
-      await _tts.setLanguage('en-US');
       await _tts.awaitSpeakCompletion(true);
       _ttsReady = true;
+    }
+    final want = lang == 'zh' ? 'zh-CN' : 'en-US';
+    if (_ttsLang != want) {
+      await _tts.setLanguage(want);
+      _ttsLang = want;
     }
     await _tts.setSpeechRate((0.5 * rate).clamp(0.1, 1.0));
     current = tag;
@@ -125,7 +129,14 @@ class VoicePlayer extends ChangeNotifier {
     }
   }
 
+  String _ttsLang = '';
+
+  /// 正在播放的那段音频播完（或被停止）时完成。
+  Completer<void>? _done;
+
   Future<void> stop() async {
+    final d = _done;
+    if (d != null && !d.isCompleted) d.complete();
     if (!playing) return;
     await _audio?.stop();
     if (_ttsReady) await _tts.stop();

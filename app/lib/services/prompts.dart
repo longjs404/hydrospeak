@@ -134,4 +134,14 @@ e.g. "v. 加剧"; standard Chinese terminology for domain terms, e.g. "蒸散发
 Items:
 ${jsonEncode(items)}'''),
       ];
+
+  /// 批量翻译（英中英朗读时补中文）：返回 {"items": [与输入一一对应的中文]}。
+  static List<ChatMsg> translateBatch(List<String> en) => [
+        const ChatMsg.system('Translate English into fluent, concise Chinese using standard hydrology/meteorology '
+            'terminology. Always answer with a single JSON object.'),
+        ChatMsg.user('''Translate each item; keep the order and the number of items.
+Return {"items": ["中文1", "中文2", ...]}
+Items:
+${jsonEncode(en)}'''),
+      ];
 }

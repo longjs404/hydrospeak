@@ -6,6 +6,8 @@ import '../core/study.dart';
 import '../services/speech.dart';
 import '../services/wav.dart';
 import 'common.dart';
+import 'notebook_page.dart';
+import 'terms_page.dart';
 import 'speak/practice_page.dart';
 import 'today_page.dart';
 
@@ -54,6 +56,10 @@ class _ReviewPageState extends State<ReviewPage> {
               ),
             ]),
           ),
+        ),
+        const SizedBox(height: 4),
+        NotebookLinks(
+          onTerms: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TermsPage())),
         ),
         const SizedBox(height: 8),
         TextField(
@@ -169,7 +175,7 @@ class _ReviewSessionPageState extends State<ReviewSessionPage> with PracticeTime
     final app = appOf(context, listen: false);
     setState(() => assessing = true);
     try {
-      final r = await app.speech.assess(pcm, card!.back);
+      final r = await app.assess(pcm, card!.back, source: 'review');
       if (mounted) setState(() => pron = r);
     } finally {
       if (mounted) {

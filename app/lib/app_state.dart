@@ -26,6 +26,7 @@ import 'services/relay.dart';
 import 'services/llm.dart';
 import 'services/reminders.dart';
 import 'services/speech.dart';
+import 'services/wav.dart';
 
 class SecureSecretStore implements SecretStore {
   final FlutterSecureStorage _s = const FlutterSecureStorage();
@@ -208,6 +209,7 @@ class AppState extends ChangeNotifier {
         doneToday: study.doneToday(settings.dailyMinutes),
         dailyMinutes: settings.dailyMinutes,
         streak: study.streak(),
+        weeklyTime: settings.weeklyReport ? '21:00' : null,
       );
     } catch (e) {
       reminders.status = '提醒安排失败：$e';
@@ -220,17 +222,35 @@ class AppState extends ChangeNotifier {
   String get hubRoute => connection.routeLabel;
 
   /// 朗读：先用云端合成（可缓存），全部失败时用系统朗读引擎。
-  Future<void> speak(String text, {bool male = false, double? rate, String? tag}) async {
+  Future<void> speak(String text, {bool male = false, double? rate, String? tag, String lang = 'en'}) async {
     final r = rate ?? settings.speechRate;
-    final f = await speech.ttsFile(text, male: male, rate: r);
+    final f = await speech.ttsFile(text, male: male, rate: r, lang: lang);
     if (f != null) {
       final providerRate = speech.ttsProviders().firstOrNull?.supportsRate ?? false;
       await player.playFile(f, rate: providerRate ? 1.0 : r, tag: tag);
     } else if (speech.systemTtsAllowed) {
-      await player.speakSystem(text, rate: r, tag: tag);
+      await player.speakSystem(text, rate: r, tag: tag, lang: lang);
     } else {
       throw SpeechException(speech.lastProvider['tts_error'] ?? '没有可用的朗读服务');
     }
+  }
+
+  /// 发音评测并记下结果（发音弱点诊断、进度面板用）。[source] 说明来自哪里，例如 review、drill、diary。
+  Future<PronResult> assess(Pcm pcm, String reference, {String source = ''}) async {
+    final r = await speech.assess(pcm, reference);
+    final ref = reference.length > 300 ? reference.substring(0, 300) : reference;
+    docs.record('pron', {
+      'src': source,
+      'ref': ref,
+      'prov': r.provider,
+      'o': r.overall,
+      'a': r.accuracy,
+      'f': r.fluency,
+      'c': r.completeness,
+      'pr': r.prosody,
+      'words': [for (final w in r.words.take(60)) w.toJson()],
+    });
+    return r;
   }
 
   /// 给语音识别的上下文：术语表里最常用的词，帮助识别专业词。

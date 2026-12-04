@@ -18,6 +18,10 @@ class Reminders {
   String status = '';
   Timer? _ticker;
   bool Function() isDoneToday = () => false;
+
+  /// 点通知打开应用时回调（payload：start 每日提醒、mini 补练、weekly 周报）。
+  void Function(String payload)? onOpen;
+  String? _weeklyTime;
   ({String main, bool followup, String followupTime, int dailyMinutes, int streak})? _win;
   final Set<String> _shownKeys = {};
 
@@ -41,6 +45,7 @@ class Reminders {
           guid: '6f3b2a6e-8c1d-4b7e-9a51-2d4c8e7f1a90',
         ),
       ),
+      onDidReceiveNotificationResponse: (r) => onOpen?.call(r.payload ?? ''),
     );
     _ready = true;
   }
@@ -77,8 +82,10 @@ class Reminders {
     required bool doneToday,
     required int dailyMinutes,
     required int streak,
+    String? weeklyTime = '21:00',
     int days = 14,
   }) async {
+    _weeklyTime = weeklyTime;
     if (!supported) return;
     await init();
     if (Platform.isWindows) {
@@ -132,15 +139,70 @@ class Reminders {
         }
       }
     }
+    if (weeklyTime != null) {
+      final (wh, wm) = parseTime(weeklyTime, (21, 0));
+      var sunday = DateTime(now.year, now.month, now.day).add(Duration(days: (7 - now.weekday) % 7));
+      for (var k = 0; k < 2; k++, sunday = sunday.add(const Duration(days: 7))) {
+        final at = tz.TZDateTime(tz.local, sunday.year, sunday.month, sunday.day, wh, wm);
+        if (!at.isAfter(now)) continue;
+        await _plugin.zonedSchedule(
+          id: _id(sunday, 3),
+          scheduledDate: at,
+          notificationDetails: const NotificationDetails(
+            android: AndroidNotificationDetails('weekly', '每周学习报告', channelDescription: '每周日晚上总结这一周的练习'),
+            windows: WindowsNotificationDetails(),
+          ),
+          androidScheduleMode: mode,
+          title: '本周学习报告',
+          body: '这一周练了多久、发音和语速有没有进步，还有下周建议，都在“进度”页。',
+          payload: 'weekly',
+        );
+        count++;
+      }
+    }
     status = '已安排 $count 条提醒${exactAllowed || !Platform.isAndroid ? '' : '（未获精确闹钟权限，可能晚几分钟）'}';
+  }
+
+  /// 应用是被点通知打开的话，返回那条通知的 payload。
+  Future<String?> launchPayload() async {
+    if (!supported) return null;
+    await init();
+    final d = await _plugin.getNotificationAppLaunchDetails();
+    return d?.didNotificationLaunchApp == true ? d?.notificationResponse?.payload : null;
+  }
+
+  /// 立刻弹一条通知（复制即查词等用）。
+  Future<void> showNow(int id, String title, String body, {String payload = ''}) async {
+    if (!supported) return;
+    await init();
+    await _plugin.show(
+      id: id,
+      title: title,
+      body: body,
+      payload: payload,
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails('lookup', '查词', importance: Importance.defaultImportance),
+        windows: WindowsNotificationDetails(),
+      ),
+    );
   }
 
   Future<void> _tickWindows() async {
     final w = _win;
-    if (w == null || isDoneToday()) return;
+    if (w == null) return;
     final now = DateTime.now();
     final hm = '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
     final day = '${now.year}-${now.month}-${now.day}';
+    if (now.weekday == DateTime.sunday && _weeklyTime != null && hm == _weeklyTime && _shownKeys.add('$day-weekly')) {
+      await _plugin.show(
+        id: 13,
+        title: '本周学习报告',
+        body: '这一周练了多久、发音和语速有没有进步，还有下周建议，都在“进度”页。',
+        payload: 'weekly',
+        notificationDetails: const NotificationDetails(windows: WindowsNotificationDetails()),
+      );
+    }
+    if (isDoneToday()) return;
     Future<void> fire(String kind, String title, String body) async {
       if (!_shownKeys.add('$day-$kind')) return;
       await _plugin.show(
