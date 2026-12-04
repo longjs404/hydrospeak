@@ -200,10 +200,10 @@ class _PodcastPageState extends State<PodcastPage> {
                 ]),
               if (canMake) ...[
                 if (lines.isNotEmpty) const SizedBox(height: 12),
-                Row(children: [
+                Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                   const Text('时长'),
-                  const SizedBox(width: 8),
                   SegmentedButton<int>(
+                    showSelectedIcon: false,
                     segments: const [
                       ButtonSegment(value: 3, label: Text('3 分钟')),
                       ButtonSegment(value: 5, label: Text('5 分钟')),

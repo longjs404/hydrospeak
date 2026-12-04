@@ -325,13 +325,16 @@ class _ListeningPracticePageState extends State<ListeningPracticePage> with Prac
                 Text('${(cur.start / 1000).toStringAsFixed(1)}s'),
               ]),
               const SizedBox(height: 8),
-              Row(children: [
-                IconButton(onPressed: index > 0 ? () => _go(index - 1) : null, icon: const Icon(Icons.skip_previous)),
-                IconButton.filled(iconSize: 32, onPressed: playing ? _stop : _playSentence, icon: Icon(playing ? Icons.pause : Icons.play_arrow)),
-                IconButton(onPressed: index + 1 < sentences.length ? () => _go(index + 1) : null, icon: const Icon(Icons.skip_next)),
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                IconButton(tooltip: '上一句', onPressed: index > 0 ? () => _go(index - 1) : null, icon: const Icon(Icons.skip_previous)),
                 const SizedBox(width: 8),
+                IconButton.filled(iconSize: 32, onPressed: playing ? _stop : _playSentence, icon: Icon(playing ? Icons.pause : Icons.play_arrow)),
+                const SizedBox(width: 8),
+                IconButton(
+                    tooltip: '下一句', onPressed: index + 1 < sentences.length ? () => _go(index + 1) : null, icon: const Icon(Icons.skip_next)),
+              ]),
+              Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 FilterChip(label: const Text('循环'), selected: loop, onSelected: (v) => setState(() => loop = v)),
-                const SizedBox(width: 6),
                 DropdownButton<double>(
                   value: rate,
                   items: const [
@@ -341,8 +344,6 @@ class _ListeningPracticePageState extends State<ListeningPracticePage> with Prac
                   ],
                   onChanged: (v) => setState(() => rate = v ?? 1),
                 ),
-              ]),
-              Wrap(spacing: 8, children: [
                 TextButton(onPressed: () => setState(() => showText = !showText), child: Text(showText ? '隐藏原文' : '看原文')),
                 TextButton(onPressed: _translate, child: Text(showZh ? '隐藏中文' : '看中文')),
               ]),
