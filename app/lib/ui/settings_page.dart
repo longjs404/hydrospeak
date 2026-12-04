@@ -1,12 +1,17 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../app_state.dart';
+import '../core/connection.dart';
 import '../core/settings.dart';
 import '../core/util.dart';
 import '../services/hub.dart';
 import '../services/llm.dart';
 import 'common.dart';
+import 'scan_page.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -58,17 +63,50 @@ class _HubSectionState extends State<_HubSection> {
   late final name = TextEditingController(text: widget.app.settings.deviceName);
   String result = '';
   bool testing = false;
+  bool showToken = false;
 
   Future<void> _save() async {
     final s = widget.app.settings;
-    s.setLocal('hub_url', HubClient.normalize(url.text));
+    s.setLocal('hub_url', splitAddresses(url.text).map(HubClient.normalize).join('\n'));
     s.setLocal('hub_token', token.text.trim());
     s.setLocal('device_name', name.text.trim());
     url.text = s.hubUrl;
   }
 
-  Future<void> _test() async {
-    await _save();
+  Future<void> _applyCode(String text) async {
+    final ConnectionInfo info;
+    try {
+      info = ConnectionCode.parse(text);
+    } on FormatException catch (e) {
+      showMessage(context, e.message);
+      return;
+    }
+    await widget.app.settings.applyConnection(info);
+    url.text = widget.app.settings.hubUrl;
+    token.text = info.token;
+    if (mounted) {
+      showMessage(context, '已填好 ${info.urls.length} 个地址和令牌${info.relay != null ? '，以及 OSS 中转' : ''}，正在测试…');
+    }
+    await _test(save: false);
+  }
+
+  Future<void> _paste() async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final text = data?.text ?? '';
+    if (!ConnectionCode.looksLike(text)) {
+      if (mounted) showMessage(context, '剪贴板里没有连接码：请先在 Hub 窗口上点“复制连接码”，再回来点这里');
+      return;
+    }
+    await _applyCode(text);
+  }
+
+  Future<void> _scan() async {
+    final code = await Navigator.push<String>(context, MaterialPageRoute(builder: (_) => const ScanCodePage()));
+    if (code != null && mounted) await _applyCode(code);
+  }
+
+  Future<void> _test({bool save = true}) async {
+    if (save) await _save();
     setState(() {
       testing = true;
       result = '';
@@ -77,16 +115,15 @@ class _HubSectionState extends State<_HubSection> {
     if (hub == null) {
       setState(() {
         testing = false;
-        result = '请先填写地址和令牌';
+        result = '请先填写地址和令牌（或粘贴连接码）';
       });
       return;
     }
     try {
-      await hub.health();
       final info = await hub.info();
       final lib = asMap(info['library']);
       final devices = asList(info['devices']).map(asMap).map((d) => '${asStr(d['name'], '未命名')}（${asStr(d['platform'])}）').join('、');
-      result = '连接成功。'
+      result = '连接成功（${hub.routeLabel}）。'
           '${lib['state'] == 'ok' ? '文献库 ${lib['records']} 条，PDF ${lib['with_pdf']} 篇。' : '文献库：${asStr(lib['message'])}'}'
           '${devices.isEmpty ? '' : '\n已同步过的设备：$devices'}';
       final ok = await widget.app.sync.syncNow();
@@ -104,23 +141,49 @@ class _HubSectionState extends State<_HubSection> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              FilledButton.tonalIcon(
+                  onPressed: testing ? null : _paste, icon: const Icon(Icons.content_paste), label: const Text('粘贴连接码')),
+              if (Platform.isAndroid)
+                FilledButton.tonalIcon(
+                    onPressed: testing ? null : _scan, icon: const Icon(Icons.qr_code_scanner), label: const Text('扫码连接')),
+            ]),
+            const Padding(
+              padding: EdgeInsets.only(top: 6, bottom: 4),
+              child: Text('在 Hub 窗口上点“复制连接码”或“显示二维码”，地址、令牌和中转设置一次填好。也可以手动填写：',
+                  style: TextStyle(fontSize: 12, color: Colors.black54)),
+            ),
             TextField(
               controller: url,
+              minLines: 1,
+              maxLines: 4,
               decoration: const InputDecoration(
-                labelText: 'Hub 地址',
-                hintText: '例如 100.101.102.103:8790 或 my-pc.tail1234.ts.net:8790',
-                helperText: '在口袋盘电脑的 Hub 窗口上可以看到 Tailscale 地址',
+                labelText: 'Hub 地址（可以填多个，每行一个）',
+                hintText: '例如 100.101.102.103:8790',
+                helperText: '同时试所有地址，用最先连上的那个；都连不上时走 OSS 中转（如已设置）',
               ),
             ),
             const SizedBox(height: 12),
-            TextField(controller: token, decoration: const InputDecoration(labelText: '令牌'), obscureText: true),
+            TextField(
+              controller: token,
+              obscureText: !showToken,
+              decoration: InputDecoration(
+                labelText: '令牌',
+                suffixIcon: IconButton(
+                  tooltip: showToken ? '隐藏' : '显示',
+                  icon: Icon(showToken ? Icons.visibility_off : Icons.visibility),
+                  onPressed: () => setState(() => showToken = !showToken),
+                ),
+              ),
+            ),
             const SizedBox(height: 12),
             TextField(controller: name, decoration: const InputDecoration(labelText: '这台设备的名字', hintText: '例如 办公室电脑、笔记本、手机')),
             const SizedBox(height: 12),
-            Row(children: [
+            Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
               FilledButton(onPressed: testing ? null : _test, child: Text(testing ? '正在测试…' : '保存并测试')),
-              const SizedBox(width: 8),
               OutlinedButton(onPressed: () => widget.app.sync.syncNow(), child: const Text('立即同步')),
+              if (widget.app.hubRoute.isNotEmpty)
+                Text('当前线路：${widget.app.hubRoute}', style: const TextStyle(fontSize: 12, color: Colors.black54)),
             ]),
             if (result.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: SelectableText(result)),
           ]),

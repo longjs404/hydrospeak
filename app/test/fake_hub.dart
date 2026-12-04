@@ -20,6 +20,7 @@ class FakeHub {
 
   http.Client client() => MockClient((req) async {
         if (down) throw http.ClientException('connection refused');
+        if (req.url.path == '/api/health') return _json({'ok': true, 'name': 'hydrospeak-hub'}, 200);
         if (req.headers['Authorization'] != 'Bearer $token') {
           return _json({'detail': 'bad token'}, 401);
         }

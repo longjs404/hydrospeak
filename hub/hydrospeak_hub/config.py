@@ -29,6 +29,20 @@ DEFAULTS: dict = {
         # 你自己的稿件（PDF 或 DOCX）所在文件夹，扫描术语时一并统计，权重更高；留空则不扫描
         "own_docs_dir": "",
     },
+    # 阿里云 OSS 中转：没有 Tailscale 时，App 通过你自己的 OSS 存储桶和 Hub 交换（端到端加密的）请求
+    "relay": {
+        "enabled": False,
+        "endpoint": "",            # 例如 oss-cn-beijing.aliyuncs.com
+        "region": "",              # 例如 cn-beijing
+        "bucket": "",
+        "access_key_id": "",
+        "access_key_secret": "",
+        "prefix": "hydrospeak/",
+    },
+    # 写回 PDF 的生词标注
+    "annotate": {
+        "backup": True,            # 第一次修改某个 PDF 之前，先在数据目录里备份原文件
+    },
     "app": {"config_version": 1},
 }
 

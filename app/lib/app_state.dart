@@ -17,6 +17,7 @@ import 'core/sync.dart';
 import 'core/util.dart';
 import 'services/audio.dart';
 import 'services/hub.dart';
+import 'services/hub_connection.dart';
 import 'services/llm.dart';
 import 'services/reminders.dart';
 import 'services/speech.dart';
@@ -46,6 +47,7 @@ class AppState extends ChangeNotifier {
     required this.recorder,
     required this.player,
     required this.platform,
+    required this.connection,
   }) {
     log.addListener(_onLocalChange);
     settings.addListener(notifyListeners);
@@ -64,6 +66,7 @@ class AppState extends ChangeNotifier {
   final VoiceRecorder recorder;
   final VoicePlayer player;
   final String platform;
+  final HubConnection connection;
 
   static String get platformName => Platform.isAndroid ? 'android' : (Platform.isWindows ? 'windows' : Platform.operatingSystem);
 
@@ -87,12 +90,14 @@ class AppState extends ChangeNotifier {
       scenarios: await rootBundle.loadString('assets/content/scenarios.json'),
       drills: await rootBundle.loadString('assets/content/drills.json'),
     );
+    final connection = HubConnection(settings);
     final state = AppState._(
       db: db,
       log: log,
       study: Study(db, log),
       settings: settings,
-      sync: SyncService(db: db, log: log, settings: settings, platform: platformName),
+      sync: SyncService(db: db, log: log, settings: settings, platform: platformName, client: connection.client),
+      connection: connection,
       content: content,
       llm: LlmRouter(() => buildLlmProviders(settings.providers)),
       speech: SpeechRouter(() => settings.providers, cacheDir: cache),
@@ -109,12 +114,14 @@ class AppState extends ChangeNotifier {
     final d = db ?? AppDatabase.memory();
     final log = EventLog(d, Projector(d), deviceId: deviceId);
     final settings = Settings(d, log, secrets ?? MemorySecretStore());
+    final connection = HubConnection(settings);
     return AppState._(
       db: d,
       log: log,
       study: Study(d, log),
       settings: settings,
-      sync: SyncService(db: d, log: log, settings: settings, platform: 'test'),
+      sync: SyncService(db: d, log: log, settings: settings, platform: 'test', client: connection.client),
+      connection: connection,
       content: content,
       llm: LlmRouter(() => buildLlmProviders(settings.providers)),
       speech: SpeechRouter(() => settings.providers),
@@ -158,6 +165,9 @@ class AppState extends ChangeNotifier {
 
   HubClient? hub() => sync.client();
 
+  /// 当前通往 Hub 的线路（直连某地址或 OSS 中转）。
+  String get hubRoute => connection.routeLabel;
+
   /// 朗读：先用云端合成（可缓存），全部失败时用系统朗读引擎。
   Future<void> speak(String text, {bool male = false, double? rate, String? tag}) async {
     final r = rate ?? settings.speechRate;
@@ -186,6 +196,7 @@ class AppState extends ChangeNotifier {
   void dispose() {
     log.removeListener(_onLocalChange);
     sync.dispose();
+    connection.close();
     recorder.dispose();
     player.dispose();
     super.dispose();

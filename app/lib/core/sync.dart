@@ -18,16 +18,16 @@ class SyncService extends ChangeNotifier {
     required this.log,
     required this.settings,
     required this.platform,
-    HubClient Function(String url, String token)? clientFactory,
+    required this._client,
     this.clock = const Clock(),
-  }) : _factory = clientFactory ?? ((u, t) => HubClient(u, t));
+  });
 
   final AppDatabase db;
   final EventLog log;
   final Settings settings;
   final String platform;
   final Clock clock;
-  final HubClient Function(String url, String token) _factory;
+  final HubClient? Function() _client;
 
   SyncState state = SyncState.idle;
   String message = '';
@@ -37,9 +37,9 @@ class SyncService extends ChangeNotifier {
   Timer? _soon;
   Completer<bool>? _running;
 
-  bool get configured => settings.hubUrl.isNotEmpty && settings.hubToken.isNotEmpty;
+  bool get configured => settings.hubToken.isNotEmpty && (settings.hubUrls.isNotEmpty || settings.relay != null);
 
-  HubClient? client() => configured ? _factory(settings.hubUrl, settings.hubToken) : null;
+  HubClient? client() => configured ? _client() : null;
 
   void start({Duration every = const Duration(minutes: 5)}) {
     _periodic?.cancel();

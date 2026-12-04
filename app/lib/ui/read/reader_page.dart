@@ -1,7 +1,8 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../../app_state.dart';
 import '../../core/util.dart';
@@ -164,8 +165,15 @@ class _ReaderPageState extends State<ReaderPage> with PracticeTimer {
   Future<void> _openPdf() async {
     final hub = app.hub();
     if (hub == null) return;
-    final ok = await launchUrl(hub.pdfUri(id), mode: LaunchMode.externalApplication);
-    if (!ok && mounted) showMessage(context, '打不开 PDF');
+    showMessage(context, '正在取 PDF…');
+    try {
+      final dir = await getTemporaryDirectory();
+      final f = await hub.downloadPdf(id, File('${dir.path}/hydrospeak_pdf/paper_$id.pdf'));
+      final err = await openLocalFile(f.path, mime: 'application/pdf');
+      if (err != null && mounted) showMessage(context, err);
+    } on Exception catch (e) {
+      if (mounted) showMessage(context, '$e');
+    }
   }
 
   Widget _contextMenu(BuildContext context, EditableTextState state, int i) {

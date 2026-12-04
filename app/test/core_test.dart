@@ -20,7 +20,7 @@ class Device {
     settings.setLocal('hub_token', hub.token);
     sync = SyncService(
         db: db, log: log, settings: settings, platform: 'test', clock: clock,
-        clientFactory: (u, t) => HubClient(u, t, client: hub.client()));
+        client: () => HubClient('hub.test:8790', settings.hubToken, client: hub.client()));
   }
 
   final ManualClock clock;

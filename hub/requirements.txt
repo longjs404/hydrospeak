@@ -2,6 +2,7 @@
 fastapi>=0.110
 uvicorn>=0.27
 pymupdf>=1.24
+qrcode>=7.4
 # 测试和打包
 httpx>=0.26
 pytest>=8

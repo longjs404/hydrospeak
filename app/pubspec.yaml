@@ -33,6 +33,8 @@ dependencies:
   flutter_secure_storage: ^10.3.4
   intl: ^0.20.3
   xml: ^7.1.0
+  mobile_scanner: ^7.5.0
+  open_filex: ^5.0.0
 
 dev_dependencies:
   flutter_test:

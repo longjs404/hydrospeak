@@ -94,7 +94,7 @@ def _setup_logging(home: Path) -> Path:
 
 def main() -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from hydrospeak_hub import __version__, config
+    from hydrospeak_hub import __version__, config, connect
     from hydrospeak_hub.netinfo import addresses
 
     home = config.home()
@@ -162,24 +162,81 @@ def main() -> int:
     small = ("Microsoft YaHei UI", 9)
     tk.Label(body, text=f"HydroSpeak Hub {__version__} 正在运行", bg=WHITE, fg=INK,
              font=("Microsoft YaHei UI", 13, "bold")).pack(anchor="w")
-    tk.Label(body, text="在应用的 设置 › Hub 里填写下面任一地址和令牌（手机和另一台电脑建议用 Tailscale 地址）：",
-             bg=WHITE, fg=GREY, font=small, wraplength=460, justify="left").pack(anchor="w", pady=(6, 2))
-    addr_var = tk.StringVar()
+    tk.Label(body, text="最省事：手机 App 在 设置 › Hub 里点“扫码连接”；电脑上点“复制连接码”，再到 App 里点“粘贴连接码”。"
+                        "也可以手动填写下面任一地址和令牌（App 会自动选能连上的地址）。",
+             bg=WHITE, fg=GREY, font=small, wraplength=470, justify="left").pack(anchor="w", pady=(6, 4))
+    status_var = tk.StringVar()
+
+    def copy(text: str, what: str) -> None:
+        root.clipboard_clear()
+        root.clipboard_append(text)
+        root.update()                                   # 让剪贴板内容在窗口最小化后仍然有效
+        status_var.set(f"已复制{what}")
+        root.after(2500, lambda: status_var.set(""))
+
+    def ro_entry(parent, text: str, width: int, color: str = INK):
+        """只读但可以选中复制的文本框。"""
+        e = tk.Entry(parent, font=font, fg=color, relief="flat", width=width, readonlybackground="#f3f6fb",
+                     highlightthickness=0)
+        e.insert(0, text)
+        e.configure(state="readonly")
+        return e
+
+    addr_frame = tk.Frame(body, bg=WHITE)
+    addr_frame.pack(anchor="w", fill="x")
 
     def refresh_addresses():
-        addr_var.set("\n".join(f"{a['label']}：http://{a['host']}:{port}" for a in addresses()))
+        for w in addr_frame.winfo_children():
+            w.destroy()
+        for a in addresses():
+            url = f"http://{a['host']}:{port}"
+            r = tk.Frame(addr_frame, bg=WHITE)
+            r.pack(anchor="w", fill="x", pady=1)
+            tk.Label(r, text=a["label"], width=12, anchor="w", bg=WHITE, fg=GREY, font=small).pack(side="left")
+            ro_entry(r, url, 36, BLUE).pack(side="left", ipady=2)
+            tk.Button(r, text="复制", command=lambda u=url, lb=a["label"]: copy(u, lb), relief="groove", padx=6,
+                      font=small).pack(side="left", padx=6)
 
     refresh_addresses()
-    tk.Label(body, textvariable=addr_var, bg=WHITE, fg=BLUE, font=font, justify="left").pack(anchor="w")
     row = tk.Frame(body, bg=WHITE)
-    row.pack(anchor="w", pady=(8, 0))
-    tk.Label(row, text=f"令牌：{cfg['token']}", bg=WHITE, fg=INK, font=font).pack(side="left")
+    row.pack(anchor="w", fill="x", pady=(4, 0))
+    tk.Label(row, text="令牌", width=12, anchor="w", bg=WHITE, fg=GREY, font=small).pack(side="left")
+    ro_entry(row, cfg["token"], 36).pack(side="left", ipady=2)
+    tk.Button(row, text="复制", command=lambda: copy(cfg["token"], "令牌"), relief="groove", padx=6,
+              font=small).pack(side="left", padx=6)
 
-    def copy_token():
-        root.clipboard_clear()
-        root.clipboard_append(cfg["token"])
+    def current_code() -> str:
+        return connect.encode(connect.connection_info(cfg, addresses(), port))
 
-    tk.Button(row, text="复制令牌", command=copy_token, relief="groove", padx=8, font=small).pack(side="left", padx=10)
+    def show_qr():
+        try:
+            matrix = connect.qr_matrix(current_code())
+        except Exception as e:  # noqa: BLE001
+            messagebox.showerror("无法生成二维码", str(e))
+            return
+        n = len(matrix)
+        cell = max(3, min(9, 380 // n))
+        top = tk.Toplevel(root)
+        top.title("用手机扫码连接 Hub")
+        top.configure(bg=WHITE)
+        top.resizable(False, False)
+        cv = tk.Canvas(top, width=n * cell, height=n * cell, bg=WHITE, highlightthickness=0)
+        cv.pack(padx=24, pady=(20, 8))
+        for y, line in enumerate(matrix):
+            for x, dark in enumerate(line):
+                if dark:
+                    cv.create_rectangle(x * cell, y * cell, (x + 1) * cell, (y + 1) * cell, fill="#000000", width=0)
+        tk.Label(top, text="手机打开 HydroSpeak → 设置 › Hub → 扫码连接\n二维码里有令牌和中转密钥，不要发给别人",
+                 bg=WHITE, fg=GREY, font=small, justify="center").pack(pady=(0, 16))
+
+    code_row = tk.Frame(body, bg=WHITE)
+    code_row.pack(anchor="w", pady=(8, 0))
+    tk.Button(code_row, text="复制连接码", command=lambda: copy(current_code(), "连接码（含令牌，只发给自己）"),
+              bg=BLUE, fg=WHITE, activebackground="#123a7c", activeforeground=WHITE, relief="flat", padx=10, pady=3,
+              font=font).pack(side="left")
+    tk.Button(code_row, text="显示二维码", command=show_qr, relief="groove", padx=10, pady=2, font=font).pack(
+        side="left", padx=(10, 0))
+    tk.Label(code_row, textvariable=status_var, bg=WHITE, fg="#1d7a3a", font=small).pack(side="left", padx=10)
 
     lib_var = tk.StringVar()
 

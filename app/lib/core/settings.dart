@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter/foundation.dart';
 
+import 'connection.dart';
 import 'db.dart';
 import 'events.dart';
 import 'util.dart';
@@ -155,9 +156,11 @@ class Settings extends ChangeNotifier {
 
   static const _localKey = 'local_settings';
   static const _providersKey = 'providers';
+  static const _relayKey = 'relay';
 
   Future<void> load() async {
     providers = ProviderConfig.fromJson(await secrets.read(_providersKey));
+    relay = RelayConfig.fromJson(await secrets.read(_relayKey));
     notifyListeners();
   }
 
@@ -180,9 +183,28 @@ class Settings extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// 用户填写的地址原文（可以有多个，每行一个）。
   String get hubUrl => local('hub_url', '');
 
+  List<String> get hubUrls => splitAddresses(hubUrl);
+
   String get hubToken => local('hub_token', '');
+
+  /// OSS 中转设置，存在本机安全存储里。
+  RelayConfig? relay;
+
+  Future<void> saveRelay(RelayConfig? c) async {
+    relay = c;
+    await secrets.write(_relayKey, c == null ? '' : jsonEncode(c.toJson()));
+    notifyListeners();
+  }
+
+  /// 应用连接码：地址、令牌、中转设置一次填好。
+  Future<void> applyConnection(ConnectionInfo info) async {
+    setLocal('hub_url', info.urls.join('\n'));
+    setLocal('hub_token', info.token);
+    if (info.relay != null) await saveRelay(info.relay);
+  }
 
   String get deviceName => local('device_name', '');
 

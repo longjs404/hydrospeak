@@ -1,7 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../app_state.dart';
 import '../services/speech.dart';
@@ -312,4 +315,14 @@ mixin PracticeTimer<T extends StatefulWidget> on State<T> {
     flushPractice();
     super.dispose();
   }
+}
+
+/// 用系统默认程序打开本机文件（PDF、音频等）。安卓经 FileProvider 交给其它应用；电脑上直接交给系统。
+Future<String?> openLocalFile(String path, {String? mime}) async {
+  if (Platform.isAndroid || Platform.isIOS) {
+    final r = await OpenFilex.open(path, type: mime);
+    return r.type == ResultType.done ? null : (r.message.isEmpty ? '没有能打开这个文件的应用' : r.message);
+  }
+  final ok = await launchUrl(Uri.file(path));
+  return ok ? null : '打不开文件：$path';
 }
