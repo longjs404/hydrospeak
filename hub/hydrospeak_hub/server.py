@@ -12,6 +12,7 @@ from fastapi import Body, Depends, FastAPI, Header, HTTPException, Query, Reques
 from fastapi.responses import FileResponse, HTMLResponse
 
 from . import __version__, annotate, vocab
+from .decks import DeckError, Decks
 from .library import Library, LibraryError
 from .netinfo import addresses
 from .syncstore import SyncError, SyncStore
@@ -197,6 +198,35 @@ def create_app(cfg: dict, home: Path) -> FastAPI:
     @app.get("/api/dict", dependencies=[Depends(auth)])
     def dict_lookup(w: str):
         return {"entry": vocab.dictionary().lookup(w)}
+
+    # ---------- 汇报排练：幻灯片 ----------
+    decks = Decks(Path(home) / "decks")
+
+    def deck_call(fn, *args):
+        try:
+            return fn(*args)
+        except KeyError:
+            raise HTTPException(status_code=404, detail="找不到这份幻灯片（可能已删除）")
+        except DeckError as e:
+            raise HTTPException(status_code=400, detail=str(e))
+
+    @app.post("/api/decks", dependencies=[Depends(auth)])
+    async def deck_create(request: Request, title: str = ""):
+        data = await request.body()
+        return deck_call(decks.create, data, title)
+
+    @app.get("/api/decks/{did}", dependencies=[Depends(auth)])
+    def deck_get(did: str):
+        return deck_call(decks.get, did)
+
+    @app.get("/api/decks/{did}/pages/{n}.jpg", dependencies=[Depends(auth)])
+    def deck_image(did: str, n: int):
+        return FileResponse(deck_call(decks.image, did, n), media_type="image/jpeg")
+
+    @app.delete("/api/decks/{did}", dependencies=[Depends(auth)])
+    def deck_delete(did: str):
+        deck_call(decks.delete, did)
+        return {"deleted": did}
 
     # ---------- 术语 ----------
     @app.post("/api/terms/scan", dependencies=[Depends(auth)])

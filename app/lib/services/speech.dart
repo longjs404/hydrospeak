@@ -8,6 +8,7 @@ import '../core/settings.dart';
 import '../core/util.dart';
 import 'azure.dart';
 import 'dashscope.dart';
+import 'file_asr.dart';
 import 'llm.dart';
 import 'wav.dart';
 import 'xfyun.dart';
@@ -233,6 +234,26 @@ class SpeechRouter {
   }
 
   bool get systemTtsAllowed => _cfg().order('tts').contains('system');
+
+  /// 合成成 PCM（导出音频时用，统一成 [sampleRate]）：依次试各家云端服务；都不行返回 null。
+  Future<Pcm?> ttsPcm(String text, {bool male = false, String lang = 'en', int sampleRate = 24000}) async {
+    for (final p in ttsProviders()) {
+      try {
+        final a = await p.synthesize(text, male: male, wav: true, lang: lang);
+        if (a.ext != 'wav') continue;
+        return resample(parseWav(a.bytes), sampleRate);
+      } on Exception {
+        continue;
+      }
+    }
+    return null;
+  }
+
+  /// 录音文件识别（带时间戳，精听用）：需要阿里云百炼的 API Key。
+  FileTranscriber? fileTranscriber() {
+    final c = _cfg();
+    return c.has('dashscope') ? FileTranscriber(apiKey: c.get('dashscope', 'api_key'), baseUrl: c.get('dashscope', 'base_url'), client: _http()) : null;
+  }
 
   bool get canTranscribe => asrProviders().isNotEmpty;
 

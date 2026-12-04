@@ -4,7 +4,11 @@ import 'package:provider/provider.dart';
 import '../../app_state.dart';
 import '../../core/content.dart';
 import '../common.dart';
+import 'diary_page.dart';
+import 'interview_bank_page.dart';
 import 'practice_page.dart';
+import 'pron_page.dart';
+import 'rehearsal_page.dart';
 import 'roleplay_page.dart';
 
 class SpeakPage extends StatelessWidget {
@@ -29,6 +33,13 @@ class SpeakPage extends StatelessWidget {
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
         if (app.settings.quietMode)
           const Card(child: ListTile(leading: Icon(Icons.volume_off), title: Text('安静模式已开：对话可以打字回复，跟读只听不录'))),
+        const SectionTitle('专项练习'),
+        _FeatureGrid(items: [
+          (Icons.work_history_outlined, '面试答案库', '按你的经历起草，练到脱稿', () => const InterviewBankPage()),
+          (Icons.slideshow_outlined, '汇报排练', '导入幻灯片，计时、语速、提问', () => const RehearsalPage()),
+          (Icons.edit_calendar_outlined, '口语日记', '每天说一两分钟，改成地道说法', () => const DiaryPage()),
+          (Icons.graphic_eq, '发音诊断', '找出最常错的音，针对练', () => const PronDiagnosisPage()),
+        ]),
         const SectionTitle('情景对话'),
         for (final g in app.content.groups)
           Card(
@@ -134,4 +145,39 @@ class SpeakPage extends StatelessWidget {
     if (text == null || text.isEmpty || !context.mounted) return;
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => RoleplayPage(scenario: Scenario.custom(text, male: male))));
   }
+}
+
+/// 两列的功能入口。
+class _FeatureGrid extends StatelessWidget {
+  const _FeatureGrid({required this.items});
+
+  final List<(IconData, String, String, Widget Function())> items;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (ctx, c) {
+        final cols = c.maxWidth >= 700 ? 4 : 2;
+        final w = (c.maxWidth - (cols - 1) * 8) / cols;
+        return Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final (icon, title, sub, page) in items)
+            SizedBox(
+              width: w,
+              child: Card(
+                margin: EdgeInsets.zero,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => page())),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Icon(icon, color: Theme.of(context).colorScheme.primary),
+                      const SizedBox(height: 6),
+                      Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+                      Text(sub, style: Theme.of(context).textTheme.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    ]),
+                  ),
+                ),
+              ),
+            ),
+        ]);
+      });
 }

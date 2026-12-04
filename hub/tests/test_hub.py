@@ -127,3 +127,27 @@ def test_terms_scan_job(hub):
     terms = st["result"]["terms"]
     assert st["result"]["n_docs"] == 2 and terms       # 第二篇既没有 PDF 也没有摘要
     assert any(t["term"] == "active layer thickness" for t in terms)
+
+
+def test_decks(hub):
+    import pymupdf
+    client, cfg, headers = hub
+    doc = pymupdf.open()
+    for t in ("Permafrost and runoff", "Methods: differentiable model", "Thank you"):
+        page = doc.new_page(width=960, height=540)
+        page.insert_text((60, 120), t, fontsize=36)
+    data = doc.tobytes()
+    r = client.post("/api/decks", params={"title": "Group meeting"}, content=data,
+                    headers={**headers, "Content-Type": "application/pdf"})
+    assert r.status_code == 200, r.text
+    meta = r.json()
+    assert meta["title"] == "Group meeting" and len(meta["pages"]) == 3
+    assert meta["pages"][1]["text"].startswith("Methods")
+    img = client.get(f"/api/decks/{meta['id']}/pages/2.jpg", headers=headers)
+    assert img.status_code == 200 and img.content[:3] == b"\xff\xd8\xff" and img.headers["content-type"] == "image/jpeg"
+    assert client.get(f"/api/decks/{meta['id']}", headers=headers).json()["id"] == meta["id"]
+    assert client.get("/api/decks/zzz/pages/1.jpg", headers=headers).status_code == 404
+    bad = client.post("/api/decks", content=b"not a pdf", headers={**headers, "Content-Type": "application/pdf"})
+    assert bad.status_code == 400 and "PDF" in bad.json()["detail"]
+    assert client.delete(f"/api/decks/{meta['id']}", headers=headers).status_code == 200
+    assert client.get(f"/api/decks/{meta['id']}", headers=headers).status_code == 404

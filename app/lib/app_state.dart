@@ -136,6 +136,7 @@ class AppState extends ChangeNotifier {
       SecretStore? secrets,
       http.Client Function()? httpFactory,
       HubRoute Function(RelayConfig relay, String token)? relayFactory,
+      http.Client? llmClient,
       OfflineDictionary? dictionary}) {
     final d = db ?? AppDatabase.memory();
     final log = EventLog(d, Projector(d), deviceId: deviceId);
@@ -149,7 +150,7 @@ class AppState extends ChangeNotifier {
       sync: SyncService(db: d, log: log, settings: settings, platform: 'test', client: connection.client),
       connection: connection,
       content: content,
-      llm: LlmRouter(() => buildLlmProviders(settings.providers)),
+      llm: LlmRouter(() => buildLlmProviders(settings.providers, client: llmClient)),
       speech: SpeechRouter(() => settings.providers),
       reminders: Reminders(),
       recorder: VoiceRecorder(),

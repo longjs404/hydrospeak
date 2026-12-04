@@ -316,6 +316,21 @@ class HubClient {
 
   Future<Map<String, dynamic>> terms() => _send('GET', '/api/terms', wait: const Duration(seconds: 40));
 
+  /// 上传幻灯片 PDF：Hub 抽出每页文字并渲染缩略图。
+  Future<Map<String, dynamic>> uploadDeck(List<int> pdf, String title) async {
+    final r = await raw('POST', '/api/decks',
+        query: {'title': title}, body: pdf, contentType: 'application/pdf', wait: const Duration(seconds: 180));
+    _check(r);
+    return asMap(jsonDecode(utf8.decode(r.bytes)));
+  }
+
+  /// 幻灯片第 [n] 页的缩略图（JPEG）。
+  Future<List<int>> deckImage(String id, int n) async {
+    final r = await raw('GET', '/api/decks/$id/pages/$n.jpg', wait: const Duration(seconds: 60));
+    _check(r);
+    return r.bytes;
+  }
+
   /// 通用的 JSON 请求（新功能的接口用）。
   Future<Map<String, dynamic>> call(String method, String path,
           {Map<String, String>? query, Object? body, Duration? wait}) =>

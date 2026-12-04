@@ -144,4 +144,106 @@ Return {"items": ["中文1", "中文2", ...]}
 Items:
 ${jsonEncode(en)}'''),
       ];
+  /// 口语日记：纠错、改写成地道说法、值得记的表达。
+  static List<ChatMsg> diaryFeedback({required String prompt, required String transcript, required int seconds}) => [
+        const ChatMsg.system('You are a warm but precise American English speaking coach. $learner '
+            'Always answer with a single JSON object.'),
+        ChatMsg.user('''The learner spoke for $seconds seconds on this prompt: "$prompt"
+Speech-recognition transcript (may contain recognition errors; do not penalise obvious ASR mistakes):
+<<<$transcript>>>
+Return JSON with keys:
+"corrected": the transcript with only grammar/word-choice errors fixed (keep the learner's ideas and structure),
+"natural": how a fluent American researcher would say the same content naturally in speech (similar length),
+"expressions": array of 3-6 {"en": useful phrase from "natural", "zh": Chinese meaning, "note": short Chinese usage tip},
+"issues": array of up to 6 {"wrong": learner's phrase, "right": better phrase, "why": short Chinese explanation},
+"comment": 2-3 sentences in Chinese: one specific strength, one priority to improve,
+"scores": {"grammar": 1-5, "vocabulary": 1-5, "fluency": 1-5}.'''),
+      ];
+
+  /// 面试答案：按个人素材起草口语化的回答（不编造经历，缺的信息用方括号标出）。
+  static List<ChatMsg> interviewAnswer({required String question, required String tip, required String profile, String target = ''}) => [
+        const ChatMsg.system('You are an experienced academic career coach preparing a candidate for postdoc interviews in '
+            'Europe and North America. $learner Always answer with a single JSON object.'),
+        ChatMsg.user('''Interview question: "$question"
+What interviewers look for (Chinese notes): $tip
+Candidate's own material (facts you may use; NEVER invent achievements, numbers, names or papers that are not here; if something essential is missing, write a short placeholder in square brackets such as [your dataset]):
+<<<$profile>>>
+${target.isEmpty ? '' : 'Target position / group (job ad or notes):\n<<<$target>>>\n'}Write a spoken answer in natural American English that a non-native speaker can deliver confidently:
+short sentences, clear signposting (First, ... The key result is ... So, ...), no rare idioms.
+Return JSON with keys:
+"answer": the full answer (about 130-230 words, fits the time),
+"short": a 30-second version (50-70 words),
+"keywords": array of 5-8 short cue phrases in the order they appear (for speaking from memory),
+"zh": Chinese translation of "answer",
+"notes": 1-3 Chinese tips on delivery or on what to fill in.'''),
+      ];
+
+  /// 面试答案练习后的反馈：要点覆盖、语言问题、更好的说法。
+  static List<ChatMsg> answerFeedback({required String question, required String prepared, required String spoken, required int seconds}) => [
+        const ChatMsg.system('You are a postdoc interview coach giving concise, actionable feedback. $learner '
+            'Always answer with a single JSON object.'),
+        ChatMsg.user('''Question: "$question"
+Prepared answer (reference; the learner does not need to repeat it word for word):
+<<<$prepared>>>
+What the learner actually said in $seconds seconds (speech-recognition transcript, may contain recognition errors):
+<<<$spoken>>>
+Return JSON with keys:
+"covered": array of key points from the prepared answer that were conveyed,
+"missed": array of key points that were missing,
+"issues": array of up to 6 {"wrong": phrase, "right": better phrase, "why": short Chinese reason},
+"better": 2-3 sentences showing how to say the weakest part better,
+"comment": 2-3 sentences in Chinese (one strength, one priority),
+"scores": {"content": 1-5, "language": 1-5, "fluency": 1-5}.'''),
+      ];
+
+  /// 汇报讲稿：按幻灯片上的文字写这一页要说的话。
+  static List<ChatMsg> slideScripts({required String title, required List<String> slides, required int minutes, String context = ''}) => [
+        const ChatMsg.system('You write spoken presentation scripts for scientific talks in natural American English. '
+            '$learner Always answer with a single JSON object.'),
+        ChatMsg.user('''Talk title: "$title" (total length about $minutes minutes, ${slides.length} slides).
+${context.isEmpty ? '' : 'Extra context from the speaker:\n<<<$context>>>\n'}Text extracted from each slide (may be fragmentary):
+${jsonEncode(slides)}
+Write what the speaker should SAY for each slide: conversational, short sentences, signposting and transitions between slides,
+explain figures ("On the left, ... What you can see here is ..."), do not just read the bullet points.
+Budget words for about 140 words per minute overall, more for content-heavy slides and fewer for title/thank-you slides.
+Return {"slides": [{"script": "...", "seconds": estimated seconds, "terms": [key technical terms on this slide]}]} with exactly ${slides.length} items.'''),
+      ];
+
+  /// 汇报排练：一页讲解的反馈。
+  static List<ChatMsg> slideFeedback(
+          {required String slide, required String script, required String spoken, required int seconds, required int target}) =>
+      [
+        const ChatMsg.system('You are a presentation coach for scientists. $learner Always answer with a single JSON object.'),
+        ChatMsg.user('''Slide text: <<<$slide>>>
+${script.isEmpty ? '' : 'Planned script: <<<$script>>>\n'}What the speaker said in $seconds seconds (target about $target seconds), speech-recognition transcript:
+<<<$spoken>>>
+Return JSON with keys:
+"comment": 2-3 sentences in Chinese about clarity, structure and timing,
+"issues": array of up to 5 {"wrong": phrase, "right": better phrase, "why": short Chinese reason},
+"better": a better spoken version of this slide (similar length, natural American English).'''),
+      ];
+
+  /// 汇报后的听众提问。
+  static List<ChatMsg> audienceQuestions({required String title, required String content, int n = 6}) => [
+        const ChatMsg.system('You simulate a critical but fair academic audience in hydrology and climate science. '
+            'Always answer with a single JSON object.'),
+        ChatMsg.user('''A researcher just gave a talk titled "$title". Content of the slides:
+<<<$content>>>
+Write $n questions the audience or a hiring committee would likely ask (mix: clarification, methods, data, limitations, implications, future work).
+Return {"questions": [{"q": question in English, "zh": Chinese translation, "hint": short Chinese hint on how to answer}]}.'''),
+      ];
+
+  /// 论文播客：两位主持人用美式英语聊一篇论文。
+  static List<ChatMsg> podcastScript({required String title, required String content, int minutes = 5}) => [
+        const ChatMsg.system('You write engaging two-host science podcast scripts in natural spoken American English. '
+            '$learner Always answer with a single JSON object.'),
+        ChatMsg.user('''Make a $minutes-minute podcast episode (about ${minutes * 140} words) about this paper for a hydrology PhD student who wants to
+learn how experts TALK about such research. Host A (Amy, female) explains; host B (Ben, male) asks the questions a smart listener would ask.
+Cover: the problem and why it matters, data and method in plain words, key findings with one or two numbers, limitations, and what it means.
+Use the paper's key technical terms naturally and briefly explain the hardest ones. Only use facts from the material below.
+Paper: "$title"
+Material:
+<<<$content>>>
+Return {"lines": [{"speaker": "A" or "B", "en": one turn (1-3 sentences), "zh": Chinese translation}], "terms": [{"en": term, "zh": Chinese}]}.'''),
+      ];
 }
