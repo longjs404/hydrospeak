@@ -15,18 +15,21 @@ Windows 电脑和安卓手机共用一套代码，三台设备的学习进度通
 - `HydroSpeak-Setup-x.y.z.exe`：Windows 应用安装包（装到当前用户目录，不需要管理员权限）
 - `HydroSpeak-x.y.z-N.apk`：安卓手机安装包
 - `HydroSpeakHub-x.y.z.zip`：Hub，解压到口袋盘电脑任意位置
+- `HydroSpeak-x.y.z-portable.zip`：Windows 免安装版（解压即用，和安装版二选一）
+
+安装包没有做付费的代码签名，Windows 可能提示“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”。
 
 ### 1. 口袋盘电脑：启动 Hub
 
-1. 解压 `HydroSpeakHub-x.y.z.zip`，双击 `HydroSpeakHub\HydroSpeakHub.exe`。
+1. 解压 `HydroSpeakHub-x.y.z.zip`，双击 `HydroSpeakHub\HydroSpeakHub.exe`。第一次运行时 Windows 防火墙会询问是否允许通信，**专用网络和公用网络都勾上**，否则其它设备经 Tailscale 连不上。
 2. 窗口里会显示 **Tailscale 地址** 和 **令牌**。默认读取 `D:\desktop\PaperRead\DailyRead.enl`（与 LitDesk 相同）；不对的话点“选择文献库…”。
 3. 勾选“开机自动启动”。关闭窗口时选“否”会最小化，Hub 继续运行。
 4. 数据保存在 exe 旁边的 `hub_data` 文件夹（同步记录 `sync.db`、配置 `config.json`、缓存）。对 EndNote 只读，不会修改文献库。
 
-### 2. 另一台电脑和手机：连接 Hub
+### 2. 两台电脑和手机：安装应用并连接 Hub
 
 1. 确认这台设备的 Tailscale 已连上（安卓同一时间只能开一个 VPN 类应用）。
-2. 打开 HydroSpeak → 设置 → Hub，填 Hub 窗口上的 Tailscale 地址（例如 `100.101.102.103:8790`）和令牌，点“保存并测试”。
+2. 打开 HydroSpeak → 设置 → Hub，填 Hub 窗口上的 Tailscale 地址（例如 `100.101.102.103:8790`）和令牌，点“保存并测试”。口袋盘电脑自己装的 HydroSpeak 直接填 `127.0.0.1`。
 3. 在任意一台设备的 设置 › 服务 里填写 API 密钥，会加密后经 Hub 同步到另外两台，不用每台都填。
 
 ### 3. 手机提醒
