@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import '../../app_state.dart';
 import '../../core/util.dart';
 import '../common.dart';
+import '../listen/podcast_page.dart';
 import 'lookup_sheets.dart';
 import 'papers_page.dart';
 import 'retell_page.dart';
@@ -361,6 +362,9 @@ class _ReaderPageState extends State<ReaderPage> with PracticeTimer {
                   if (detail != null) {
                     Navigator.of(context).push(MaterialPageRoute(builder: (_) => RetellPage(paper: detail!, paperKey: key)));
                   }
+                case 'podcast':
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => PodcastPage(paperKey: key, title: title, paras: [for (final p in paras) asStr(p['text'])])));
               }
             },
             itemBuilder: (_) => [
@@ -368,6 +372,7 @@ class _ReaderPageState extends State<ReaderPage> with PracticeTimer {
               const PopupMenuItem(value: 'font', child: ListTile(leading: Icon(Icons.format_size), title: Text('字号'))),
               const PopupMenuItem(value: 'notes', child: ListTile(leading: Icon(Icons.notes), title: Text('要点笔记'))),
               const PopupMenuItem(value: 'retell', child: ListTile(leading: Icon(Icons.record_voice_over), title: Text('口头复述'))),
+              const PopupMenuItem(value: 'podcast', child: ListTile(leading: Icon(Icons.podcasts), title: Text('论文播客'))),
             ],
           ),
         ],

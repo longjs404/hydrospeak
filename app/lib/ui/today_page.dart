@@ -6,6 +6,7 @@ import '../core/study.dart';
 import '../core/sync.dart';
 import '../core/util.dart';
 import 'common.dart';
+import 'listen/listening_page.dart';
 import 'review_page.dart';
 import 'shell.dart';
 import 'speak/practice_page.dart';
@@ -71,6 +72,12 @@ class TodayPage extends StatelessWidget {
             title: '精读论文',
             subtitle: '从 EndNote 的 DailyRead 库里挑一篇，读一段、说一段',
             onTap: () => AppShell.goTo(context, 2),
+          ),
+          _ActionTile(
+            icon: Icons.headphones,
+            title: '听力',
+            subtitle: '论文播客（两位主持人讲你的论文）、会议报告录音逐句精听',
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ListeningPage())),
           ),
           _ActionTile(
             icon: Icons.bolt,

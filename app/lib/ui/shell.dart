@@ -1,7 +1,13 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
+import '../app_state.dart';
+import '../services/clip_watcher.dart';
 import 'common.dart';
 import 'progress_page.dart';
+import 'read/clip_lookup.dart';
+import 'read/lookup_sheets.dart';
 import 'read/papers_page.dart';
 import 'review_page.dart';
 import 'settings_page.dart';
@@ -19,23 +25,70 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int index = 0;
+  late final AppState app = appOf(context, listen: false);
 
   void go(int i) => setState(() => index = i);
 
   @override
   void initState() {
     super.initState();
-    final app = appOf(context, listen: false);
     app.reminders.onOpen = _onNotification;
     app.reminders.launchPayload().then((p) {
       if (p != null && mounted) _onNotification(p);
     }, onError: (_) {});
+    app.addListener(_syncClip);
+    _syncClip();
   }
 
-  /// 点通知打开：周报 → 进度页，其它 → 今日。
+  @override
+  void dispose() {
+    app.removeListener(_syncClip);
+    app.clip.stop();
+    super.dispose();
+  }
+
+  /// 点通知打开：查词 → 词卡，周报 → 进度页，其它 → 今日。
   void _onNotification(String payload) {
     if (!mounted) return;
+    if (payload.startsWith('lookup:')) {
+      bringAppToFront();
+      _showWord(payload.substring(7));
+      return;
+    }
     go(payload == 'weekly' ? 4 : 0);
+  }
+
+  void _showWord(String word) {
+    if (word.isNotEmpty) showWordSheet(context, word, '', source: const {'from': 'clipboard'});
+  }
+
+  /// 按设置开关复制即查词（只在 Windows 上）。
+  void _syncClip() {
+    final want = ClipWatcher.supported && app.settings.clipLookup;
+    if (want && !app.clip.running) {
+      app.clip.start(_onClipWord);
+    } else if (!want && app.clip.running) {
+      app.clip.stop();
+    }
+  }
+
+  /// 复制了一个英文词：本程序在前台时在页面底部提示，否则弹系统通知（点开看详情、加入词汇本）。
+  void _onClipWord(String word) {
+    if (!mounted) return;
+    final r = clipLookup(app, word);
+    if (r == null) return;
+    app.docs.record('lookup', {'w': word, 'zh': r.zh, 'src': 'clip'});
+    if (appInForeground() ?? false) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(
+          content: Text('${r.title}\n${r.body}'),
+          duration: const Duration(seconds: 6),
+          action: SnackBarAction(label: '详情', onPressed: () => _showWord(word)),
+        ));
+    } else {
+      unawaited(app.reminders.showNow(20, r.title, r.body, payload: 'lookup:$word'));
+    }
   }
 
   static const destinations = [

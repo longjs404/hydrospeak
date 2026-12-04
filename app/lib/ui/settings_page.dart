@@ -8,6 +8,7 @@ import '../app_state.dart';
 import '../core/connection.dart';
 import '../core/settings.dart';
 import '../core/util.dart';
+import '../services/clip_watcher.dart';
 import '../services/hub.dart';
 import '../services/llm.dart';
 import '../services/relay.dart';
@@ -367,6 +368,14 @@ class _VocabSection extends StatelessWidget {
             value: s.vocabWords,
             onChanged: (v) => s.setSynced('vocab_words', v),
           ),
+          if (ClipWatcher.supported)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('复制即查词'),
+              subtitle: const Text('在任何程序里（EndNote、PDF 阅读器、浏览器）复制一个英文词或 4 个词以内的短语，右下角弹出中文释义；点通知可以加入词汇本。'),
+              value: s.clipLookup,
+              onChanged: (v) => s.setLocal('clip_lookup', v),
+            ),
           Row(children: [
             const Expanded(child: Text('写入 PDF 时同一个词')),
             DropdownButton<String>(

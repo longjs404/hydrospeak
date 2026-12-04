@@ -20,6 +20,7 @@ import 'core/study.dart';
 import 'core/sync.dart';
 import 'core/util.dart';
 import 'services/audio.dart';
+import 'services/clip_watcher.dart';
 import 'services/hub.dart';
 import 'services/hub_connection.dart';
 import 'services/relay.dart';
@@ -79,6 +80,9 @@ class AppState extends ChangeNotifier {
 
   /// 离线英汉词典（启动后在后台载入，载入前为 null）。
   OfflineDictionary? dictionary;
+
+  /// 复制即查词（电脑端）。
+  final ClipWatcher clip = ClipWatcher();
 
   /// 本地投影的版本：新版本认识了新的事件类型时，按全部事件重算一次。
   static const projectionVersion = '2';

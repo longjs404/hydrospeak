@@ -115,3 +115,10 @@ double wordOverlap(String target, String said) {
   }
   return dp[t.length][s.length] / t.length;
 }
+
+/// 导出文件名：只保留字母（含中文）、数字、空格和 . _ -，过长截断。
+String safeFileName(String s, {int max = 80}) {
+  var t = s.replaceAll(RegExp(r'[^\p{L}\p{N} ._-]', unicode: true), ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+  if (t.length > max) t = t.substring(0, max).trim();
+  return t.isEmpty ? 'file' : t;
+}

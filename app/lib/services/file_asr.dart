@@ -24,7 +24,7 @@ class TimedSentence {
 /// 文件先上传到百炼的免费临时存储（48 小时，不需要自己的 OSS），再提交 paraformer-v2 异步任务。
 class FileTranscriber {
   FileTranscriber({required this.apiKey, String baseUrl = 'https://dashscope.aliyuncs.com', http.Client? client, this.pollEvery = const Duration(seconds: 3)})
-      : base = baseUrl.replaceAll(RegExp(r'/+$'), ''),
+      : base = _origin(baseUrl),
         _http = client ?? http.Client();
 
   final String apiKey;
@@ -34,6 +34,12 @@ class FileTranscriber {
   static const model = 'paraformer-v2';
 
   Map<String, String> get _auth => {'Authorization': 'Bearer $apiKey'};
+
+  /// 只取协议和域名（设置里可能填的是兼容模式地址 …/compatible-mode/v1），空的用北京地域。
+  static String _origin(String url) {
+    final u = Uri.tryParse(url.trim());
+    return u == null || !u.hasScheme || u.host.isEmpty ? 'https://dashscope.aliyuncs.com' : u.origin;
+  }
 
   Map<String, dynamic> _json(http.Response r, String what) {
     Map<String, dynamic> m = {};
@@ -52,6 +58,11 @@ class FileTranscriber {
     final p = asMap(_json(
         await _http.get(Uri.parse('$base/api/v1/uploads').replace(queryParameters: {'action': 'getPolicy', 'model': model}), headers: _auth),
         '获取上传凭证')['data']);
+    final maxMb = asInt(p['max_file_size_mb']);
+    final size = await file.length();
+    if (maxMb > 0 && size > maxMb * 1024 * 1024) {
+      throw SpeechException('文件有 ${(size / 1048576).toStringAsFixed(0)} MB，超过百炼临时存储对这个模型的上限 $maxMb MB：请截取一段，或先转成 mp3 再导入');
+    }
     final name = file.uri.pathSegments.last.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
     final key = '${asStr(p['upload_dir'])}/$name';
     final req = http.MultipartRequest('POST', Uri.parse(asStr(p['upload_host'])))
@@ -96,7 +107,7 @@ class FileTranscriber {
     final deadline = DateTime.now().add(timeout);
     while (DateTime.now().isBefore(deadline)) {
       await Future<void>.delayed(pollEvery);
-      final q = asMap(_json(await _http.get(Uri.parse('$base/api/v1/tasks/$taskId'), headers: _auth), '查询识别任务')['output']);
+      final q = asMap(_json(await _queryTask(taskId), '查询识别任务')['output']);
       final status = asStr(q['task_status']);
       if (status == 'PENDING' || status == 'RUNNING') {
         progress?.call(status == 'PENDING' ? '排队中…' : '识别中…');
@@ -111,6 +122,19 @@ class FileTranscriber {
       return parseResult(asMap(jsonDecode(utf8.decode(t.bodyBytes))));
     }
     throw SpeechException('识别超时');
+  }
+
+  bool _queryByPost = false;
+
+  /// 查询异步任务：文档里有 GET 也有 POST 两种写法，GET 不被接受（405）时改用 POST。
+  Future<http.Response> _queryTask(String taskId) async {
+    final url = Uri.parse('$base/api/v1/tasks/$taskId');
+    if (!_queryByPost) {
+      final r = await _http.get(url, headers: _auth);
+      if (r.statusCode != 405) return r;
+      _queryByPost = true;
+    }
+    return _http.post(url, headers: _auth);
   }
 
   /// 识别结果 JSON → 句子列表。

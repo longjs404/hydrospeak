@@ -248,6 +248,9 @@ class Settings extends ChangeNotifier {
 
   bool get weeklyReport => synced('weekly_report', true);
 
+  /// 复制即查词（每台电脑各自设置）。
+  bool get clipLookup => local('clip_lookup', true);
+
   int get newPerDay => synced('new_per_day', 15);
 
   double get speechRate => synced('speech_rate', 1.0);

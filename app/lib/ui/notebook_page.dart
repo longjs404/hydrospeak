@@ -5,6 +5,8 @@ import '../app_state.dart';
 import '../core/util.dart';
 import 'common.dart';
 import 'listen/playlist_page.dart';
+import 'read/clip_lookup.dart';
+import 'read/lookup_sheets.dart';
 import 'review_page.dart';
 
 /// 词汇本、句子本：按类别列出卡片，可以搜索、排序，整本做英中英朗读。
@@ -41,6 +43,7 @@ class _NotebookPageState extends State<NotebookPage> {
     final app = context.watch<AppState>();
     final cards = app.study.allCards(kinds: kind == null ? widget.kinds : [kind!], query: query, order: order, limit: 2000);
     final mastered = cards.where((c) => c.reps >= 3 && c.lapses == 0).length;
+    final recent = widget.kinds.contains('word') && query.isEmpty ? recentLookups(app, limit: 24) : const <(String, String, int)>[];
     final theme = Theme.of(context);
     List<PlayItem> playlist() => [
           for (final c in cards)
@@ -82,6 +85,19 @@ class _NotebookPageState extends State<NotebookPage> {
           ),
         ]),
         const SizedBox(height: 8),
+        if (recent.isNotEmpty) ...[
+          Text('最近复制查过的词（点一下看释义、加入词汇本）', style: theme.textTheme.bodySmall),
+          const SizedBox(height: 4),
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            for (final (w, zh, n) in recent)
+              ActionChip(
+                label: Text(n > 1 ? '$w ×$n' : w),
+                tooltip: zh.isEmpty ? null : zh,
+                onPressed: () => showWordSheet(context, w, '', source: const {'from': 'clipboard'}),
+              ),
+          ]),
+          const SizedBox(height: 8),
+        ],
         if (cards.isEmpty) EmptyHint(icon: Icons.menu_book_outlined, text: widget.emptyHint),
         for (var i = 0; i < cards.length; i++)
           Card(

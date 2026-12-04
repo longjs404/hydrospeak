@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../app_state.dart';
 import '../../core/util.dart';
 import '../common.dart';
+import '../listen/listening_page.dart';
 import '../shell.dart';
 import 'reader_page.dart';
 
@@ -71,6 +72,11 @@ class _PapersPageState extends State<PapersPage> {
     final suggestion = shown.where((p) => p['has_pdf'] == true && !progress.containsKey(paperKeyOf(p))).firstOrNull;
     return Scaffold(
       appBar: AppBar(title: const Text('精读论文'), actions: [
+        IconButton(
+          tooltip: '听力：论文播客、精听训练',
+          icon: const Icon(Icons.headphones),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ListeningPage())),
+        ),
         IconButton(tooltip: '刷新', icon: const Icon(Icons.refresh), onPressed: loading ? null : _load),
       ]),
       body: error != null

@@ -16,8 +16,9 @@ import '../../services/speech.dart';
 import '../../services/wav.dart';
 import '../common.dart';
 import 'playlist_page.dart';
+import 'podcast_page.dart';
 
-const mediaExtensions = ['mp3', 'm4a', 'wav', 'aac', 'flac', 'ogg', 'opus', 'mp4', 'mov', 'webm', 'mkv'];
+const mediaExtensions = ['mp3', 'm4a', 'wav', 'aac', 'flac', 'mp4', 'm4v', 'mov'];
 
 Future<Directory> listeningDir() async {
   final d = Directory('${(await getApplicationSupportDirectory()).path}/listening');
@@ -47,6 +48,10 @@ class _ListeningPageState extends State<ListeningPage> {
     final f = pick.firstOrNull;
     final path = f?.path;
     if (f == null || path == null) return;
+    if (await File(path).length() > 1024 * 1024 * 1024) {
+      if (mounted) showMessage(context, '文件超过 1 GB，请先截取需要的片段或只导出音频');
+      return;
+    }
     final id = const Uuid().v4().substring(0, 12);
     final ext = (f.extension ?? 'mp3').toLowerCase();
     setState(() {
@@ -86,9 +91,27 @@ class _ListeningPageState extends State<ListeningPage> {
   Widget build(BuildContext context) {
     final app = context.watch<AppState>();
     final items = app.docs.all('listen');
+    final podcasts = app.docs.all('podcast');
     return Scaffold(
-      appBar: AppBar(title: const Text('精听训练')),
+      appBar: AppBar(title: const Text('听力')),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
+        const SectionTitle('论文播客'),
+        if (podcasts.isEmpty)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 8),
+            child: Text('在精读页打开一篇论文，从右上角菜单选“论文播客”，就会生成两位主持人讲这篇论文的英文对谈。'),
+          ),
+        for (final (id, d, _) in podcasts)
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.podcasts),
+              title: Text(asStr(d['title'], '论文播客'), maxLines: 2, overflow: TextOverflow.ellipsis),
+              subtitle: Text('${asList(d['lines']).length} 段对话 · 约 ${asInt(d['minutes'], 5)} 分钟'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => PodcastPage(paperKey: id, title: asStr(d['title'])))),
+            ),
+          ),
+        const SectionTitle('精听训练'),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -109,7 +132,7 @@ class _ListeningPageState extends State<ListeningPage> {
             child: ListTile(
               leading: const Icon(Icons.hearing),
               title: Text(asStr(d['title'])),
-              subtitle: Text('${asList(d['sentences']).length} 句${d['device'] == app.log.deviceId ? '' : ' · 音频在另一台设备上（这里可以用朗读代替）'}'),
+              subtitle: Text('${asList(d['sentences']).length} 句${d['device'] == app.log.deviceId ? '' : ' · 音频在另一台设备上（这里用合成朗读代替）'}'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ListeningPracticePage(id: id))),
             ),
@@ -158,18 +181,26 @@ class _ListeningPracticePageState extends State<ListeningPracticePage> with Prac
     _openFile();
   }
 
+  /// 打开导入时保存的音频；不在这台设备上（或打不开）就用合成朗读代替。
   Future<void> _openFile() async {
-    final f = File('${(await listeningDir()).path}/${widget.id}.${asStr(data['ext'], 'mp3')}');
-    if (!f.existsSync()) return;
-    final p = AudioPlayer();
-    await p.setReleaseMode(ReleaseMode.stop);
-    await p.setSource(DeviceFileSource(f.path));
-    _pos = p.onPositionChanged.listen(_onPosition);
-    if (mounted) {
+    AudioPlayer? p;
+    try {
+      final f = File('${(await listeningDir()).path}/${widget.id}.${asStr(data['ext'], 'mp3')}');
+      if (!f.existsSync()) return;
+      p = AudioPlayer();
+      await p.setReleaseMode(ReleaseMode.stop);
+      await p.setSource(DeviceFileSource(f.path));
+      if (!mounted) {
+        await p.dispose();
+        return;
+      }
+      _pos = p.onPositionChanged.listen(_onPosition);
       setState(() {
         _player = p;
         file = f;
       });
+    } on Exception {
+      await p?.dispose();
     }
   }
 
@@ -236,8 +267,22 @@ class _ListeningPracticePageState extends State<ListeningPracticePage> with Prac
     if (mounted) setState(() => showZh = true);
   }
 
+  Future<void> _delete() async {
+    final ok = await confirmDialog(context, '删除“${asStr(data['title'])}”？', '转写文本会从所有设备上删除，这台设备上的音频文件也一并删除。');
+    if (!ok || !mounted) return;
+    await _stop();
+    app.docs.delete('listen', widget.id);
+    try {
+      await file?.delete();
+    } on FileSystemException {
+      // 文件已经不在了
+    }
+    if (mounted) Navigator.of(context).pop();
+  }
+
   Future<void> _shadowed(Pcm pcm) async {
     final r = await app.assess(pcm, cur.text, source: 'listen');
+    practiceItems++;
     if (mounted) setState(() => pron = r);
   }
 
@@ -255,6 +300,7 @@ class _ListeningPracticePageState extends State<ListeningPracticePage> with Prac
     if (sentences.isEmpty) return Scaffold(appBar: AppBar(), body: const EmptyHint(icon: Icons.hearing, text: '没有内容'));
     return Scaffold(
       appBar: AppBar(title: Text(asStr(data['title'])), actions: [
+        IconButton(tooltip: '删除这份材料', icon: const Icon(Icons.delete_outline), onPressed: _delete),
         IconButton(
           tooltip: '英中英连续朗读',
           icon: const Icon(Icons.headphones),
@@ -317,6 +363,7 @@ class _ListeningPracticePageState extends State<ListeningPracticePage> with Prac
               onPressed: () {
                 final g = gradeDictation(cur.text, dictation.text);
                 app.docs.record('dictation', {'id': widget.id, 'i': index, 'score': (g.$2 * 100).round()});
+                practiceItems++;
                 setState(() {
                   graded = g;
                   showText = true;

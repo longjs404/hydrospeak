@@ -326,3 +326,18 @@ Future<String?> openLocalFile(String path, {String? mime}) async {
   final ok = await launchUrl(Uri.file(path));
   return ok ? null : '打不开文件：$path';
 }
+
+/// 确认对话框：点确认按钮返回 true。
+Future<bool> confirmDialog(BuildContext context, String title, String body, {String ok = '删除'}) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('取消')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ok)),
+        ],
+      ),
+    ) ??
+    false;
