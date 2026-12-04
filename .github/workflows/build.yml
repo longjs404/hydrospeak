@@ -129,16 +129,31 @@ jobs:
           python -m pip install -r requirements.txt pyinstaller
           python -m PyInstaller --noconfirm --clean --distpath dist --workpath build packaging\hub.spec
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          # 冒烟测试：不开窗口启动 Hub，确认健康检查能通
+          # 冒烟测试：不开窗口启动打包好的 Hub，确认健康检查、离线词典、PDF 转图都能用（检查是否漏打包数据文件或依赖）
           $env:HYDROSPEAK_HUB_HOME = "$PWD\smoke_home"
+          python -c "import fitz; d = fitz.open(); p = d.new_page(); p.insert_text((72, 72), 'Runoff and evapotranspiration'); d.save('smoke.pdf')"
           $p = Start-Process -FilePath dist\HydroSpeakHub\HydroSpeakHub.exe -ArgumentList "--no-window" -PassThru
           $ok = $false
           for ($i = 0; $i -lt 30; $i++) {
             Start-Sleep -Seconds 1
             try { $r = Invoke-RestMethod http://127.0.0.1:8790/api/health; if ($r.name -eq 'hydrospeak-hub') { $ok = $true; break } } catch {}
           }
+          $err = ''
+          if ($ok) {
+            try {
+              $token = (Get-Content "$env:HYDROSPEAK_HUB_HOME\config.json" -Raw | ConvertFrom-Json).token
+              $h = @{ Authorization = "Bearer $token" }
+              $d = Invoke-RestMethod -Headers $h "http://127.0.0.1:8790/api/dict?w=runoff"
+              if (-not $d.entry.zh) { $err = '离线词典没有打包进去' }
+              $deck = Invoke-RestMethod -Method Post -Headers $h -ContentType 'application/pdf' -InFile smoke.pdf "http://127.0.0.1:8790/api/decks?title=smoke"
+              $img = Invoke-WebRequest -Headers $h "http://127.0.0.1:8790/api/decks/$($deck.id)/pages/1.jpg"
+              if ($img.RawContentLength -lt 1000) { $err = '幻灯片转图失败' }
+              Write-Host "Hub $($r.version)：runoff = $($d.entry.zh)；幻灯片 $($deck.pages.Count) 页，第 1 页图片 $($img.RawContentLength) 字节"
+            } catch { $err = "$_" }
+          }
           Stop-Process -Id $p.Id -Force
-          if (-not $ok) { Write-Error "Hub 冒烟测试失败"; exit 1 }
+          if (-not $ok) { Write-Error "Hub 冒烟测试失败：健康检查不通"; exit 1 }
+          if ($err) { Write-Error "Hub 冒烟测试失败：$err"; exit 1 }
           Compress-Archive -Path dist\HydroSpeakHub -DestinationPath "..\dist\HydroSpeakHub-$env:VERSION.zip"
       - uses: actions/upload-artifact@v4
         with:
