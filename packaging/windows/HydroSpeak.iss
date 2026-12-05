@@ -1,6 +1,6 @@
 ; HydroSpeak Windows 安装包（Inno Setup 6）。CI 里用：ISCC /DAppVersion=0.1.0 /DBuildNumber=12 HydroSpeak.iss
 #ifndef AppVersion
-  #define AppVersion "0.2.0"
+  #define AppVersion "0.3.0"
 #endif
 #ifndef BuildNumber
   #define BuildNumber "0"

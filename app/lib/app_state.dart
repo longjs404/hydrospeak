@@ -85,7 +85,7 @@ class AppState extends ChangeNotifier {
   final ClipWatcher clip = ClipWatcher();
 
   /// 应用版本（和 pubspec.yaml 一致，测试里核对）。
-  static const version = '0.2.0';
+  static const version = '0.3.0';
 
   /// 本地投影的版本：新版本认识了新的事件类型时，按全部事件重算一次。
   static const projectionVersion = '2';
