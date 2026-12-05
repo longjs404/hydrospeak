@@ -210,6 +210,13 @@ class _VocabListPageState extends State<VocabListPage> with PracticeTimer {
       }
       if (st == null) return const Center(child: CircularProgressIndicator());
       if (running) return ListView(children: [_buildingCard(context, st)]);
+      if (asStr(st['state']) == 'error') {
+        return EmptyHint(
+          icon: Icons.error_outline,
+          text: '上次建检索表出错了：${asStr(st['message'])}\n（多半是 Hub 还没选好 EndNote 文献库，或者库文件正被占用）',
+          action: FilledButton(onPressed: _build, child: const Text('再试一次')),
+        );
+      }
       return EmptyHint(
         icon: Icons.manage_search,
         text: '还没建检索表。\nHub 会把 EndNote 库里每篇论文读一遍、切成句子、统计词频；第一次比较慢（几千篇要一两个小时），'

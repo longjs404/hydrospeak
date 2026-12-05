@@ -182,6 +182,18 @@ void main() {
     expect(find.textContaining('61 篇论文'), findsOneWidget);
   });
 
+  testWidgets('建表出错：说明原因，可以再试', (tester) async {
+    final hub = FakeCorpusHub()
+      ..status = {'state': 'error', 'message': 'LibraryError: 还没有选择文献库', 'n_docs': 0, 'n_sents': 0, 'updated_at': 0};
+    final app = withHub(hub);
+    await phone(tester, app, const VocabListPage());
+    expect(find.textContaining('还没有选择文献库'), findsOneWidget);
+    await tester.tap(find.text('再试一次'));
+    await tester.pumpAndSettle();
+    expect(hub.calls.where((c) => c.startsWith('POST /api/corpus/build')).length, 1);
+    await tester.pump(const Duration(seconds: 16));
+  });
+
   testWidgets('没连 Hub：说明原因；有缓存时照常显示', (tester) async {
     final app = AppState.test(content: loadContent());
     await phone(tester, app, const VocabListPage());
