@@ -9,6 +9,7 @@ import 'common.dart';
 import 'listen/listening_page.dart';
 import 'review_page.dart';
 import 'shell.dart';
+import 'speak/capsule_page.dart';
 import 'speak/practice_page.dart';
 
 class TodayPage extends StatelessWidget {
@@ -73,6 +74,13 @@ class TodayPage extends StatelessWidget {
             subtitle: '从 EndNote 的 DailyRead 库里挑一篇，读一段、说一段',
             onTap: () => AppShell.goTo(context, 2),
           ),
+          if (capsuleDue(app))
+            _ActionTile(
+              icon: Icons.hourglass_bottom,
+              title: '进步时间胶囊',
+              subtitle: capsuleEntries(app).isEmpty ? '录一段一分钟的自我介绍，作为以后对比的起点' : '该录这个月的了：同一个题目，看看和以前比有什么变化',
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CapsulePage())),
+            ),
           _ActionTile(
             icon: Icons.headphones,
             title: '听力',

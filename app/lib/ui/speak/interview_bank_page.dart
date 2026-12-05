@@ -80,6 +80,10 @@ class _InterviewBankPageState extends State<InterviewBankPage> {
     final c = content;
     final profile = asStr(app.docs.get('profile', 'interview')?['text']);
     final target = asStr(app.docs.get('profile', 'target')?['text']);
+    final mine = [
+      for (final (id, d, _) in app.docs.all('interview_q'))
+        {'id': id, 'q': asStr(d['q']), 'zh': asStr(d['zh']), 'tip': '你在真实对话里被问到过这个问题。先听一遍改好的答法，再练到脱稿。', 'seconds': 90},
+    ];
     return Scaffold(
       appBar: AppBar(title: const Text('面试答案库')),
       body: c == null
@@ -108,6 +112,25 @@ class _InterviewBankPageState extends State<InterviewBankPage> {
                   ]),
                 ),
               ),
+              if (mine.isNotEmpty) ...[
+                const SectionTitle('我在真实对话里被问到的'),
+                for (final q in mine)
+                  () {
+                    final a = app.docs.get('answer', asStr(q['id']));
+                    final m = asInt(a?['mastery']);
+                    return Card(
+                      child: ListTile(
+                        title: Text(asStr(q['q'])),
+                        subtitle: Text('${asStr(q['zh'])}\n${_masteryNames[m.clamp(0, 4)]}'),
+                        isThreeLine: true,
+                        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                          for (var i = 1; i <= 4; i++) Icon(i <= m ? Icons.star : Icons.star_border, size: 14, color: theme.colorScheme.primary),
+                        ]),
+                        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => AnswerPage(question: q))),
+                      ),
+                    );
+                  }(),
+              ],
               for (final g in asList(c['groups']).map(asMap)) ...[
                 SectionTitle(asStr(g['title'])),
                 for (final q in asList(c['questions']).map(asMap).where((q) => q['group'] == g['id']))

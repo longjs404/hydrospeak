@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">HydroSpeak 今日</string>
+    <string name="widget_description">连续天数、今天练了几分钟、待复习几张、每日一词</string>
+</resources>

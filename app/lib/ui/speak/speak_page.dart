@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../app_state.dart';
 import '../../core/content.dart';
 import '../common.dart';
+import 'capsule_page.dart';
 import 'diary_page.dart';
 import 'interview_bank_page.dart';
 import 'mistakes_page.dart';
@@ -13,6 +14,7 @@ import 'practice_page.dart';
 import 'pron_page.dart';
 import 'rehearsal_page.dart';
 import 'roleplay_page.dart';
+import 'transcript_import_page.dart';
 
 class SpeakPage extends StatelessWidget {
   const SpeakPage({super.key});
@@ -45,6 +47,8 @@ class SpeakPage extends StatelessWidget {
           (Icons.graphic_eq, '发音诊断', '找出最常错的音，针对练', () => const PronDiagnosisPage()),
           (Icons.rule, '错误档案', '反复犯的错，针对练到说对', () => const MistakesPage()),
           (Icons.format_quote, '学术句型', '按功能学句型，用它说自己的研究', () => const PhrasebankPage()),
+          (Icons.hourglass_bottom, '时间胶囊', '每月录一分钟，看自己的进步', () => const CapsulePage()),
+          (Icons.upload_file, '导入真实对话', '会议、面试的记录，复盘成练习', () => const TranscriptImportPage()),
         ]),
         SectionTitle('情景对话',
             trailing: TextButton.icon(

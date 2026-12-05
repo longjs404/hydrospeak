@@ -30,6 +30,9 @@ class Glossary {
 
   int get length => _byKey.length;
 
+  /// 全部词条（每日一词等用）。
+  List<GlossaryEntry> get entries => _byKey.values.toList();
+
   static String _singular(String w) {
     if (w.length > 4 && w.endsWith('ies')) return '${w.substring(0, w.length - 3)}y';
     if (w.length > 4 && w.endsWith('es') && (w.endsWith('ches') || w.endsWith('shes') || w.endsWith('xes'))) {

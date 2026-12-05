@@ -1,9 +1,13 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../services/clip_watcher.dart';
+import '../services/home_widget_sync.dart';
 import 'common.dart';
 import 'progress_page.dart';
 import 'read/clip_lookup.dart';
@@ -38,11 +42,33 @@ class _AppShellState extends State<AppShell> {
     }, onError: (_) {});
     app.addListener(_syncClip);
     _syncClip();
+    if (!kIsWeb && Platform.isAndroid) {
+      // 桌面小组件：数据变了过几秒刷新一次；点小组件打开复习页
+      app.addListener(_scheduleWidget);
+      _scheduleWidget();
+      HomeWidget.initiallyLaunchedFromHomeWidget().then(_onWidget, onError: (_) {});
+      _widgetSub = HomeWidget.widgetClicked.listen(_onWidget, onError: (_) {});
+    }
+  }
+
+  Timer? _widgetTimer;
+  StreamSubscription<Uri?>? _widgetSub;
+
+  void _scheduleWidget() {
+    _widgetTimer?.cancel();
+    _widgetTimer = Timer(const Duration(seconds: 3), () => updateHomeWidget(app));
+  }
+
+  void _onWidget(Uri? uri) {
+    if (uri != null && uri.host == 'widget' && mounted) go(1);
   }
 
   @override
   void dispose() {
     app.removeListener(_syncClip);
+    app.removeListener(_scheduleWidget);
+    _widgetTimer?.cancel();
+    _widgetSub?.cancel();
     app.clip.stop();
     super.dispose();
   }

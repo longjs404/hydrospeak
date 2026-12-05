@@ -315,4 +315,46 @@ Text (may be shortened):
 Pick $n sentences from this text whose structure is worth reusing in the learner's own papers and talks. Prefer varied functions.
 Return JSON: {"patterns": [{"function": one of context/gap/aim/method/result/compare/cause/limit, "template": the reusable pattern with the topic words replaced by X, Y, N (e.g. "X accounts for N% of Y"), "sentence": the original sentence copied exactly from the text, "zh": Chinese meaning of the template}]}'''),
       ];
+
+  // ---------------- 进步时间胶囊 ----------------
+
+  /// 给一段一分钟自我介绍估分（像雅思口语的 1-9 分，只估三项，发音另由评测给分）。
+  static List<ChatMsg> capsuleReview({required String prompt, required String transcript, required int seconds, required double wpm, required double fillerRate}) => [
+        const ChatMsg.system('You are an experienced English speaking examiner. $learner Always answer with a single JSON object.'),
+        ChatMsg.user('''Task given to the learner: "$prompt"
+They spoke for $seconds seconds (about ${wpm.round()} words per minute, ${fillerRate.toStringAsFixed(1)} filler words per 100 words).
+Speech-recognition transcript (may contain recognition errors; do not penalise obvious ASR slips):
+<<<$transcript>>>
+Estimate bands on the IELTS speaking scale (1-9, halves allowed) for three criteria only: fluency and coherence, lexical resource, grammatical range and accuracy. Do not rate pronunciation.
+Return JSON: {"fluency": number, "vocabulary": number, "grammar": number, "comment": 2-3 Chinese sentences (one concrete strength, one priority), "corrected": the transcript with errors fixed, keeping the learner's content}'''),
+      ];
+
+  /// 对比同一个题目前后两次录音。
+  static List<ChatMsg> capsuleCompare({required String prompt, required String earlier, required String later, required String earlierStats, required String laterStats}) => [
+        const ChatMsg.system('You are an encouraging but honest English speaking coach. $learner Always answer with a single JSON object.'),
+        ChatMsg.user('''The learner recorded the same task twice, some months apart: "$prompt"
+Earlier ($earlierStats):
+<<<$earlier>>>
+Later ($laterStats):
+<<<$later>>>
+Compare them concretely (vocabulary, structure, grammar, fluency). Quote short examples.
+Return JSON: {"better": array of 2-4 Chinese points on what improved, "same": array of 1-3 Chinese points on what has not changed yet, "focus": one Chinese sentence: the single most useful focus for next month}'''),
+      ];
+
+  // ---------------- 导入真实对话 ----------------
+
+  /// 复盘一段真实会议、面试或谈话的文字记录：学习者的错、别人值得学的说法、被问到的问题。
+  static List<ChatMsg> transcriptReview({required String transcript, String me = ''}) => [
+        const ChatMsg.system('You are an English speaking coach reviewing a real conversation the learner took part in. $learner '
+            'Always answer with a single JSON object.'),
+        ChatMsg.user('''Transcript of a real meeting, interview or conversation (from meeting software or speech recognition; speaker labels may be present, recognition errors are likely):
+<<<$transcript>>>
+The learner is ${me.trim().isEmpty ? 'the non-native speaker who seems to be the Chinese PhD candidate or postdoc' : 'the speaker labelled or named "${me.trim()}"'}.
+Return JSON with keys:
+"summary": 2-3 Chinese sentences on how the learner communicated,
+"corrections": array of up to 10 {"wrong": the learner's exact words, "better": a natural version, "why": short Chinese reason, "category": one of grammar/word_choice/collocation/article/tense/preposition/plural/politeness/fluency/other},
+"expressions": array of up to 8 {"en": a useful expression used by the OTHER speakers, "zh": Chinese meaning, "note": short Chinese tip on when to use it},
+"questions": array of up to 6 {"q": a question the learner was asked (in English), "zh": Chinese meaning, "better": a concise, natural answer based only on what the learner actually said (never invent facts; use [brackets] for missing details)},
+"next": one Chinese sentence: what to practise next.'''),
+      ];
 }
