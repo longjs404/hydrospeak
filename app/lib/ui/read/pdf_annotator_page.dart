@@ -264,10 +264,21 @@ class PdfAnnotatorPageState extends State<PdfAnnotatorPage> with PracticeTimer {
 
   @override
   void dispose() {
-    _commitInk();
     _sessionTimer?.cancel();
     app.removeListener(_onApp);
-    if (ready) app.settings.setLocal('pdf_page_$rid', page);
+    // 还没存的手写、看到第几页：推迟到当前帧结束再存（dispose 期间组件树锁定，存了会触发别的页面重建）
+    final s = _session;
+    _session = null;
+    final r = rid, p = page, wasReady = ready;
+    final docs = app.docs, settings = app.settings;
+    scheduleMicrotask(() {
+      if (s != null && s.ink.isNotEmpty) {
+        docs.put(annotColl, s.id, PdfAnnot(
+            id: s.id, rid: s.rid, page: s.page, type: 'ink', color: s.color, ink: s.ink, width: s.width,
+            ts: DateTime.now().millisecondsSinceEpoch).toJson());
+      }
+      if (wasReady) settings.setLocal('pdf_page_$r', p);
+    });
     super.dispose();
   }
 

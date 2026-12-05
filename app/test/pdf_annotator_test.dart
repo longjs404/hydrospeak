@@ -170,4 +170,46 @@ void main() {
     // 没设置 Hub：提示标注先存在本机
     expect(find.textContaining('还没设置 Hub'), findsOneWidget);
   });
+
+  testWidgets('写了一半就返回：手写照样存下，返回时不报错', (tester) async {
+    final app = AppState.test(content: loadContent());
+    tester.view.physicalSize = const Size(1080, 2220);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    // 下面一层页面也依赖 AppState（像阅读页那样）
+    await tester.pumpWidget(ChangeNotifierProvider<AppState>.value(
+      value: app,
+      child: MaterialApp(
+        home: Builder(builder: (context) {
+          final n = annotsOf(context.watch<AppState>()).length;
+          return Scaffold(
+            body: Center(
+              child: TextButton(
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => PdfAnnotatorPage(paper: const {'id': rid, 'title': 'T'}, file: File('test/fixtures/pdf/rot0.pdf')))),
+                child: Text('打开 $n'),
+              ),
+            ),
+          );
+        }),
+      ),
+    ));
+    await tester.tap(find.text('打开 0'));
+    await tester.pumpAndSettle();
+    await waitUntil(tester, () => find.text('1 / 1').evaluate().isNotEmpty);
+    final s = tester.state<PdfAnnotatorPageState>(find.byType(PdfAnnotatorPage));
+    await tester.tap(find.byIcon(Icons.draw_outlined));
+    await settle(tester);
+    final a = s.globalOf(1, const Offset(0.2, 0.3))!, b = s.globalOf(1, const Offset(0.5, 0.35))!;
+    await tester.dragFrom(a, b - a);
+    await tester.pump();
+    expect(annotsOf(app), isEmpty, reason: '还没到 3 秒');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(annotsOf(app).single.type, 'ink');
+    expect(find.text('打开 1'), findsOneWidget);
+    expect(app.settings.local('pdf_page_$rid', 0), 1);
+  });
 }
