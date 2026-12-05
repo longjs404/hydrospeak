@@ -14,6 +14,7 @@ import '../services/llm.dart';
 import '../services/relay.dart';
 import 'common.dart';
 import 'scan_page.dart';
+import 'speak/place_dialog.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -30,6 +31,8 @@ class SettingsPage extends StatelessWidget {
         _RelaySection(app: app),
         const SectionTitle('学习与提醒'),
         _StudySection(app: app),
+        const SectionTitle('口语练习'),
+        _SpeakSection(app: app),
         const SectionTitle('生词标注（精读高亮、写入 PDF）'),
         _VocabSection(app: app),
         const SectionTitle('服务（只需在一台设备上填写，自动加密同步到另外两台）'),
@@ -407,6 +410,42 @@ class _VocabSection extends StatelessWidget {
           ),
         ]),
       ),
+    );
+  }
+}
+
+class _SpeakSection extends StatelessWidget {
+  const _SpeakSection({required this.app});
+
+  final AppState app;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = app.settings;
+    final place = targetPlaceLabel(s.targetCountry, s.targetCity);
+    const pauses = [1200, 1600, 2200, 3000];
+    return Card(
+      child: Column(children: [
+        ListTile(
+          leading: const Icon(Icons.public),
+          title: const Text('出国目标'),
+          subtitle: Text(place.isEmpty ? '没有设置：对话按一般情况' : '$place：生活场景的机构、手续、地名按这里来'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => editTargetPlace(context),
+        ),
+        ListTile(
+          leading: const Icon(Icons.record_voice_over_outlined),
+          title: const Text('免手动对话：停顿多久算说完'),
+          subtitle: const Text('说话时常停下来想词，就选长一点'),
+          trailing: DropdownButton<int>(
+            value: pauses.contains(s.handsFreePauseMs) ? s.handsFreePauseMs : 1600,
+            items: [for (final ms in pauses) DropdownMenuItem(value: ms, child: Text('${(ms / 1000).toStringAsFixed(1)} 秒'))],
+            onChanged: (v) {
+              if (v != null) s.setSynced('handsfree_pause_ms', v);
+            },
+          ),
+        ),
+      ]),
     );
   }
 }

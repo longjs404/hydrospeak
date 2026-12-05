@@ -64,6 +64,10 @@ class VoiceRecorder extends ChangeNotifier {
 
   Duration get elapsed => startedAt == null ? Duration.zero : DateTime.now().difference(startedAt!);
 
+  /// 录音时的音量（dBFS，-160～0），每 [interval] 一次。免手动对话靠它判断说完没有。
+  Stream<double> levels({Duration interval = const Duration(milliseconds: 100)}) =>
+      _rec.onAmplitudeChanged(interval).map((a) => a.current);
+
   @override
   void dispose() {
     _recorder?.dispose();

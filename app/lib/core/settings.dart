@@ -248,6 +248,17 @@ class Settings extends ChangeNotifier {
 
   bool get weeklyReport => synced('weekly_report', true);
 
+  /// 免手动对话：停顿多久算说完（毫秒）。
+  int get handsFreePauseMs => synced('handsfree_pause_ms', 1600);
+
+  /// 出国目标国家（英文名，给大模型用）和城市；生活场景按这里本地化。
+  String get targetCountry => synced('target_country', '');
+
+  String get targetCity => synced('target_city', '');
+
+  /// 给对话提示用的地点，如 “Utrecht, Netherlands”；没设时为空。
+  String get targetPlace => [targetCity.trim(), targetCountry.trim()].where((s) => s.isNotEmpty).join(', ');
+
   /// 复制即查词（每台电脑各自设置）。
   bool get clipLookup => local('clip_lookup', true);
 

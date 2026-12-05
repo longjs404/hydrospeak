@@ -6,6 +6,7 @@ import '../../core/content.dart';
 import '../common.dart';
 import 'diary_page.dart';
 import 'interview_bank_page.dart';
+import 'place_dialog.dart';
 import 'practice_page.dart';
 import 'pron_page.dart';
 import 'rehearsal_page.dart';
@@ -28,6 +29,7 @@ class SpeakPage extends StatelessWidget {
     final app = context.watch<AppState>();
     final sessions = app.study.sessions(limit: 5);
     final sentenceCards = app.study.allCards(kind: 'sentence', limit: 50);
+    final place = targetPlaceLabel(app.settings.targetCountry, app.settings.targetCity);
     return Scaffold(
       appBar: AppBar(title: const Text('口语')),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
@@ -40,13 +42,18 @@ class SpeakPage extends StatelessWidget {
           (Icons.edit_calendar_outlined, '口语日记', '每天说一两分钟，改成地道说法', () => const DiaryPage()),
           (Icons.graphic_eq, '发音诊断', '找出最常错的音，针对练', () => const PronDiagnosisPage()),
         ]),
-        const SectionTitle('情景对话'),
+        SectionTitle('情景对话',
+            trailing: TextButton.icon(
+              icon: const Icon(Icons.public, size: 18),
+              label: Text(place.isEmpty ? '设置出国目标' : '目标：$place'),
+              onPressed: () => editTargetPlace(context),
+            )),
         for (final g in app.content.groups)
           Card(
             child: ExpansionTile(
               leading: Icon(_icon(g.icon)),
               title: Text(g.title),
-              subtitle: Text(g.desc),
+              subtitle: Text(g.id == 'life' && place.isNotEmpty ? '${g.desc}（按$place的情况）' : g.desc),
               initiallyExpanded: g.id == 'interview',
               children: [
                 for (final s in app.content.inGroup(g.id))

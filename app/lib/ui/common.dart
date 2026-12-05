@@ -126,6 +126,9 @@ class _RecordButtonState extends State<RecordButton> {
   Timer? _tick;
   int _seconds = 0;
   bool _processing = false;
+
+  /// 正在进行的录音是不是这个按钮开始的（别处——比如免手动对话——开始的录音不归它管）。
+  bool _mine = false;
   late final AppState _app = appOf(context, listen: false);
 
   Future<void> _toggle() async {
@@ -133,6 +136,7 @@ class _RecordButtonState extends State<RecordButton> {
     final rec = app.recorder;
     if (rec.recording) {
       _tick?.cancel();
+      _mine = false;
       final pcm = await rec.stop();
       if (!mounted) return;
       setState(() => _processing = true);
@@ -150,6 +154,7 @@ class _RecordButtonState extends State<RecordButton> {
       await rec.start();
       return true;
     });
+    if (ok == true) _mine = true;
     if (ok != true || !mounted) return;
     setState(() => _seconds = 0);
     _tick = Timer.periodic(const Duration(seconds: 1), (t) {
@@ -168,7 +173,7 @@ class _RecordButtonState extends State<RecordButton> {
   @override
   void dispose() {
     _tick?.cancel();
-    if (_app.recorder.recording) _app.recorder.cancel();
+    if (_mine && _app.recorder.recording) _app.recorder.cancel();
     super.dispose();
   }
 

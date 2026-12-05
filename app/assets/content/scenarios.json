@@ -1,11 +1,11 @@
 {
   "version": 1,
   "groups": [
-    {"id": "interview", "title": "博后面试", "icon": "work", "desc": "视频面试的完整流程和技术追问"},
-    {"id": "talk", "title": "做汇报", "icon": "present", "desc": "报告后的提问、海报讲解、两分钟推介"},
-    {"id": "smalltalk", "title": "Small talk", "icon": "coffee", "desc": "会议茶歇、晚宴、路上的闲聊"},
-    {"id": "postdoc", "title": "博后日常", "icon": "groups", "desc": "组会、和 PI 沟通、合作与带学生"},
-    {"id": "life", "title": "生活场景", "icon": "home", "desc": "租房、银行、看病、办手机卡"}
+    {"id": "interview", "title": "博后面试", "icon": "work", "desc": "视频面试的完整流程、技术追问、和意向导师初次通话"},
+    {"id": "talk", "title": "做汇报", "icon": "present", "desc": "报告后的提问、海报讲解、两分钟推介、主持分会场"},
+    {"id": "smalltalk", "title": "Small talk", "icon": "coffee", "desc": "会议茶歇、晚宴、认识大牛、没听懂时怎么办"},
+    {"id": "postdoc", "title": "博后日常", "icon": "groups", "desc": "组会、和 PI 沟通、审稿意见、数据合作、推荐信"},
+    {"id": "life", "title": "生活场景", "icon": "home", "desc": "租房、银行、看病、登记住址、居留许可、交通"}
   ],
   "scenarios": [
     {
@@ -33,6 +33,20 @@
         {"en": "That's a fair point. The main reason is ...", "zh": "这个问题很好，主要原因是……"},
         {"en": "We validated this against independent observations from ...", "zh": "我们用……的独立观测做了验证。"},
         {"en": "I agree that's a limitation. One way to address it would be ...", "zh": "这确实是局限，一个解决办法是……"}
+      ]
+    },
+    {
+      "id": "first_call", "group": "interview", "title": "和意向导师第一次视频通话", "voice": "male", "allow_extra": true,
+      "desc": "发邮件联系后，意向导师约你视频聊：介绍研究、找合作方向、谈经费来源（空缺职位或一起申请个人博后基金）和时间安排。可以粘贴对方课题组介绍。",
+      "role": "A professor in hydrology and climate who received the learner's cold email and agreed to a 30-minute video call as a potential postdoc host. You are interested but want to understand the fit. Start with brief small talk, then ask the learner to summarise their PhD work and what they want to do as a postdoc, discuss possible joint projects with your group, mention funding routes (an open position, or applying together for a personal fellowship), timelines and next steps. Ask one thing at a time and react to what the learner says.",
+      "user_role": "A PhD candidate in hydrometeorology hoping to join this professor's group as a postdoc.",
+      "goal": "Make a good first impression, show research fit, and agree on concrete next steps.",
+      "opening": "Hi! Nice to finally meet you, even if it's on a screen. Thanks for your email. How are things on your end?",
+      "tips": [
+        {"en": "Thank you for taking the time to talk with me.", "zh": "谢谢您抽时间和我聊。"},
+        {"en": "Your recent work on glacier runoff is very close to what I'd like to do next.", "zh": "您最近关于冰川径流的工作和我接下来想做的方向很接近。"},
+        {"en": "Would it make sense to apply for a fellowship together?", "zh": "我们一起申请一个博后基金可行吗？"},
+        {"en": "What would be the best next step from your side?", "zh": "您看下一步怎么推进比较好？"}
       ]
     },
     {
@@ -72,6 +86,20 @@
         {"en": "I'm working on how frozen ground affects river flow on the Tibetan Plateau.", "zh": "我在研究冻土怎样影响青藏高原的河流径流。"},
         {"en": "The big question is ...", "zh": "核心问题是……"},
         {"en": "It matters because millions of people depend on this water.", "zh": "这很重要，因为数以百万的人依赖这些水。"}
+      ]
+    },
+    {
+      "id": "chair_session", "group": "talk", "title": "主持会议分会场", "voice": "female",
+      "desc": "当分会场主持人：开场、介绍报告人、提醒时间、组织提问、收尾致谢。",
+      "role": "You play the people the learner meets while chairing a conference session, switching naturally as the session moves on: first the opening speaker, who chats briefly before the session (how to pronounce their name, their affiliation and talk title); later that speaker finishing the talk; then audience members raising questions, including one long-winded question; and a later speaker who runs over time. Make it clear from what you say who is talking, without name labels. Give the learner chances to open the session, introduce speakers, keep time, manage questions and close.",
+      "user_role": "A postdoc chairing a 90-minute session at an international hydrology conference.",
+      "goal": "Run the session smoothly: introductions, time-keeping, polite handling of questions, and a clear close.",
+      "opening": "Hi, are you chairing this session? I'm the first speaker. I just wanted to check you have my slides, and how to say my name.",
+      "tips": [
+        {"en": "Good morning, everyone, and welcome to this session on mountain hydrology.", "zh": "大家早上好，欢迎来到山地水文分会场。"},
+        {"en": "Our first speaker is Dr. Chen from the University of Bern.", "zh": "第一位报告人是来自伯尔尼大学的陈博士。"},
+        {"en": "We have time for one quick question.", "zh": "时间只够一个简短的问题。"},
+        {"en": "Could we take the rest of the discussion offline?", "zh": "剩下的讨论我们会后再聊好吗？"}
       ]
     },
     {
@@ -124,6 +152,32 @@
         {"en": "Pretty relaxing, actually. I went for a walk along the river.", "zh": "挺放松的，我沿着河边散了步。"},
         {"en": "How about you?", "zh": "你呢？"},
         {"en": "Any plans for the coming weekend?", "zh": "这周末有什么打算？"}
+      ]
+    },
+    {
+      "id": "big_name", "group": "smalltalk", "title": "向领域大牛自我介绍", "voice": "male",
+      "desc": "会议间隙遇到你很敬佩的教授：简短自我介绍、聊他的论文、自然地问有没有博后机会。",
+      "role": "A well-known senior professor in hydrology at an international conference, standing alone at the coffee station between sessions. You are friendly but busy, and you appreciate people who are concise and specific. React to how the learner introduces themselves, talk about your own work if asked, and if they ask about opportunities, say funding is tight at the moment but they are welcome to email you their CV.",
+      "user_role": "A PhD candidate who admires this professor's work and is looking for a postdoc.",
+      "goal": "Introduce yourself concisely, have a genuine short conversation, and leave with a reason to follow up by email.",
+      "opening": "Ah, the coffee's finally here. Are you enjoying the conference so far?",
+      "tips": [
+        {"en": "May I introduce myself? I'm a PhD student working on permafrost hydrology.", "zh": "我能自我介绍一下吗？我是做冻土水文的博士生。"},
+        {"en": "I really enjoyed your paper on snow drought. It changed how I look at my own data.", "zh": "很喜欢您那篇雪旱的论文，它改变了我看自己数据的角度。"},
+        {"en": "Would it be okay if I emailed you about possible postdoc opportunities?", "zh": "我可以给您发邮件问问博后机会吗？"}
+      ]
+    },
+    {
+      "id": "clarify", "group": "smalltalk", "title": "没听懂时怎么办", "voice": "female",
+      "desc": "对方语速快、爱用习语。练习请对方重复、放慢、换个说法，并复述确认自己理解对了。",
+      "role": "A friendly local colleague who talks fast, uses idioms and casual expressions (such as touch base, ballpark, up in the air, swamped), and sometimes trails off. You are explaining practical things about the new workplace: where the shared drive is, how to book the meeting room, the Friday drinks. When the learner asks you to repeat, slow down or explain, do so kindly and clearly, then gradually speed up again.",
+      "user_role": "A new postdoc who sometimes cannot follow fast English.",
+      "goal": "Use clarification strategies: ask for repetition, ask what an expression means, and paraphrase back to check understanding.",
+      "opening": "Hey! Quick heads-up before I run, the Friday thing's kinda up in the air this week, but we'll touch base on Slack, yeah?",
+      "tips": [
+        {"en": "Sorry, could you say that again a bit more slowly?", "zh": "不好意思，能再说一遍、说慢一点吗？"},
+        {"en": "What do you mean by up in the air?", "zh": "你说的 up in the air 是什么意思？"},
+        {"en": "So, if I understand correctly, the drinks might be cancelled?", "zh": "所以，如果我理解得对，周五的聚会可能取消？"}
       ]
     },
     {
@@ -192,6 +246,45 @@
       ]
     },
     {
+      "id": "reviewer_reply", "group": "postdoc", "title": "和合作者讨论审稿意见", "voice": "male",
+      "desc": "论文大修：和合作者商量怎么回应审稿人，哪些接受、哪些礼貌地坚持、补什么分析、谁做什么。",
+      "role": "A senior co-author discussing a major-revision decision with the learner, who is the first author, over a video call. One reviewer asks for an extra sensitivity analysis and questions the choice of precipitation dataset; another reviewer misread a figure. You think some requests are reasonable and one is unnecessary. Ask for the learner's plan, push back sometimes, and agree on who does what and by when.",
+      "user_role": "The first author of the manuscript.",
+      "goal": "Propose a clear revision plan, disagree politely where needed, and agree on tasks and deadlines.",
+      "opening": "So, we got the reviews back. Major revision, which is honestly not bad. Have you had a chance to go through the comments?",
+      "tips": [
+        {"en": "I think we can address most of the comments with additional analyses.", "zh": "我觉得大部分意见可以用补充分析来回应。"},
+        {"en": "I'd suggest we respectfully stand by our choice on the second point.", "zh": "第二点我建议我们礼貌地坚持原来的做法。"},
+        {"en": "Could you look over the response letter by Friday?", "zh": "您能在周五前看一下回复信吗？"}
+      ]
+    },
+    {
+      "id": "data_sharing", "group": "postdoc", "title": "谈合作和数据共享", "voice": "female",
+      "desc": "想用别的课题组的观测数据：说明用途、商量署名或致谢、约定数据怎么给、能不能外传。",
+      "role": "A researcher at another institute who owns a valuable station dataset (river discharge and ground temperature) that the learner would like to use. You are open to collaboration but careful: you want to know exactly what the data will be used for, how your group will be credited (co-authorship or acknowledgement), whether the data will be passed on, and the timeline.",
+      "user_role": "A postdoc proposing a collaboration that would use this dataset.",
+      "goal": "Explain the purpose clearly, negotiate credit fairly, and agree on how the data will be shared.",
+      "opening": "Hi, thanks for reaching out. I read your message about our station data. Tell me a bit more about what you have in mind?",
+      "tips": [
+        {"en": "We'd like to use your discharge records to validate our model.", "zh": "我们想用你们的流量记录来验证模型。"},
+        {"en": "Of course, we'd be happy to include you as a co-author.", "zh": "当然，我们很乐意请你作为合作者署名。"},
+        {"en": "We won't share the raw data with anyone outside the project.", "zh": "原始数据我们不会给项目以外的人。"}
+      ]
+    },
+    {
+      "id": "reference_letter", "group": "postdoc", "title": "请合作教授写推荐信", "voice": "male",
+      "desc": "申请博后需要推荐信：礼貌地请求，说清职位、截止日期、提交方式和希望强调的点。",
+      "role": "A professor who collaborated with the learner on a paper and knows their work reasonably well. You are generally willing but very busy. Ask what the position is, when the deadline is, what you should emphasise, and how the letter is submitted. If the deadline is very close, express some concern.",
+      "user_role": "A PhD candidate applying for postdoc positions who needs a reference letter.",
+      "goal": "Ask politely, give the key information (position, deadline, submission), and make it easy for the professor to say yes.",
+      "opening": "Hi, good to see you. You said you wanted to ask me something?",
+      "tips": [
+        {"en": "Would you be willing to write a reference letter for my postdoc application?", "zh": "您愿意为我的博后申请写一封推荐信吗？"},
+        {"en": "The deadline is March 15th, and the letter is submitted through an online portal.", "zh": "截止日期是 3 月 15 日，推荐信在网上系统提交。"},
+        {"en": "I can send you my CV and a short summary of our joint work.", "zh": "我可以把简历和我们合作工作的简要总结发给您。"}
+      ]
+    },
+    {
       "id": "housing", "group": "life", "title": "看房和房东沟通", "voice": "female",
       "desc": "在欧洲找房：问租金包含什么、押金、合同期限、能不能登记地址。",
       "role": "A landlord showing an apartment to a new postdoc. Answer questions about rent, utilities, deposit, contract length, registration at the municipality, furniture, and the neighbourhood. Ask the learner about their job and when they want to move in.",
@@ -254,6 +347,45 @@
         {"en": "The back tyre keeps going flat, and the brakes make a squeaking noise.", "zh": "后胎老是漏气，刹车还吱吱响。"},
         {"en": "Roughly how much would that cost?", "zh": "大概多少钱？"},
         {"en": "When can I pick it up?", "zh": "什么时候能取？"}
+      ]
+    },
+    {
+      "id": "registration_office", "group": "life", "title": "到市政厅登记住址", "voice": "female",
+      "desc": "刚到新城市：去市政厅或登记处登记住址，听懂要带的材料和之后会拿到什么。按你设的目标国家办理。",
+      "role": "A clerk at the local registration office (city hall or municipality) where newcomers register their address. Ask about the appointment, then for the passport, residence documents and rental contract; explain what number or document the learner will receive and when; mention anything still missing. Adapt the office name and procedure to the setting.",
+      "user_role": "A newly arrived international postdoc registering their address.",
+      "goal": "Understand the procedure, provide the right documents, and know what happens next.",
+      "opening": "Good morning. Do you have an appointment with us today?",
+      "tips": [
+        {"en": "I have an appointment at ten to register my address.", "zh": "我约了十点来登记住址。"},
+        {"en": "Here's my passport and my rental contract.", "zh": "这是我的护照和租房合同。"},
+        {"en": "When will I receive my registration number?", "zh": "我什么时候能拿到登记号码？"}
+      ]
+    },
+    {
+      "id": "immigration_office", "group": "life", "title": "办居留许可", "voice": "male",
+      "desc": "去移民局或外国人管理部门：录指纹、拍照、补材料、问办理进度。按你设的目标国家办理。",
+      "role": "An officer at the immigration or residence permit office where the learner has an appointment (for example to give biometrics, hand in missing documents, or collect the permit). Be polite but procedural: check identity, ask for the employment contract or hosting agreement, explain the next steps, the processing time and how the learner will be notified. Adapt the office and terms to the setting.",
+      "user_role": "An international postdoc applying for or collecting a residence permit.",
+      "goal": "Follow the procedure, answer questions accurately, and confirm timelines and what to do if something goes wrong.",
+      "opening": "Hello, please have a seat. Can I see your passport and your appointment letter?",
+      "tips": [
+        {"en": "I'm here to pick up my residence permit.", "zh": "我来领居留卡。"},
+        {"en": "My employer sent the hosting agreement last week.", "zh": "我的单位上周已经寄了接收协议。"},
+        {"en": "How long does it usually take, and how will I be notified?", "zh": "一般要多久？会怎么通知我？"}
+      ]
+    },
+    {
+      "id": "public_transport", "group": "life", "title": "坐火车、办交通卡", "voice": "female",
+      "desc": "在车站服务台买票、办月票或交通卡，问换乘、优惠和晚点取消怎么办。按你设的目标国家的情况。",
+      "role": "A staff member at a train station service desk. Help the learner buy a ticket or get a travel card or monthly pass, explain off-peak discounts, platforms and transfers, and what to do if a train is delayed or cancelled. Use the local transport system and ticket names of the setting.",
+      "user_role": "A newcomer who commutes to the university by public transport.",
+      "goal": "Get the right ticket or pass, and understand how to travel and what to do when something goes wrong.",
+      "opening": "Hi there, how can I help you?",
+      "tips": [
+        {"en": "I commute to the university every day. Is there a monthly pass?", "zh": "我每天坐车去学校，有月票吗？"},
+        {"en": "Do I need to change trains?", "zh": "需要换乘吗？"},
+        {"en": "What should I do if my train is cancelled?", "zh": "如果火车取消了怎么办？"}
       ]
     }
   ]

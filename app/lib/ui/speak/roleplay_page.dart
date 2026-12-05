@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../app_state.dart';
 import '../../core/content.dart';
 import '../../core/util.dart';
+import '../../core/vad.dart';
 import '../../services/llm.dart';
 import '../../services/prompts.dart';
 import '../../services/wav.dart';
@@ -18,6 +21,7 @@ class _Msg {
 }
 
 /// 情景对话：按一下说话（或打字），AI 扮演对方；卡壳时求助；结束后统一纠错。
+/// 免手动模式：对方说完自动开始听，你说完停顿一下自动发送，像真的对话一样不用按按钮。
 class RoleplayPage extends StatefulWidget {
   const RoleplayPage({super.key, required this.scenario});
 
@@ -40,6 +44,17 @@ class _RoleplayPageState extends State<RoleplayPage> with PracticeTimer {
   final Set<int> savedCorrections = {};
   bool savedPhrases = false;
 
+  // 免手动对话
+  late final AppState _app = appOf(context, listen: false);
+  bool handsFree = false;
+  bool listening = false;
+  bool paused = false;
+  bool aiSpeaking = false;
+  bool transcribing = false;
+  double level = -160;
+  SpeechEndDetector? _vad;
+  StreamSubscription<double>? _levelSub;
+
   Scenario get sc => widget.scenario;
 
   @override
@@ -51,17 +66,21 @@ class _RoleplayPageState extends State<RoleplayPage> with PracticeTimer {
   @override
   void initState() {
     super.initState();
+    _app;
     WidgetsBinding.instance.addPostFrameCallback((_) => _begin());
   }
 
   @override
   void dispose() {
+    _levelSub?.cancel();
+    if (listening) _app.recorder.cancel();
     input.dispose();
     scroll.dispose();
     super.dispose();
   }
 
-  String get _system => Prompts.roleplaySystem(role: sc.role, userRole: sc.userRole, goal: sc.goal, extra: extra);
+  String get _system => Prompts.roleplaySystem(
+      role: sc.role, userRole: sc.userRole, goal: sc.goal, extra: extra, place: appOf(context, listen: false).settings.targetPlace);
 
   List<ChatMsg> _history() => [
         ChatMsg.system(_system),
@@ -81,7 +100,8 @@ class _RoleplayPageState extends State<RoleplayPage> with PracticeTimer {
     if (!mounted) return;
     if (sc.opening.isNotEmpty) {
       setState(() => msgs.add(_Msg(true, sc.opening)));
-      _say(sc.opening);
+      await _say(sc.opening);
+      _maybeListen();
     } else {
       await _reply();
     }
@@ -90,7 +110,103 @@ class _RoleplayPageState extends State<RoleplayPage> with PracticeTimer {
   Future<void> _say(String text) async {
     final app = appOf(context, listen: false);
     if (app.settings.quietMode) return;
+    setState(() => aiSpeaking = true);
     await guarded(context, () => app.speak(text, male: sc.male));
+    if (mounted) setState(() => aiSpeaking = false);
+  }
+
+  // ---------------- 免手动对话 ----------------
+
+  void _toggleHandsFree() {
+    final on = !handsFree;
+    setState(() {
+      handsFree = on;
+      paused = false;
+    });
+    if (on) {
+      if (!aiSpeaking) _maybeListen();
+    } else {
+      _stopListening();
+    }
+  }
+
+  void _maybeListen() {
+    if (handsFree && mounted && feedback == null && !ending && !thinking && !aiSpeaking) _listen();
+  }
+
+  Future<void> _listen() async {
+    if (listening || transcribing) return;
+    final rec = _app.recorder;
+    if (rec.recording) return;
+    await _app.player.stop();
+    if (!mounted) return;
+    final ok = await guarded(context, () async {
+      await rec.start();
+      return true;
+    });
+    if (!mounted) return;
+    if (ok != true) {
+      setState(() => handsFree = false);
+      return;
+    }
+    final vad = SpeechEndDetector(silence: Duration(milliseconds: _app.settings.handsFreePauseMs));
+    setState(() {
+      _vad = vad;
+      listening = true;
+      paused = false;
+      level = -160;
+    });
+    _levelSub = rec.levels().listen((db) {
+      if (!listening) return;
+      final ev = vad.feed(db);
+      if (mounted) setState(() => level = db);
+      if (ev != null) _finishListening(ev);
+    }, onError: (Object _) {});
+  }
+
+  /// 停下来：[ev] 是 end/tooLong 时把这段话发出去，timeout 时暂停等你点“继续听”。
+  Future<void> _finishListening(VadEvent ev) async {
+    if (!listening) return;
+    final rec = _app.recorder;
+    listening = false;
+    // 不等 cancel 返回：订阅立刻失效，cancel 的 Future 可能在根 Zone 里才完成
+    unawaited(_levelSub?.cancel());
+    _levelSub = null;
+    if (ev == VadEvent.timeout) {
+      await rec.cancel();
+      if (mounted) setState(() => paused = true);
+      return;
+    }
+    final pcm = await rec.stop();
+    if (!mounted) return;
+    if (pcm == null || pcm.seconds < 0.4) {
+      setState(() => paused = true);
+      return;
+    }
+    setState(() => transcribing = true);
+    final ok = await guarded(context, () async {
+      await _fromVoice(pcm);
+      return true;
+    });
+    if (!mounted) return;
+    setState(() {
+      transcribing = false;
+      if (ok != true) paused = true;
+    });
+  }
+
+  Future<void> _stopListening() async {
+    if (!listening) return;
+    listening = false;
+    unawaited(_levelSub?.cancel());
+    _levelSub = null;
+    await _app.recorder.cancel();
+    if (mounted) setState(() {});
+  }
+
+  /// 对方还在说时打断：停掉朗读，马上开始听。
+  Future<void> _interrupt() async {
+    await _app.player.stop();
   }
 
   Future<void> _reply() async {
@@ -99,11 +215,15 @@ class _RoleplayPageState extends State<RoleplayPage> with PracticeTimer {
     final r = await guarded(context, () => app.llm.chat(_history(), temperature: 0.7, maxTokens: 220));
     if (!mounted) return;
     setState(() => thinking = false);
-    if (r == null) return;
+    if (r == null) {
+      if (handsFree) setState(() => paused = true);
+      return;
+    }
     final text = r.replaceAll(RegExp(r'^\s*\(?[A-Z][a-z]+\)?:\s*'), '').trim();   // 去掉“Professor: ”之类的前缀
     setState(() => msgs.add(_Msg(true, text)));
     _scrollDown();
     await _say(text);
+    _maybeListen();
   }
 
   Future<void> _userSaid(String text) async {
@@ -121,8 +241,12 @@ class _RoleplayPageState extends State<RoleplayPage> with PracticeTimer {
     final app = appOf(context, listen: false);
     final lastAi = msgs.lastWhere((m) => m.ai, orElse: () => _Msg(true, '')).text;
     final text = await app.speech.transcribe(pcm, context: app.asrContext('Previous line: $lastAi'));
+    if (mounted && transcribing) setState(() => transcribing = false); // 识别完了：对方回话后可以接着听
     if (text.isEmpty) {
-      if (mounted) showMessage(context, '没有识别出内容，请再说一次');
+      if (mounted) {
+        showMessage(context, '没有识别出内容，请再说一次');
+        if (handsFree) setState(() => paused = true);
+      }
       return;
     }
     await _userSaid(text);
@@ -214,11 +338,16 @@ class _RoleplayPageState extends State<RoleplayPage> with PracticeTimer {
   Future<void> _end() async {
     final app = appOf(context, listen: false);
     final turns = [for (final m in msgs) {'speaker': m.ai ? 'partner' : 'learner', 'text': m.text}];
+    await _stopListening();
+    if (!mounted) return;
     if (msgs.where((m) => !m.ai).isEmpty) {
       Navigator.pop(context);
       return;
     }
-    setState(() => ending = true);
+    setState(() {
+      ending = true;
+      handsFree = false;
+    });
     final r = await guarded(context,
         () => app.llm.chatJson(Prompts.roleplayFeedback(scenario: '${sc.title}: ${sc.goal}', turns: turns), maxTokens: 2500));
     if (!mounted) return;
@@ -267,6 +396,14 @@ class _RoleplayPageState extends State<RoleplayPage> with PracticeTimer {
       appBar: AppBar(
         title: Text(sc.title),
         actions: [
+          if (!quiet && feedback == null)
+            IconButton(
+              tooltip: handsFree ? '关闭免手动对话' : '免手动对话：对方说完自动开始听，你说完停一下自动发送',
+              isSelected: handsFree,
+              icon: const Icon(Icons.record_voice_over_outlined),
+              selectedIcon: const Icon(Icons.record_voice_over),
+              onPressed: _toggleHandsFree,
+            ),
           if (sc.allowExtra) IconButton(tooltip: '补充背景', icon: const Icon(Icons.description_outlined), onPressed: _editExtra),
           if (feedback == null)
             TextButton(onPressed: ending ? null : _end, child: Text(ending ? '正在生成反馈…' : '结束并看反馈')),
@@ -352,7 +489,9 @@ class _RoleplayPageState extends State<RoleplayPage> with PracticeTimer {
                   ]),
                 ),
               ),
-            if (showText)
+            if (handsFree && !showText)
+              _handsFreeBar(theme)
+            else if (showText)
               Row(children: [
                 Expanded(
                   child: TextField(
@@ -377,7 +516,13 @@ class _RoleplayPageState extends State<RoleplayPage> with PracticeTimer {
                           _userSaid(t);
                         },
                 ),
-                if (!quiet) IconButton(icon: const Icon(Icons.mic), onPressed: () => setState(() => typing = false)),
+                if (!quiet)
+                  IconButton(
+                      icon: const Icon(Icons.mic),
+                      onPressed: () {
+                        setState(() => typing = false);
+                        _maybeListen();
+                      }),
               ])
             else
               Row(children: [
@@ -391,6 +536,43 @@ class _RoleplayPageState extends State<RoleplayPage> with PracticeTimer {
         ),
       ),
     );
+  }
+
+  Widget _handsFreeBar(ThemeData theme) {
+    final started = _vad?.started ?? false;
+    final (String label, Widget? action) = switch (this) {
+      _ when listening => (
+          started ? '在听…说完停一下会自动发送' : '在听，请开口',
+          TextButton(onPressed: () => _finishListening(VadEvent.end), child: const Text('说完了')),
+        ),
+      _ when transcribing => ('正在识别…', null),
+      _ when thinking => ('对方在想…', null),
+      _ when aiSpeaking => ('对方在说…', TextButton(onPressed: _interrupt, child: const Text('打断'))),
+      _ when paused => ('暂停了：准备好就点继续', FilledButton.icon(onPressed: _listen, icon: const Icon(Icons.mic), label: const Text('继续听'))),
+      _ => ('', FilledButton.icon(onPressed: _listen, icon: const Icon(Icons.mic), label: const Text('开始听'))),
+    };
+    final meter = listening ? ((level + 60) / 50).clamp(0.0, 1.0) : 0.0;
+    return Row(children: [
+      IconButton(tooltip: '卡壳求助', icon: const Icon(Icons.help_outline), onPressed: _stuck),
+      Icon(listening ? Icons.mic : Icons.mic_none, color: listening ? theme.colorScheme.error : theme.colorScheme.outline),
+      const SizedBox(width: 8),
+      Expanded(
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+          const SizedBox(height: 4),
+          LinearProgressIndicator(value: meter, minHeight: 4, borderRadius: BorderRadius.circular(2)),
+        ]),
+      ),
+      const SizedBox(width: 8),
+      ?action,
+      IconButton(
+          tooltip: '打字',
+          icon: const Icon(Icons.keyboard),
+          onPressed: () {
+            _stopListening();
+            setState(() => typing = true);
+          }),
+    ]);
   }
 
   Widget _feedbackView(Map<String, dynamic> f, ThemeData theme) {

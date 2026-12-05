@@ -76,12 +76,13 @@ Evaluate. Return JSON with keys:
     required String userRole,
     required String goal,
     String extra = '',
+    String place = '',
   }) =>
       '''You are role-playing for English speaking practice. $learner
 Your role: $role
 The learner's role: $userRole
 Goal of the conversation: $goal
-${extra.isEmpty ? '' : 'Additional context: $extra\n'}Rules:
+${extra.isEmpty ? '' : 'Additional context: $extra\n'}${place.isEmpty ? '' : 'Setting: this takes place in $place, unless the situation clearly says otherwise. Where it matters (institutions, offices, procedures, documents, funding schemes, prices, names, customs), make it realistic for this place. If English is not the local language there, you still speak English with the learner and may use a few local terms, explaining them if the learner seems confused.\n'}Rules:
 - Stay in character and speak naturally, like a real person in this situation (American English, spoken style).
 - Keep each reply short: 1-3 sentences, at most about 45 words, so the learner gets many turns.
 - Usually end with a question or a natural prompt that keeps the learner talking.
