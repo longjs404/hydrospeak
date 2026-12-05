@@ -6,8 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../app_state.dart';
+import '../../core/numbers.dart';
 import '../../core/util.dart';
 import '../common.dart';
+import '../listen/dictation_pages.dart';
 import '../listen/podcast_page.dart';
 import '../speak/phrasebank_page.dart';
 import 'lookup_sheets.dart';
@@ -366,6 +368,10 @@ class _ReaderPageState extends State<ReaderPage> with PracticeTimer {
                 case 'patterns':
                   Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => PaperPatternsPage(paperKey: key, title: title, paras: [for (final p in paras) asStr(p['text'])])));
+                case 'dictation':
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => SentenceDictationPage(
+                          title: '本篇句子听写', sentences: dictationSentences([for (final p in paras) asStr(p['text'])]))));
                 case 'podcast':
                   Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => PodcastPage(paperKey: key, title: title, paras: [for (final p in paras) asStr(p['text'])])));
@@ -378,6 +384,7 @@ class _ReaderPageState extends State<ReaderPage> with PracticeTimer {
               const PopupMenuItem(value: 'retell', child: ListTile(leading: Icon(Icons.record_voice_over), title: Text('口头复述'))),
               const PopupMenuItem(value: 'podcast', child: ListTile(leading: Icon(Icons.podcasts), title: Text('论文播客'))),
               const PopupMenuItem(value: 'patterns', child: ListTile(leading: Icon(Icons.format_quote), title: Text('本篇句型'))),
+              const PopupMenuItem(value: 'dictation', child: ListTile(leading: Icon(Icons.edit_note), title: Text('本篇句子听写'))),
             ],
           ),
         ],

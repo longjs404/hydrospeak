@@ -15,6 +15,7 @@ import '../../services/prompts.dart';
 import '../../services/speech.dart';
 import '../../services/wav.dart';
 import '../common.dart';
+import 'dictation_pages.dart';
 import 'playlist_page.dart';
 import 'podcast_page.dart';
 
@@ -111,6 +112,25 @@ class _ListeningPageState extends State<ListeningPage> {
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => PodcastPage(paperKey: id, title: asStr(d['title'])))),
             ),
           ),
+        const SectionTitle('听写'),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.pin_outlined),
+            title: const Text('数字听力'),
+            subtitle: const Text('年份、百分比、温度、单位、科学计数法：报告里最容易听漏的数字'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NumbersDrillPage())),
+          ),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.edit_note),
+            title: const Text('句子听写'),
+            subtitle: const Text('从句子本和论文播客里抽句子；精读页菜单里还能听写当前这篇论文'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SentenceDictationPage())),
+          ),
+        ),
         const SectionTitle('精听训练'),
         Card(
           child: Padding(
