@@ -17,6 +17,7 @@ const groupColors = <String, Color>{
   'speak': Color(0xFFF2A600),
   'pron': Color(0xFFEE7FAC),
   'listen': Color(0xFF008A17),
+  'write': Color(0xFF8B5CD6),
 };
 
 /// 单序列图（发音分、语速、词汇量）的颜色：类别色第 1 位。

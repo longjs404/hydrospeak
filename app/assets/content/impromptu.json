@@ -1,0 +1,305 @@
+{
+ "version": 1,
+ "cats": {
+  "research": "讲研究",
+  "work": "工作中",
+  "conference": "开会时",
+  "life": "生活和观点"
+ },
+ "topics": [
+  {
+   "cat": "research",
+   "q": "In one minute, what is your research about?",
+   "zh": "一分钟说清你的研究",
+   "hint": "先一句话讲研究什么，再说为什么重要，最后说你的方法或发现"
+  },
+  {
+   "cat": "research",
+   "q": "Why does permafrost matter for people living downstream?",
+   "zh": "冻土对下游的人为什么重要？",
+   "hint": ""
+  },
+  {
+   "cat": "research",
+   "q": "How would you explain machine learning to a farmer in your study area?",
+   "zh": "怎么向研究区的农民解释机器学习？",
+   "hint": "用一个生活里的比喻"
+  },
+  {
+   "cat": "research",
+   "q": "What is the biggest uncertainty in your current results?",
+   "zh": "你现在结果里最大的不确定性是什么？",
+   "hint": ""
+  },
+  {
+   "cat": "research",
+   "q": "If you had unlimited funding for one year, what would you study?",
+   "zh": "如果有一年不限量的经费，你会研究什么？",
+   "hint": ""
+  },
+  {
+   "cat": "research",
+   "q": "Which paper changed how you think about your field?",
+   "zh": "哪篇论文改变了你对这个领域的看法？",
+   "hint": ""
+  },
+  {
+   "cat": "research",
+   "q": "Why did you choose hydrology?",
+   "zh": "你为什么选择水文？",
+   "hint": ""
+  },
+  {
+   "cat": "research",
+   "q": "How do you check whether your model is right?",
+   "zh": "你怎么检验模型对不对？",
+   "hint": ""
+  },
+  {
+   "cat": "research",
+   "q": "What do field measurements give you that satellites cannot?",
+   "zh": "野外观测能给你哪些卫星给不了的东西？",
+   "hint": ""
+  },
+  {
+   "cat": "research",
+   "q": "Which result are you most proud of, and why?",
+   "zh": "你最骄傲的一个结果是什么？为什么？",
+   "hint": ""
+  },
+  {
+   "cat": "research",
+   "q": "How will climate change affect water supply from mountains?",
+   "zh": "气候变化会怎样影响山区供水？",
+   "hint": ""
+  },
+  {
+   "cat": "research",
+   "q": "Explain the difference between weather and climate to a ten-year-old.",
+   "zh": "给十岁的孩子解释天气和气候的区别",
+   "hint": ""
+  },
+  {
+   "cat": "research",
+   "q": "What is a differentiable model, in simple terms?",
+   "zh": "用通俗的话说说什么是可微分模型",
+   "hint": ""
+  },
+  {
+   "cat": "research",
+   "q": "What would you do differently if you started your PhD again?",
+   "zh": "如果重读一次博士，你会怎么做得不一样？",
+   "hint": ""
+  },
+  {
+   "cat": "work",
+   "q": "Your supervisor stops you in the corridor: 'How's the paper going?'",
+   "zh": "导师在走廊里问你：论文进展怎么样？",
+   "hint": "先说状态，再说一件具体的事，最后说下一步"
+  },
+  {
+   "cat": "work",
+   "q": "A colleague asks if you can share your code. What do you say?",
+   "zh": "同事问你能不能分享代码，你怎么回答？",
+   "hint": ""
+  },
+  {
+   "cat": "work",
+   "q": "You disagree with a co-author's interpretation. How do you raise it?",
+   "zh": "你不同意合作者对结果的解释，怎么提出来？",
+   "hint": ""
+  },
+  {
+   "cat": "work",
+   "q": "Your analysis didn't work. Explain what happened at the group meeting.",
+   "zh": "你的分析没成功，在组会上说明发生了什么",
+   "hint": ""
+  },
+  {
+   "cat": "work",
+   "q": "A new student asks for advice before their first field trip.",
+   "zh": "新来的学生问你第一次出野外有什么建议",
+   "hint": ""
+  },
+  {
+   "cat": "work",
+   "q": "How do you organise your week?",
+   "zh": "你怎么安排一周的工作？",
+   "hint": ""
+  },
+  {
+   "cat": "work",
+   "q": "You have two deadlines on the same day. What do you tell your PI?",
+   "zh": "两件事同一天截止，你怎么和导师说？",
+   "hint": ""
+  },
+  {
+   "cat": "work",
+   "q": "Someone asks why your figure looks different from last week's.",
+   "zh": "有人问你的图为什么和上周的不一样",
+   "hint": ""
+  },
+  {
+   "cat": "work",
+   "q": "Introduce yourself at your first group meeting.",
+   "zh": "第一次组会上做自我介绍",
+   "hint": ""
+  },
+  {
+   "cat": "work",
+   "q": "Describe a time you solved a technical problem.",
+   "zh": "讲一次你解决技术问题的经历",
+   "hint": ""
+  },
+  {
+   "cat": "work",
+   "q": "Your PI asks you to take on a new project you don't have time for.",
+   "zh": "导师让你接一个新项目，但你没时间",
+   "hint": ""
+  },
+  {
+   "cat": "conference",
+   "q": "Someone at your poster asks: 'So, what's new here?'",
+   "zh": "有人在你的海报前问：这里有什么新东西？",
+   "hint": "一句话说新意，再指着图讲一个证据"
+  },
+  {
+   "cat": "conference",
+   "q": "After your talk, someone says your method won't work in other regions. Respond.",
+   "zh": "报告后有人说你的方法在别的地区不适用，回应一下",
+   "hint": ""
+  },
+  {
+   "cat": "conference",
+   "q": "Start a conversation with a researcher you admire at the coffee break.",
+   "zh": "茶歇时和你敬佩的学者搭话",
+   "hint": ""
+  },
+  {
+   "cat": "conference",
+   "q": "Someone asks what you plan to do after your postdoc.",
+   "zh": "有人问你博后之后打算做什么",
+   "hint": ""
+  },
+  {
+   "cat": "conference",
+   "q": "You didn't understand a question. Ask them to repeat or rephrase it.",
+   "zh": "没听懂提问，请对方重复或换个说法",
+   "hint": ""
+  },
+  {
+   "cat": "conference",
+   "q": "Recommend a talk you heard today to a colleague.",
+   "zh": "向同事推荐今天听到的一个报告",
+   "hint": ""
+  },
+  {
+   "cat": "conference",
+   "q": "Explain why your sample size is large enough.",
+   "zh": "解释为什么你的样本量够用",
+   "hint": ""
+  },
+  {
+   "cat": "conference",
+   "q": "Someone asks if your data are publicly available.",
+   "zh": "有人问你的数据是否公开",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "Describe your hometown to someone who has never been to China.",
+   "zh": "给没去过中国的人介绍你的家乡",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "What do you miss most about home?",
+   "zh": "你最想念家乡的什么？",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "What's the best way to spend a rainy weekend?",
+   "zh": "下雨的周末怎么过最好？",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "Should scientists use social media? Why or why not?",
+   "zh": "科学家应该用社交媒体吗？为什么？",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "What surprised you most when you moved here?",
+   "zh": "搬到这里后，最让你意外的是什么？",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "Recommend a Chinese dish and explain how it's made.",
+   "zh": "推荐一道中国菜并说说怎么做",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "Do you prefer working at home or in the office?",
+   "zh": "你喜欢在家办公还是去办公室？",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "How do you deal with stress before a deadline?",
+   "zh": "截止日期前压力大，你怎么调节？",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "What makes a good supervisor?",
+   "zh": "什么样的导师是好导师？",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "Tell us about a trip that changed you.",
+   "zh": "讲一次改变了你的旅行",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "Is it better to live in the city or the countryside?",
+   "zh": "住城市好还是住乡村好？",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "What advice would you give someone moving abroad for work?",
+   "zh": "给要出国工作的人一些建议",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "Talk about a book or film you enjoyed recently.",
+   "zh": "说说最近喜欢的一本书或一部电影",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "What have you learned to cook since you moved?",
+   "zh": "搬来以后你学会做什么菜了？",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "How should cities prepare for extreme rainfall?",
+   "zh": "城市该怎样应对极端降雨？",
+   "hint": ""
+  },
+  {
+   "cat": "life",
+   "q": "Describe your favourite place to relax.",
+   "zh": "描述你最喜欢的放松的地方",
+   "hint": ""
+  }
+ ]
+}

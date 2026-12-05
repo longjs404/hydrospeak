@@ -1,0 +1,460 @@
+{
+ "version": 1,
+ "cats": {
+  "work": "工作",
+  "academic": "学术",
+  "admin": "行政",
+  "life": "生活"
+ },
+ "tasks": [
+  {
+   "id": "ask_meeting",
+   "cat": "work",
+   "title": "约导师讨论初步结果",
+   "to": "导师",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "你跑出了一批初步结果，想约导师下周花半小时讨论。",
+   "points": [
+    "说明想讨论什么",
+    "给出两三个可选时间",
+    "说明会提前发一页结果摘要"
+   ]
+  },
+  {
+   "id": "progress_update",
+   "cat": "work",
+   "title": "每周进展汇报",
+   "to": "导师",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "周五给导师发本周进展。",
+   "points": [
+    "本周完成了什么",
+    "遇到的一个问题和你的打算",
+    "下周计划"
+   ]
+  },
+  {
+   "id": "ask_data",
+   "cat": "work",
+   "title": "向别的课题组要观测数据",
+   "to": "另一所大学的研究员",
+   "tone": "formal",
+   "genre": "email",
+   "situation": "你需要对方站点的径流和气温观测数据来验证模型，你们之前没有联系过。",
+   "points": [
+    "自我介绍和项目",
+    "需要哪些数据（站点、时段、变量）",
+    "用途、致谢或合作署名",
+    "数据保管和不外传的承诺"
+   ]
+  },
+  {
+   "id": "sick_day",
+   "cat": "work",
+   "title": "发烧请病假",
+   "to": "导师和组里同事",
+   "tone": "neutral",
+   "genre": "message",
+   "situation": "早上发烧，今天不去办公室了，下午本来约了同事一起处理数据。",
+   "points": [
+    "说明今天请病假",
+    "交代下午约好的事怎么办",
+    "大概什么时候回来"
+   ]
+  },
+  {
+   "id": "leave_request",
+   "cat": "work",
+   "title": "申请年假",
+   "to": "直属上司",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "你想八月休两周年假回国探亲。",
+   "points": [
+    "具体日期",
+    "休假期间工作怎么安排",
+    "紧急时的联系方式"
+   ]
+  },
+  {
+   "id": "decline_task",
+   "cat": "work",
+   "title": "婉拒额外的活",
+   "to": "同事",
+   "tone": "friendly",
+   "genre": "message",
+   "situation": "同事请你这周帮他处理一批数据，可你这周要赶论文修改。",
+   "points": [
+    "感谢对方想到你",
+    "说明这周确实忙",
+    "提出可以帮忙的其他时间或其他方式"
+   ]
+  },
+  {
+   "id": "follow_up",
+   "cat": "work",
+   "title": "跟进没回的邮件",
+   "to": "合作者",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "一周前你把论文图表发给合作者请他提意见，还没回音，下周三要定稿。",
+   "points": [
+    "提一下之前的邮件",
+    "说明时间节点",
+    "表示理解对方忙，提出可以通个电话"
+   ]
+  },
+  {
+   "id": "thank_tech",
+   "cat": "work",
+   "title": "感谢技术员帮忙",
+   "to": "实验室技术员",
+   "tone": "friendly",
+   "genre": "message",
+   "situation": "技术员花了一下午帮你修好了服务器上的计算环境。",
+   "points": [
+    "具体感谢什么",
+    "这件事帮了你什么",
+    "表示以后有机会回报"
+   ]
+  },
+  {
+   "id": "apologize_delay",
+   "cat": "work",
+   "title": "道歉：修改要推迟",
+   "to": "合作者",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "你答应这周把稿子修改好，但因为补充实验要推迟一周。",
+   "points": [
+    "道歉",
+    "简单说明原因",
+    "新的时间",
+    "如有需要可以先发部分修改"
+   ]
+  },
+  {
+   "id": "intro_group",
+   "cat": "work",
+   "title": "入组自我介绍",
+   "to": "新课题组全体成员",
+   "tone": "friendly",
+   "genre": "email",
+   "situation": "你刚加入新课题组，给大家发一封自我介绍邮件。",
+   "points": [
+    "背景和之前做的研究",
+    "在组里要做什么",
+    "兴趣爱好一两句",
+    "欢迎来找你聊天或喝咖啡"
+   ]
+  },
+  {
+   "id": "ask_feedback",
+   "cat": "work",
+   "title": "请同事看稿子",
+   "to": "同事",
+   "tone": "friendly",
+   "genre": "email",
+   "situation": "请同事帮你看论文初稿的方法部分。",
+   "points": [
+    "请求帮忙",
+    "希望重点看什么",
+    "希望什么时候前给意见",
+    "表示感谢、愿意回帮"
+   ]
+  },
+  {
+   "id": "visa_letter",
+   "cat": "academic",
+   "title": "向会议要签证邀请函",
+   "to": "会议组织方",
+   "tone": "formal",
+   "genre": "email",
+   "situation": "你的摘要被会议接收了，办签证需要一封邀请函。",
+   "points": [
+    "注册号或摘要编号",
+    "需要邀请函写明的信息",
+    "截止时间",
+    "感谢"
+   ]
+  },
+  {
+   "id": "cover_letter",
+   "cat": "academic",
+   "title": "投稿信（主要段落）",
+   "to": "期刊编辑",
+   "tone": "formal",
+   "genre": "email",
+   "situation": "给期刊编辑写投稿信的主体部分。",
+   "points": [
+    "研究做了什么",
+    "主要发现和新意",
+    "为什么适合这本期刊",
+    "声明未在别处投稿、无利益冲突"
+   ]
+  },
+  {
+   "id": "reviewer_reply",
+   "cat": "academic",
+   "title": "回复一条审稿意见",
+   "to": "审稿人（经编辑转达）",
+   "tone": "formal",
+   "genre": "email",
+   "situation": "审稿人认为你的站点代表性不足。你部分同意，补充了 12 个站点的分析，但认为主要结论不变。",
+   "points": [
+    "感谢审稿人",
+    "说明做了哪些补充分析",
+    "指出修改在稿件中的位置",
+    "礼貌说明你不同意的部分及理由"
+   ]
+  },
+  {
+   "id": "invite_speaker",
+   "cat": "academic",
+   "title": "邀请学者来做讲座",
+   "to": "外校教授",
+   "tone": "formal",
+   "genre": "email",
+   "situation": "代表课题组邀请一位外校教授来做学术报告。",
+   "points": [
+    "介绍你和课题组",
+    "讲座的时间、形式和听众",
+    "差旅和住宿安排",
+    "请对方回复是否方便"
+   ]
+  },
+  {
+   "id": "request_code",
+   "cat": "academic",
+   "title": "向作者要代码",
+   "to": "一篇论文的通讯作者",
+   "tone": "formal",
+   "genre": "email",
+   "situation": "你想复现某篇论文的方法，想请作者分享代码。",
+   "points": [
+    "你是谁、为什么对这篇论文感兴趣",
+    "具体想要什么",
+    "承诺只用于研究并引用",
+    "感谢"
+   ]
+  },
+  {
+   "id": "contact_pi",
+   "cat": "academic",
+   "title": "联系潜在合作导师",
+   "to": "国外的一位教授",
+   "tone": "formal",
+   "genre": "email",
+   "situation": "你想咨询这位教授组里有没有博士后机会。",
+   "points": [
+    "简单介绍自己和代表性工作",
+    "你的研究和对方方向契合在哪",
+    "询问机会或可申请的资助",
+    "附上简历，期待回复"
+   ]
+  },
+  {
+   "id": "session_chair",
+   "cat": "academic",
+   "title": "提醒报告人时间",
+   "to": "会议分会场的报告人",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "你是分会场主持人，提醒报告人报告时长和提前上传幻灯片。",
+   "points": [
+    "报告时间和时长",
+    "提问时间",
+    "上传幻灯片的方式和截止时间"
+   ]
+  },
+  {
+   "id": "expense_query",
+   "cat": "admin",
+   "title": "问报销进度",
+   "to": "财务或行政同事",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "你上个月交了出差报销，还没收到钱。",
+   "points": [
+    "说明是哪次报销、何时提交",
+    "询问进度",
+    "如需补材料请告知"
+   ]
+  },
+  {
+   "id": "it_ticket",
+   "cat": "admin",
+   "title": "申请共享盘权限",
+   "to": "IT 服务台",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "你需要访问课题组的共享盘，导师已经同意。",
+   "points": [
+    "你是谁、在哪个组",
+    "需要哪个共享盘的什么权限",
+    "说明导师已同意（可抄送导师）"
+   ]
+  },
+  {
+   "id": "employment_letter",
+   "cat": "admin",
+   "title": "开在职证明",
+   "to": "人事",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "办居留许可续签需要一份在职证明。",
+   "points": [
+    "需要什么证明、写哪些内容",
+    "用途",
+    "希望什么时候拿到、纸质还是电子版"
+   ]
+  },
+  {
+   "id": "room_clash",
+   "cat": "admin",
+   "title": "会议室被重复预订",
+   "to": "会议室管理员",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "你周四下午订的会议室显示被另一个组也订了。",
+   "points": [
+    "说明预订信息",
+    "问题是什么",
+    "希望怎么解决"
+   ]
+  },
+  {
+   "id": "landlord_repair",
+   "cat": "life",
+   "title": "给房东报修",
+   "to": "房东",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "家里暖气从昨晚开始不热了，外面只有两三度。",
+   "points": [
+    "问题是什么、从什么时候开始",
+    "你试过什么",
+    "希望尽快来修，你在家的时间",
+    "附照片"
+   ]
+  },
+  {
+   "id": "viewing_request",
+   "cat": "life",
+   "title": "回复房源广告约看房",
+   "to": "房东或中介",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "你看中一套一居室，想约看房。",
+   "points": [
+    "简单自我介绍（工作、单身或家庭）",
+    "想什么时候入住、租多久",
+    "可以看房的时间",
+    "问一两个关键问题（如押金、水电）"
+   ]
+  },
+  {
+   "id": "neighbour_noise",
+   "cat": "life",
+   "title": "给邻居留言：夜里太吵",
+   "to": "楼上邻居",
+   "tone": "friendly",
+   "genre": "message",
+   "situation": "楼上邻居这几天常到半夜还很吵，影响你休息。",
+   "points": [
+    "友好地打招呼",
+    "具体说明问题",
+    "提出请求",
+    "表示理解、留联系方式"
+   ]
+  },
+  {
+   "id": "gp_message",
+   "cat": "life",
+   "title": "在诊所网站留言预约",
+   "to": "家庭医生诊所",
+   "tone": "neutral",
+   "genre": "message",
+   "situation": "你咳嗽两周了，想预约医生。",
+   "points": [
+    "症状和持续时间",
+    "已经吃过什么药",
+    "可以就诊的时间"
+   ]
+  },
+  {
+   "id": "lost_parcel",
+   "cat": "life",
+   "title": "包裹显示已送达但没收到",
+   "to": "网店客服",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "物流显示包裹前天已送达，但你没收到，邻居也没有。",
+   "points": [
+    "订单号",
+    "问题",
+    "已经查过的地方",
+    "希望怎么处理（重发或退款）"
+   ]
+  },
+  {
+   "id": "cancel_gym",
+   "cat": "life",
+   "title": "取消健身房会员",
+   "to": "健身房",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "你要搬到另一个城市，想取消健身房会员。",
+   "points": [
+    "会员信息",
+    "取消原因和日期",
+    "询问通知期和最后一次扣费"
+   ]
+  },
+  {
+   "id": "dinner_invite",
+   "cat": "life",
+   "title": "请同事来家里吃饭",
+   "to": "组里的同事们",
+   "tone": "friendly",
+   "genre": "message",
+   "situation": "周六晚上想请组里同事来家里吃中餐。",
+   "points": [
+    "时间和地址",
+    "吃什么",
+    "问有没有忌口或过敏",
+    "请回复是否能来"
+   ]
+  },
+  {
+   "id": "thank_host",
+   "cat": "life",
+   "title": "聚会后感谢主人",
+   "to": "请你吃饭的同事",
+   "tone": "friendly",
+   "genre": "message",
+   "situation": "同事周末请你去家里吃饭，第二天发消息感谢。",
+   "points": [
+    "感谢邀请",
+    "具体夸一两样（菜、聊天）",
+    "回请的意思"
+   ]
+  },
+  {
+   "id": "bank_block",
+   "cat": "life",
+   "title": "银行卡被冻结",
+   "to": "银行客服",
+   "tone": "neutral",
+   "genre": "email",
+   "situation": "你在国外开会时刷卡被拒，银行把卡冻结了。",
+   "points": [
+    "说明情况和时间地点",
+    "确认是你本人的消费",
+    "请求解冻并问以后怎么避免"
+   ]
+  }
+ ]
+}

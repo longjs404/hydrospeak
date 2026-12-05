@@ -1,9 +1,21 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrospeak/app_state.dart';
 import 'package:hydrospeak/core/settings.dart';
 import 'package:hydrospeak/ui/listen/listening_page.dart';
 import 'package:hydrospeak/ui/listen/podcast_page.dart';
 import 'package:hydrospeak/ui/notebook_page.dart';
+import 'package:hydrospeak/ui/read/life_vocab_page.dart';
+import 'package:hydrospeak/ui/read/timed_reading_page.dart';
+import 'package:hydrospeak/ui/read/vocab_list_page.dart';
+import 'package:hydrospeak/ui/speak/impromptu_page.dart';
+import 'package:hydrospeak/ui/speak/shadowing_page.dart';
+import 'package:hydrospeak/ui/today_page.dart';
+import 'package:hydrospeak/ui/write/paraphrase_page.dart';
+import 'package:hydrospeak/ui/write/summary_page.dart';
+import 'package:hydrospeak/ui/write/writing_studio_page.dart';
 import 'package:hydrospeak/ui/speak/diary_page.dart';
 import 'package:hydrospeak/ui/speak/interview_bank_page.dart';
 import 'package:hydrospeak/ui/speak/pron_page.dart';
@@ -95,5 +107,46 @@ void main() {
     }
     await phone(tester, app, const PronDiagnosisPage());
     expect(find.text('你最弱的几个音'), findsOneWidget);
+  });
+
+  testWidgets('第四轮：写作、限时阅读、即兴应答、影子跟读、生活词汇、今日计划', (tester) async {
+    final app = AppState.test(content: loadContent());
+    Future<void> scrollAll() async {
+      for (var k = 0; k < 6; k++) {
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -1500));
+        await tester.pumpAndSettle();
+      }
+      expect(tester.takeException(), isNull);
+    }
+
+    await phone(tester, app, const TodayPage());
+    expect(find.text('听说读写'), findsOneWidget);
+    await scrollAll();
+    for (final tab in [0, 1, 2]) {
+      await phone(tester, app, WritingStudioPage(tab: tab));
+      await scrollAll();
+    }
+    final tasks = (jsonDecode(File('assets/content/writing_tasks.json').readAsStringSync()) as Map)['tasks'] as List;
+    await phone(tester, app, WritingTaskPage(task: Map<String, dynamic>.from(tasks[2] as Map)));
+    await scrollAll();
+    await phone(tester, app, const SummaryPage());
+    await scrollAll();
+    await phone(tester, app, const SummaryPage(title: 'A paper', text: 'Permafrost thaw increases winter baseflow in many cold catchments across the Northern Hemisphere.'));
+    await scrollAll();
+    await phone(tester, app, const ParaphrasePage());
+    await scrollAll();
+    await phone(tester, app, const TimedReadingPage());
+    await scrollAll();
+    await phone(tester, app, const ImpromptuPage());
+    await scrollAll();
+    await phone(tester, app, const ShadowingPage());
+    await scrollAll();
+    await phone(tester, app, const VocabListPage(kind: 'life'));
+    await scrollAll();
+    final scenes = (jsonDecode(File('assets/content/life_vocab.json').readAsStringSync()) as Map)['scenes'] as List;
+    for (final i in [0, 7, 23]) {
+      await phone(tester, app, LifeScenePage(scene: Map<String, dynamic>.from(scenes[i] as Map)));
+      await scrollAll();
+    }
   });
 }

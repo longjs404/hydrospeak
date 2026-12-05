@@ -329,6 +329,109 @@ Use as many of these words or phrases naturally as you can: ${words.join(', ')}.
 Return JSON: {"title": a short Chinese title for the situation, "lines": [{"who": speaker name, "en": the line, "zh": Chinese translation}], "used": the target words you used}'''),
       ];
 
+  // ---------------- 写作 ----------------
+
+  /// 写作任务（邮件、消息）：按任务要求打分、改错，给范文和值得学的表达。
+  static List<ChatMsg> writingTask({required String task, required String points, required String tone, required String text}) => [
+        const ChatMsg.system('You are a supportive but exacting English writing tutor for a Chinese postdoc working abroad. $learner '
+            'Always answer with a single JSON object.'),
+        ChatMsg.user('''Writing task (Chinese): $task
+Points the text should cover (Chinese): $points
+Expected tone: $tone
+The learner wrote:
+<<<$text>>>
+Return JSON with keys:
+"scores": {"content": 1-5 (covers the points, clear purpose), "tone": 1-5 (politeness and register fit the reader), "language": 1-5 (grammar and word choice)},
+"comment": 2-3 Chinese sentences: one concrete strength, the most important thing to improve,
+"covered": Chinese list of the required points the text covers,
+"missed": Chinese list of required points that are missing or unclear,
+"issues": up to 10 {"wrong": exact words from the learner's text, "right": better wording, "why": short Chinese explanation, "category": one of grammar/word_choice/collocation/article/tense/preposition/plural/politeness/other},
+"corrected": the learner's text with only the necessary corrections (keep their structure and voice),
+"model": the version a fluent colleague would send (natural and concise, same facts; keep placeholders like [date] for facts you do not know),
+"expressions": 3-6 {"en": a reusable phrase from the model, "zh": Chinese meaning, "note": short Chinese usage tip}'''),
+      ];
+
+  /// 帮我写：用中文说想写什么，写成英文邮件或消息。
+  static List<ChatMsg> writeFor({required String intent, required String to, required String tone, required String genre}) => [
+        const ChatMsg.system('You write clear, natural English emails and messages for a Chinese postdoc working abroad. $learner '
+            'Always answer with a single JSON object.'),
+        ChatMsg.user('''What the learner wants to say (Chinese or mixed):
+<<<$intent>>>
+Recipient: $to. Tone: $tone. Type: $genre.
+Write it the way a fluent, polite colleague would. Do not invent facts; put anything unknown in square brackets, e.g. [date].
+Return JSON with keys:
+"subject": email subject line (empty string for a chat message),
+"text": the full message,
+"alt": a shorter, slightly more casual alternative,
+"expressions": 3-5 {"en": a phrase used in the text, "zh": Chinese meaning, "note": when to use it},
+"note": one Chinese sentence about tone or workplace culture worth knowing here.'''),
+      ];
+
+  /// 读后写摘要：对照原文看要点、准确性、是否用自己的话。
+  static List<ChatMsg> summaryFeedback({required String title, required String source, required String summary}) => [
+        const ChatMsg.system('You are an academic writing tutor. $learner Always answer with a single JSON object.'),
+        ChatMsg.user('''Paper: "$title"
+Text the learner read (may be shortened):
+<<<$source>>>
+The learner's summary in their own words:
+<<<$summary>>>
+Return JSON with keys:
+"scores": {"content": 1-5 (key points captured, nothing wrong), "language": 1-5 (grammar, academic register), "paraphrase": 1-5 (own words rather than copied phrases)},
+"comment": 2-3 Chinese sentences,
+"covered": Chinese list of key points the summary captures,
+"missed": Chinese list of important points that are missing or misrepresented,
+"copied": list of phrases of five or more words copied verbatim from the text, if any,
+"issues": up to 8 {"wrong","right","why","category"} as in an editor's markup (category: grammar/word_choice/collocation/article/tense/preposition/plural/politeness/other),
+"corrected": the learner's summary with necessary corrections only,
+"model": a model summary of similar length (3-5 sentences),
+"expressions": 3-5 {"en","zh","note"} phrases useful for summarising papers, e.g. "The authors show that ...".'''),
+      ];
+
+  /// 改写练习：意思是否一致、和原句是否够不同、语法对不对，再给几种改法。
+  static List<ChatMsg> paraphraseCheck({required String original, required String attempt}) => [
+        const ChatMsg.system('You are an academic English coach teaching paraphrasing (rewriting in one\'s own words to avoid plagiarism). '
+            '$learner Always answer with a single JSON object.'),
+        ChatMsg.user('''Original sentence: "$original"
+The learner's paraphrase:
+<<<$attempt>>>
+Return JSON with keys:
+"same_meaning": true/false,
+"different_enough": true/false (wording and structure changed substantially, not just one or two words swapped),
+"grammar_ok": true/false,
+"comment": 1-2 Chinese sentences,
+"corrected": the learner's paraphrase with errors fixed (keep their approach),
+"versions": 3 {"en": a good paraphrase, "how": Chinese name of the technique, e.g. 换同义词, 主动变被动, 名词化, 调整语序, 拆句或合句}.'''),
+      ];
+
+  /// 限时阅读：出理解题（主旨、细节、推断）。
+  static List<ChatMsg> readingQuestions({required String text, int n = 3}) => [
+        const ChatMsg.system('You write reading-comprehension questions for researchers reading English papers. '
+            'Always answer with a single JSON object.'),
+        ChatMsg.user('''Text:
+<<<$text>>>
+Write $n multiple-choice questions in English: one on the main idea, one on a specific detail (a number, method or finding), one that needs inference. Each has 4 options with exactly one correct; keep options short.
+Return JSON: {"questions": [{"q": question, "options": [4 strings], "answer": index 0-3 of the correct option, "why": short Chinese explanation}]}'''),
+      ];
+
+  /// 即兴应答：准备几秒后限时回答一个问题，看结构和语言。
+  static List<ChatMsg> impromptuFeedback({required String question, required String transcript, required int seconds}) => [
+        const ChatMsg.system('You are a speaking coach preparing a Chinese researcher for conversations at work and conferences abroad. '
+            '$learner Always answer with a single JSON object.'),
+        ChatMsg.user('''After a few seconds to prepare, the learner answered this question in $seconds seconds: "$question"
+Speech-recognition transcript (ignore obvious recognition errors):
+<<<$transcript>>>
+A good short answer gives a direct answer first, one reason, one concrete example, and a brief wrap-up.
+Return JSON with keys:
+"scores": {"content": 1-5 (direct, relevant, concrete), "language": 1-5, "fluency": 1-5},
+"comment": 2-3 Chinese sentences: one strength, the top priority,
+"covered": Chinese list of the parts of a good answer the learner managed (直接回答, 理由, 例子, 收尾),
+"missed": Chinese list of parts that were missing or weak,
+"issues": up to 6 {"wrong","right","why"},
+"corrected": the transcript with grammar and word choice fixed only,
+"natural": a natural spoken answer of 60-100 words a fluent researcher might give, keeping the learner's ideas where possible,
+"expressions": 3-5 {"en","zh","note"} phrases useful for this kind of question.'''),
+      ];
+
   /// 从一篇论文里挑值得学的句型。
   static List<ChatMsg> paperPatterns({required String title, required String content, int n = 8}) => [
         const ChatMsg.system('You are an academic English coach who collects reusable sentence patterns from papers. $learner '

@@ -13,13 +13,15 @@ const practiceGroups = <String, String>{
   'speak': '表达',
   'pron': '发音',
   'listen': '听力',
+  'write': '写作',
 };
 
 String practiceGroupOf(String kind) => switch (kind) {
       'review' || 'notebook' || 'vocab' => 'review',
-      'read' || 'retell' => 'read',
+      'read' || 'retell' || 'timed_read' => 'read',
       'interview' || 'roleplay' => 'talk',
-      'diary' || 'answers' || 'rehearsal' || 'mistakes' || 'patterns' || 'capsule' => 'speak',
+      'diary' || 'answers' || 'rehearsal' || 'mistakes' || 'patterns' || 'capsule' || 'impromptu' => 'speak',
+      'writing' || 'summary' || 'paraphrase' => 'write',
       'listen' || 'podcast' || 'playlist' || 'numbers' || 'dictation' => 'listen',
       _ => 'pron',
     };

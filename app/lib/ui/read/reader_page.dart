@@ -15,6 +15,7 @@ import 'papers_page.dart';
 import 'pdf_annotator_page.dart';
 import 'retell_page.dart';
 import 'vocab.dart';
+import '../write/summary_page.dart';
 
 /// 读原文：生词高亮（悬停显示中文、点开详解）；长按选词查释义；段落右侧按钮选句子拆解、收藏、跟读；
 /// 生词可以一键写进 EndNote 关联的 PDF 原文件；读完口头复述。
@@ -364,6 +365,10 @@ class _ReaderPageState extends State<ReaderPage> with PracticeTimer {
                 case 'podcast':
                   Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => PodcastPage(paperKey: key, title: title, paras: [for (final p in paras) asStr(p['text'])])));
+                case 'summary':
+                  final abs = asStr(detail?['abstract']).trim();
+                  final text = abs.isNotEmpty ? abs : paras.take(3).map((p) => asStr(p['text'])).join('\n\n');
+                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => SummaryPage(title: title, text: text, ref: key)));
               }
             },
             itemBuilder: (_) => [
@@ -374,6 +379,7 @@ class _ReaderPageState extends State<ReaderPage> with PracticeTimer {
               const PopupMenuItem(value: 'podcast', child: ListTile(leading: Icon(Icons.podcasts), title: Text('论文播客'))),
               const PopupMenuItem(value: 'patterns', child: ListTile(leading: Icon(Icons.format_quote), title: Text('本篇句型'))),
               const PopupMenuItem(value: 'dictation', child: ListTile(leading: Icon(Icons.edit_note), title: Text('本篇句子听写'))),
+              const PopupMenuItem(value: 'summary', child: ListTile(leading: Icon(Icons.summarize_outlined), title: Text('写本篇摘要'))),
             ],
           ),
         ],

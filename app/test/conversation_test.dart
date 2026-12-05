@@ -152,6 +152,9 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(ChangeNotifierProvider<AppState>.value(value: app, child: const MaterialApp(home: SpeakPage())));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('设置出国目标'), 300, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(find.text('设置出国目标'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('设置出国目标'));
       await tester.pumpAndSettle();
       await tester.tap(find.byType(DropdownButtonFormField<String>));

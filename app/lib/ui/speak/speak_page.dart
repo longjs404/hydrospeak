@@ -15,6 +15,11 @@ import 'pron_page.dart';
 import 'rehearsal_page.dart';
 import 'roleplay_page.dart';
 import 'transcript_import_page.dart';
+import '../write/paraphrase_page.dart';
+import '../write/summary_page.dart';
+import '../write/writing_studio_page.dart';
+import 'impromptu_page.dart';
+import 'shadowing_page.dart';
 
 class SpeakPage extends StatelessWidget {
   const SpeakPage({super.key});
@@ -49,6 +54,8 @@ class SpeakPage extends StatelessWidget {
           (Icons.format_quote, '学术句型', '按功能学句型，用它说自己的研究', () => const PhrasebankPage()),
           (Icons.hourglass_bottom, '时间胶囊', '每月录一分钟，看自己的进步', () => const CapsulePage()),
           (Icons.upload_file, '导入真实对话', '会议、面试的记录，复盘成练习', () => const TranscriptImportPage()),
+          (Icons.bolt, '即兴应答', '准备 15 秒就开口，练临场组织', () => const ImpromptuPage()),
+          (Icons.multitrack_audio, '影子跟读', '听一句跟一句，模仿语调连读', () => const ShadowingPage()),
         ]),
         SectionTitle('情景对话',
             trailing: TextButton.icon(
@@ -83,6 +90,13 @@ class SpeakPage extends StatelessWidget {
             onTap: () => _custom(context),
           ),
         ),
+        const SectionTitle('写作'),
+        _FeatureGrid(items: [
+          (Icons.mail_outline, '场景写作', '邮件、消息：先写再看批改和范文', () => const WritingStudioPage()),
+          (Icons.auto_awesome, '帮我写', '说中文，写成地道英文邮件', () => const WritingStudioPage(tab: 1)),
+          (Icons.summarize_outlined, '读后写摘要', '读一篇摘要，用自己的话写', () => const SummaryPage()),
+          (Icons.swap_horiz, '改写练习', '把论文句子换成自己的话', () => const ParaphrasePage()),
+        ]),
         const SectionTitle('发音与跟读'),
         for (final d in app.content.drills)
           Card(

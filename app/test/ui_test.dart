@@ -95,6 +95,7 @@ void main() {
     await pumpApp(tester);
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('口语')));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('博后面试'), 300, scrollable: find.byType(Scrollable).first);
     expect(find.text('博后面试'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('数字、单位与公式'), 300, scrollable: find.byType(Scrollable).first);
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -250));      // 挪出底部导航栏的遮挡
@@ -113,6 +114,9 @@ void main() {
   testWidgets('面试对话页：没有配置大模型时也不会崩', (tester) async {
     await pumpApp(tester);
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('口语')));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('博后视频面试（完整流程）'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.text('博后视频面试（完整流程）'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('博后视频面试（完整流程）'));
     await tester.pumpAndSettle();

@@ -11,6 +11,7 @@ import 'review_page.dart';
 import 'shell.dart';
 import 'speak/capsule_page.dart';
 import 'speak/practice_page.dart';
+import 'skill_plan.dart';
 
 class TodayPage extends StatelessWidget {
   const TodayPage({super.key});
@@ -55,6 +56,8 @@ class TodayPage extends StatelessWidget {
               ]),
             ),
           ),
+          const SectionTitle('听说读写'),
+          SkillPlanCard(app: app),
           const SectionTitle('今日套餐'),
           _ActionTile(
             icon: Icons.style,
@@ -132,6 +135,12 @@ class TodayPage extends StatelessWidget {
         'interview' => '面试',
         'shadow' => '跟读',
         'drill' => '发音',
+        'vocab' => '词汇',
+        'writing' => '写作',
+        'summary' => '摘要',
+        'paraphrase' => '改写',
+        'timed_read' => '限时阅读',
+        'impromptu' => '即兴',
         _ => k,
       };
 }
