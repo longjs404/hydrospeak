@@ -19,8 +19,8 @@ String practiceGroupOf(String kind) => switch (kind) {
       'review' || 'notebook' => 'review',
       'read' || 'retell' => 'read',
       'interview' || 'roleplay' => 'talk',
-      'diary' || 'answers' || 'rehearsal' => 'speak',
-      'listen' || 'podcast' || 'playlist' => 'listen',
+      'diary' || 'answers' || 'rehearsal' || 'mistakes' || 'patterns' || 'capsule' => 'speak',
+      'listen' || 'podcast' || 'playlist' || 'numbers' || 'dictation' => 'listen',
       _ => 'pron',
     };
 

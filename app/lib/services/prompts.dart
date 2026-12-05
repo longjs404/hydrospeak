@@ -247,4 +247,72 @@ Material:
 <<<$content>>>
 Return {"lines": [{"speaker": "A" or "B", "en": one turn (1-3 sentences), "zh": Chinese translation}], "terms": [{"en": term, "zh": Chinese}]}.'''),
       ];
+
+  // ---------------- 错误档案专项 ----------------
+
+  /// 按学习者真实犯过的错出针对练习：用英文说（看中文）或改错（看有错的英文）。
+  static List<ChatMsg> mistakeDrill({required String category, required List<Map<String, String>> examples, int n = 6}) => [
+        const ChatMsg.system("You are an English coach who designs short targeted drills from a learner's real mistakes. $learner "
+            'Always answer with a single JSON object.'),
+        ChatMsg.user('''Error type: $category
+The learner's real mistakes of this type (wrong -> correct):
+${jsonEncode(examples)}
+Write $n NEW practice items that target the same underlying problems (not copies of the examples). Topics: the learner's research life (hydrology, climate data, models, fieldwork, conferences, lab life) and daily life abroad.
+Mix two types:
+- "say": a Chinese sentence the learner must say in English; the natural English version must require the target point.
+- "fix": an English sentence containing exactly one error of this type, for the learner to say or type correctly.
+Keep sentences short enough to say in one breath (8-18 words).
+Return JSON: {"items": [{"type": "say" or "fix", "prompt": the Chinese sentence (say) or the faulty English sentence (fix), "answer": one natural correct English version, "point": one short Chinese sentence naming the target point}]}'''),
+      ];
+
+  /// 批改一道专项练习（口头回答来自语音识别，不扣识别错误的分）。
+  static List<ChatMsg> gradeDrill({required String type, required String prompt, required String reference, required String attempt}) => [
+        const ChatMsg.system('You are a fair English coach grading one short drill item. $learner Always answer with a single JSON object.'),
+        ChatMsg.user('''Item type: $type (${type == 'fix' ? 'correct the faulty English sentence' : 'say the Chinese sentence in English'})
+Prompt: <<<$prompt>>>
+Reference answer: <<<$reference>>>
+Learner's answer (may come from speech recognition; ignore punctuation, capitalisation and obvious recognition slips): <<<$attempt>>>
+Accept any natural, correct version that keeps the meaning, even if it differs from the reference. Mark it wrong only if the target point is wrong or there is a real error.
+Return JSON: {"correct": true or false, "better": the learner's answer fixed and made natural (or the reference if it was empty or off-topic), "why": one short Chinese sentence (praise the point briefly if correct; explain the error if wrong)}'''),
+      ];
+
+  /// 写作找错：邮件、论文段落等。
+  static List<ChatMsg> writingCheck(String text) => [
+        const ChatMsg.system('You are a careful academic English editor for a non-native researcher. $learner '
+            'Always answer with a single JSON object.'),
+        ChatMsg.user('''Check this English text written by the learner (an email, a paragraph of a paper, a message, etc.):
+<<<$text>>>
+Find real errors and clearly unnatural wording (not mere style preferences). For each, quote the learner's exact words.
+Return JSON with keys:
+"corrections": array of up to 12 {"wrong": exact words from the text, "better": corrected wording, "why": short Chinese explanation, "category": one of grammar/word_choice/collocation/article/tense/preposition/plural/politeness/other},
+"revised": the full text with all corrections applied (keep the learner's meaning, structure and tone),
+"summary": 1-2 Chinese sentences: overall quality and the most frequent problem.'''),
+      ];
+
+  // ---------------- 学术句型 ----------------
+
+  /// 用句型说一句自己的研究：判断用得对不对、改得自然。
+  static List<ChatMsg> patternUse({required String template, required String example, required String attempt}) => [
+        const ChatMsg.system('You are an academic English coach. $learner Always answer with a single JSON object.'),
+        ChatMsg.user('''Sentence pattern: "$template"
+Example: "$example"
+The learner tried to use this pattern to say something about their own research (may come from speech recognition; ignore obvious recognition slips):
+<<<$attempt>>>
+Return JSON with keys:
+"ok": true if the pattern is used correctly and the sentence is understandable,
+"better": the learner's sentence corrected and made natural, still using the pattern,
+"zh": Chinese translation of "better",
+"why": one or two short Chinese sentences: what was good, what was fixed.'''),
+      ];
+
+  /// 从一篇论文里挑值得学的句型。
+  static List<ChatMsg> paperPatterns({required String title, required String content, int n = 8}) => [
+        const ChatMsg.system('You are an academic English coach who collects reusable sentence patterns from papers. $learner '
+            'Always answer with a single JSON object.'),
+        ChatMsg.user('''Paper: "$title"
+Text (may be shortened):
+<<<$content>>>
+Pick $n sentences from this text whose structure is worth reusing in the learner's own papers and talks. Prefer varied functions.
+Return JSON: {"patterns": [{"function": one of context/gap/aim/method/result/compare/cause/limit, "template": the reusable pattern with the topic words replaced by X, Y, N (e.g. "X accounts for N% of Y"), "sentence": the original sentence copied exactly from the text, "zh": Chinese meaning of the template}]}'''),
+      ];
 }

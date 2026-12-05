@@ -1,0 +1,375 @@
+{
+ "version": 1,
+ "functions": [
+  {
+   "id": "context",
+   "title": "引出背景",
+   "en": "Establishing context",
+   "patterns": [
+    {
+     "t": "X plays a key role in Y.",
+     "ex": "Snowmelt plays a key role in the water supply of downstream regions.",
+     "zh": "X 在 Y 中起关键作用。"
+    },
+    {
+     "t": "Over the past few decades, X has attracted growing attention.",
+     "ex": "Over the past few decades, permafrost degradation has attracted growing attention.",
+     "zh": "过去几十年，X 越来越受关注。"
+    },
+    {
+     "t": "It is well established that X.",
+     "ex": "It is well established that warming accelerates glacier mass loss.",
+     "zh": "X 已经是公认的。"
+    },
+    {
+     "t": "X is among the regions most sensitive to Y.",
+     "ex": "High mountain Asia is among the regions most sensitive to climate change.",
+     "zh": "X 是对 Y 最敏感的地区之一。"
+    },
+    {
+     "t": "X is critical for Y, yet it is difficult to Z.",
+     "ex": "Mountain precipitation is critical for water resources, yet it is difficult to measure.",
+     "zh": "X 对 Y 很重要，但很难 Z。"
+    },
+    {
+     "t": "A growing body of evidence suggests that X.",
+     "ex": "A growing body of evidence suggests that extreme rainfall is becoming more frequent.",
+     "zh": "越来越多的证据表明 X。"
+    }
+   ]
+  },
+  {
+   "id": "gap",
+   "title": "指出研究空白",
+   "en": "Indicating a gap",
+   "patterns": [
+    {
+     "t": "However, little is known about X.",
+     "ex": "However, little is known about how ground ice affects streamflow.",
+     "zh": "然而，人们对 X 了解很少。"
+    },
+    {
+     "t": "Despite growing interest in X, Y remains poorly understood.",
+     "ex": "Despite growing interest in snow droughts, their drivers remain poorly understood.",
+     "zh": "尽管 X 越来越受关注，Y 仍然不清楚。"
+    },
+    {
+     "t": "Few studies have examined X.",
+     "ex": "Few studies have examined runoff changes in small headwater basins.",
+     "zh": "很少有研究考察过 X。"
+    },
+    {
+     "t": "Previous studies have mainly focused on X, while Y has received less attention.",
+     "ex": "Previous studies have mainly focused on annual totals, while seasonal shifts have received less attention.",
+     "zh": "以往研究主要关注 X，Y 较少受到关注。"
+    },
+    {
+     "t": "It remains unclear whether X.",
+     "ex": "It remains unclear whether these trends will continue under further warming.",
+     "zh": "X 是否成立目前还不清楚。"
+    },
+    {
+     "t": "Our understanding of X is limited by Y.",
+     "ex": "Our understanding of high-elevation hydrology is limited by sparse observations.",
+     "zh": "我们对 X 的认识受限于 Y。"
+    }
+   ]
+  },
+  {
+   "id": "aim",
+   "title": "说明研究目的",
+   "en": "Stating the aim",
+   "patterns": [
+    {
+     "t": "Here, we investigate X.",
+     "ex": "Here, we investigate how permafrost thaw alters baseflow.",
+     "zh": "本文研究 X。"
+    },
+    {
+     "t": "This study aims to X.",
+     "ex": "This study aims to quantify the contribution of glacier melt to river runoff.",
+     "zh": "本研究旨在 X。"
+    },
+    {
+     "t": "To address this gap, we X.",
+     "ex": "To address this gap, we combine station records with a differentiable model.",
+     "zh": "为填补这一空白，我们 X。"
+    },
+    {
+     "t": "Specifically, we ask two questions: X, and Y.",
+     "ex": "Specifically, we ask two questions: how much has runoff changed, and what has driven the change.",
+     "zh": "具体来说，我们回答两个问题：X，以及 Y。"
+    },
+    {
+     "t": "We hypothesize that X.",
+     "ex": "We hypothesize that thawing permafrost increases winter baseflow.",
+     "zh": "我们假设 X。"
+    },
+    {
+     "t": "The main objective of this work is to X.",
+     "ex": "The main objective of this work is to improve runoff projections in cold regions.",
+     "zh": "这项工作的主要目标是 X。"
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "title": "描述方法和数据",
+   "en": "Describing methods and data",
+   "patterns": [
+    {
+     "t": "X was derived from Y.",
+     "ex": "Daily precipitation was derived from a gauge-corrected satellite product.",
+     "zh": "X 来自 Y。"
+    },
+    {
+     "t": "We used X to estimate Y.",
+     "ex": "We used a degree-day model to estimate snowmelt.",
+     "zh": "我们用 X 估算 Y。"
+    },
+    {
+     "t": "X was calibrated against Y.",
+     "ex": "The model was calibrated against observed discharge at five gauges.",
+     "zh": "X 用 Y 来率定。"
+    },
+    {
+     "t": "Following Z, we X.",
+     "ex": "Following previous studies, we define drought as runoff below the 20th percentile.",
+     "zh": "参照 Z 的做法，我们 X。"
+    },
+    {
+     "t": "X was evaluated using Y.",
+     "ex": "Model performance was evaluated using the Kling-Gupta efficiency.",
+     "zh": "用 Y 评估 X。"
+    },
+    {
+     "t": "To account for X, we Y.",
+     "ex": "To account for elevation effects, we applied a temperature lapse rate.",
+     "zh": "为了考虑 X，我们 Y。"
+    }
+   ]
+  },
+  {
+   "id": "result",
+   "title": "描述结果和趋势",
+   "en": "Reporting results and trends",
+   "patterns": [
+    {
+     "t": "X increased significantly, at a rate of N per decade.",
+     "ex": "Annual runoff increased significantly, at a rate of 3.2 mm per decade.",
+     "zh": "X 显著增加，速率为每十年 N。"
+    },
+    {
+     "t": "X accounts for N% of Y.",
+     "ex": "Glacier melt accounts for about 15% of summer runoff.",
+     "zh": "X 占 Y 的 N%。"
+    },
+    {
+     "t": "X shows a pronounced seasonal cycle.",
+     "ex": "Ground temperature shows a pronounced seasonal cycle.",
+     "zh": "X 有明显的季节变化。"
+    },
+    {
+     "t": "A marked decline in X was observed after Y.",
+     "ex": "A marked decline in snow cover was observed after 2000.",
+     "zh": "Y 之后 X 明显下降。"
+    },
+    {
+     "t": "X is strongly correlated with Y (r = N).",
+     "ex": "Baseflow is strongly correlated with active-layer thickness (r = 0.72).",
+     "zh": "X 与 Y 强相关（r = N）。"
+    },
+    {
+     "t": "No significant trend was found in X.",
+     "ex": "No significant trend was found in winter precipitation.",
+     "zh": "X 没有显著趋势。"
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "title": "比较和对照",
+   "en": "Comparing and contrasting",
+   "patterns": [
+    {
+     "t": "X is consistent with Y.",
+     "ex": "Our estimates are consistent with earlier field measurements.",
+     "zh": "X 与 Y 一致。"
+    },
+    {
+     "t": "In contrast to X, Y.",
+     "ex": "In contrast to the western basins, the eastern basins became wetter.",
+     "zh": "与 X 相反，Y。"
+    },
+    {
+     "t": "X is comparable to Y.",
+     "ex": "The simulated peak flow is comparable to the observed one.",
+     "zh": "X 与 Y 相当。"
+    },
+    {
+     "t": "X is roughly twice as large as Y.",
+     "ex": "The warming rate on the plateau is roughly twice as large as the global average.",
+     "zh": "X 大约是 Y 的两倍。"
+    },
+    {
+     "t": "Compared with X, Y shows Z.",
+     "ex": "Compared with the reanalysis, the satellite product shows smaller biases.",
+     "zh": "与 X 相比，Y 表现出 Z。"
+    },
+    {
+     "t": "X differs from Y in that Z.",
+     "ex": "This study differs from earlier work in that it resolves daily dynamics.",
+     "zh": "X 和 Y 的不同在于 Z。"
+    }
+   ]
+  },
+  {
+   "id": "cause",
+   "title": "解释原因",
+   "en": "Explaining causes",
+   "patterns": [
+    {
+     "t": "This can be attributed to X.",
+     "ex": "This increase can be attributed to enhanced glacier melt.",
+     "zh": "这可以归因于 X。"
+    },
+    {
+     "t": "X is largely driven by Y.",
+     "ex": "Interannual variability is largely driven by summer precipitation.",
+     "zh": "X 主要由 Y 驱动。"
+    },
+    {
+     "t": "One possible explanation is that X.",
+     "ex": "One possible explanation is that thawing permafrost increases subsurface storage.",
+     "zh": "一种可能的解释是 X。"
+    },
+    {
+     "t": "X may result from Y.",
+     "ex": "The bias may result from the undercatch of snowfall by rain gauges.",
+     "zh": "X 可能是 Y 造成的。"
+    },
+    {
+     "t": "This suggests that X.",
+     "ex": "This suggests that groundwater buffers the effect of drought.",
+     "zh": "这说明 X。"
+    },
+    {
+     "t": "X, which in turn Y.",
+     "ex": "Warming reduces snow cover, which in turn lowers surface albedo.",
+     "zh": "X，进而 Y。"
+    }
+   ]
+  },
+  {
+   "id": "limit",
+   "title": "局限与展望",
+   "en": "Limitations and outlook",
+   "patterns": [
+    {
+     "t": "One limitation of this study is X.",
+     "ex": "One limitation of this study is the short observation record.",
+     "zh": "本研究的一个局限是 X。"
+    },
+    {
+     "t": "These results should be interpreted with caution because X.",
+     "ex": "These results should be interpreted with caution because few stations exist above 5000 m.",
+     "zh": "由于 X，这些结果需要谨慎解读。"
+    },
+    {
+     "t": "Future work should X.",
+     "ex": "Future work should test the model in other cold regions.",
+     "zh": "今后的工作应 X。"
+    },
+    {
+     "t": "Further research is needed to X.",
+     "ex": "Further research is needed to separate the effects of irrigation and climate.",
+     "zh": "需要进一步研究来 X。"
+    },
+    {
+     "t": "Our findings have implications for X.",
+     "ex": "Our findings have implications for water management in downstream countries.",
+     "zh": "我们的发现对 X 有启示。"
+    },
+    {
+     "t": "Despite these limitations, X.",
+     "ex": "Despite these limitations, the main conclusions are robust.",
+     "zh": "尽管有这些局限，X。"
+    }
+   ]
+  },
+  {
+   "id": "talk",
+   "title": "做报告时",
+   "en": "Giving a talk",
+   "patterns": [
+    {
+     "t": "Today I'd like to talk about X.",
+     "ex": "Today I'd like to talk about how frozen ground controls river flow.",
+     "zh": "今天我想讲 X。"
+    },
+    {
+     "t": "Let me walk you through X.",
+     "ex": "Let me walk you through the main steps of the model.",
+     "zh": "我带大家过一遍 X。"
+    },
+    {
+     "t": "As you can see on this slide, X.",
+     "ex": "As you can see on this slide, runoff now peaks two weeks earlier.",
+     "zh": "大家在这张图上可以看到 X。"
+    },
+    {
+     "t": "The key takeaway here is that X.",
+     "ex": "The key takeaway here is that groundwater matters more than we thought.",
+     "zh": "这里最重要的一点是 X。"
+    },
+    {
+     "t": "Moving on to X.",
+     "ex": "Moving on to the results.",
+     "zh": "接下来讲 X。"
+    },
+    {
+     "t": "To sum up, X.",
+     "ex": "To sum up, warming is changing both the amount and the timing of runoff.",
+     "zh": "总结一下，X。"
+    }
+   ]
+  },
+  {
+   "id": "qa",
+   "title": "回答提问",
+   "en": "Answering questions",
+   "patterns": [
+    {
+     "t": "That's a great question. X.",
+     "ex": "That's a great question. We actually tested that in the supplement.",
+     "zh": "好问题。X。"
+    },
+    {
+     "t": "If I understand your question correctly, you're asking X.",
+     "ex": "If I understand your question correctly, you're asking whether the trend is significant.",
+     "zh": "如果我理解得没错，您问的是 X。"
+    },
+    {
+     "t": "I don't have the exact numbers at hand, but X.",
+     "ex": "I don't have the exact numbers at hand, but the difference was small.",
+     "zh": "具体数字我手头没有，不过 X。"
+    },
+    {
+     "t": "That's beyond the scope of this study, but X.",
+     "ex": "That's beyond the scope of this study, but it's a good direction for future work.",
+     "zh": "这超出了本研究的范围，不过 X。"
+    },
+    {
+     "t": "We haven't looked into X yet, but Y.",
+     "ex": "We haven't looked into that yet, but I'd be happy to discuss it after the session.",
+     "zh": "我们还没研究 X，不过 Y。"
+    },
+    {
+     "t": "Sorry, could you repeat the question? X.",
+     "ex": "Sorry, could you repeat the question? I didn't catch the last part.",
+     "zh": "不好意思，能再说一遍问题吗？X。"
+    }
+   ]
+  }
+ ]
+}

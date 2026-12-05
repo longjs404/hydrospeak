@@ -6,6 +6,8 @@ import '../../core/content.dart';
 import '../common.dart';
 import 'diary_page.dart';
 import 'interview_bank_page.dart';
+import 'mistakes_page.dart';
+import 'phrasebank_page.dart';
 import 'place_dialog.dart';
 import 'practice_page.dart';
 import 'pron_page.dart';
@@ -41,6 +43,8 @@ class SpeakPage extends StatelessWidget {
           (Icons.slideshow_outlined, '汇报排练', '导入幻灯片，计时、语速、提问', () => const RehearsalPage()),
           (Icons.edit_calendar_outlined, '口语日记', '每天说一两分钟，改成地道说法', () => const DiaryPage()),
           (Icons.graphic_eq, '发音诊断', '找出最常错的音，针对练', () => const PronDiagnosisPage()),
+          (Icons.rule, '错误档案', '反复犯的错，针对练到说对', () => const MistakesPage()),
+          (Icons.format_quote, '学术句型', '按功能学句型，用它说自己的研究', () => const PhrasebankPage()),
         ]),
         SectionTitle('情景对话',
             trailing: TextButton.icon(
