@@ -47,6 +47,8 @@ void main() {
       'zh': <String>[],
     });
     await phone(tester, app, const ListeningPage());
+    await tester.ensureVisible(find.textContaining('A very long recording'));
+    await tester.pumpAndSettle();
     await tester.tap(find.textContaining('A very long recording'));
     await tester.pumpAndSettle();
     expect(find.text('第 1 / 1 句'), findsOneWidget);
