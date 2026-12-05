@@ -17,6 +17,7 @@ from .library import Library, LibraryError
 from .netinfo import addresses
 from .syncstore import SyncError, SyncStore
 from .terms import TermJob
+from .corpus import CorpusIndex
 from .user_annots import COLL as ANNOT_COLL, AnnotApplier, PdfVersions, clean_copy, version_of
 
 
@@ -31,8 +32,16 @@ def create_app(cfg: dict, home: Path) -> FastAPI:
                            pdf_versions)
     app.state.store, app.state.library, app.state.terms, app.state.cfg = store, library, terms, cfg
     app.state.applier = applier
+
+    def known_words() -> set:
+        return {k for k, (_, d) in store.docs("known").items() if isinstance(d, dict) and d.get("known")}
+
+    corpus = CorpusIndex(library, Path(home), version_of=pdf_versions.effective, known=known_words)
+    app.state.corpus = corpus
     if cfg.get("server", {}).get("background", True):
         applier.schedule(5.0)                      # 启动后把上次没写进去的标注补写
+        if cfg.get("corpus", {}).get("auto", True):
+            corpus.schedule(30.0)                  # 启动半分钟后检查新文献、更新检索表，之后每 6 小时一次
 
     def auth(authorization: str | None = Header(default=None), token: str | None = Query(default=None)) -> None:
         given = ""
@@ -284,5 +293,27 @@ def create_app(cfg: dict, home: Path) -> FastAPI:
     @app.get("/api/terms", dependencies=[Depends(auth)])
     def terms_get():
         return {"status": terms.status(), "result": terms.result()}
+
+    # ---------- 全库检索表：高频词汇表、论文原句 ----------
+    @app.get("/api/corpus/status", dependencies=[Depends(auth)])
+    def corpus_status():
+        return corpus.status()
+
+    @app.post("/api/corpus/build", dependencies=[Depends(auth)])
+    def corpus_build(full: int = 0):
+        """更新检索表（只处理新增、改动的文献）；full=1 从头重建。"""
+        return corpus.start(full=bool(full))
+
+    @app.get("/api/corpus/vocab", dependencies=[Depends(auth)])
+    def corpus_vocab(kind: str = "", sort: str = "df", q: str = "", offset: int = 0, limit: int = 50,
+                     hide_known: int = 0, level: str = ""):
+        """kind：academic 学术通用词、term 专业术语、phrase 搭配；sort：df 文献数、freq 次数、alpha、key 特色、rare 难度。"""
+        return corpus.vocab(kind=kind, sort=sort, q=q, offset=max(0, offset), limit=max(1, min(limit, 50000)),
+                            hide_known=bool(hide_known), level=level)
+
+    @app.get("/api/corpus/sentences", dependencies=[Depends(auth)])
+    def corpus_sentences(q: str, offset: int = 0, limit: int = 30):
+        """一个词或搭配在论文里的原句（任何词都能查，不限于词表）。"""
+        return corpus.sentences(q, offset=max(0, offset), limit=max(1, min(limit, 200)))
 
     return app

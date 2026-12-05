@@ -305,6 +305,30 @@ Return JSON with keys:
 "why": one or two short Chinese sentences: what was good, what was fixed.'''),
       ];
 
+  /// 用一个词或搭配造句：判断用得对不对、改自然，再给两个例句。
+  static List<ChatMsg> wordUse({required String word, required String meaning, required String example, required String attempt}) => [
+        const ChatMsg.system('You are an academic English coach. $learner Always answer with a single JSON object.'),
+        ChatMsg.user('''Target word or phrase: "$word"${meaning.isEmpty ? '' : ' (Chinese meaning: $meaning)'}
+${example.isEmpty ? '' : 'Example from a paper: "$example"\n'}The learner wrote or said a sentence using it (may come from speech recognition; ignore obvious recognition slips):
+<<<$attempt>>>
+Return JSON with keys:
+"ok": true if the target is used correctly (meaning, grammar pattern, collocation) and the sentence is understandable,
+"better": the learner's sentence corrected and made natural, still using the target,
+"zh": Chinese translation of "better",
+"why": one or two short Chinese sentences: what was good, what was fixed; mention the usual collocation or grammar pattern of the target,
+"more": a list of two more short natural example sentences using the target (one academic, one from everyday work or life if the word allows).'''),
+      ];
+
+  /// 生活场景：用这些词再编一段对话（另一个情况、另一种说法）。
+  static List<ChatMsg> lifeDialogue({required String scene, required List<String> words, String place = ''}) => [
+        const ChatMsg.system('You write short, natural everyday English dialogues for a Chinese postdoc who has just moved abroad. '
+            'Always answer with a single JSON object.'),
+        ChatMsg.user('''Scene: $scene${place.isEmpty ? '' : ' (in $place)'}
+Write a new dialogue of 8 to 12 short lines between "You" (the postdoc) and the other person. Make it a slightly different situation from the obvious one (a small problem, a follow-up question or a misunderstanding), so the learner hears more ways to say things.
+Use as many of these words or phrases naturally as you can: ${words.join(', ')}.
+Return JSON: {"title": a short Chinese title for the situation, "lines": [{"who": speaker name, "en": the line, "zh": Chinese translation}], "used": the target words you used}'''),
+      ];
+
   /// 从一篇论文里挑值得学的句型。
   static List<ChatMsg> paperPatterns({required String title, required String content, int n = 8}) => [
         const ChatMsg.system('You are an academic English coach who collects reusable sentence patterns from papers. $learner '

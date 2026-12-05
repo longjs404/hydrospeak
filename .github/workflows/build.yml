@@ -149,6 +149,9 @@ jobs:
               $img = Invoke-WebRequest -Headers $h "http://127.0.0.1:8790/api/decks/$($deck.id)/pages/1.jpg"
               if ($img.RawContentLength -lt 1000) { $err = '幻灯片转图失败' }
               Write-Host "Hub $($r.version)：runoff = $($d.entry.zh)；幻灯片 $($deck.pages.Count) 页，第 1 页图片 $($img.RawContentLength) 字节"
+              $cs = Invoke-RestMethod -Headers $h "http://127.0.0.1:8790/api/corpus/status"
+              Write-Host "检索表：FTS5 = $($cs.fts)，状态 $($cs.state)"
+              if (-not $cs.fts) { Write-Warning '打包的 SQLite 没有 FTS5：查原句会退回逐句扫描（慢一些）' }
             } catch { $err = "$_" }
           }
           Stop-Process -Id $p.Id -Force

@@ -39,6 +39,14 @@ Future<PdfAnnotatorPageState> openViewer(WidgetTester tester, AppState app, {Siz
   return tester.state<PdfAnnotatorPageState>(find.byType(PdfAnnotatorPage));
 }
 
+/// 等到 [ok] 成立（PDFium 在后台算，慢的机器上要多等一会儿），最多约 10 秒。
+Future<void> waitUntil(WidgetTester tester, bool Function() ok) async {
+  for (var i = 0; i < 100 && !ok(); i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}
+
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 5; i++) {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
@@ -57,10 +65,10 @@ void main() {
 
     // 全选后高亮：一行一个矩形，原文和所在句子都记下
     await tester.runAsync(() => s.viewerController.textSelectionDelegate.selectAllText());
-    await settle(tester);
+    await waitUntil(tester, () => find.byTooltip('下划线').evaluate().isNotEmpty);
     expect(find.byTooltip('下划线'), findsOneWidget, reason: '选中文字后出现标注工具条');
     await tester.runAsync(() => s.annotateSelection('highlight', withColor: annotColors[1]));
-    await settle(tester);
+    await waitUntil(tester, () => find.byTooltip('下划线').evaluate().isEmpty);
     var list = annotsOf(app);
     expect(list.length, 1);
     expect(list.single.type, 'highlight');
@@ -72,7 +80,8 @@ void main() {
     // 点在高亮上：弹出编辑；换成红色下划线
     final p = s.globalOf(1, list.single.rects.first.center)!;
     await tester.tapAt(p);
-    await settle(tester);
+    await waitUntil(tester, () => find.text('第 1 页 · 高亮').evaluate().isNotEmpty);
+    await settle(tester); // 等底部面板动画走完再点
     expect(find.text('第 1 页 · 高亮'), findsOneWidget);
     await tester.tap(find.widgetWithText(ChoiceChip, '下划线'));
     await settle(tester);
@@ -142,6 +151,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.sticky_note_2_outlined).first);
     await settle(tester);
     await tester.tapAt(s.globalOf(1, const Offset(0.7, 0.2))!);
+    await waitUntil(tester, () => find.byType(TextField).evaluate().isNotEmpty);
     await settle(tester);
     await tester.enterText(find.byType(TextField), 'Check the winter baseflow numbers');
     await tester.tap(find.text('保存'));

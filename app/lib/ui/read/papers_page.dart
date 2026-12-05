@@ -7,6 +7,7 @@ import '../common.dart';
 import '../listen/listening_page.dart';
 import '../shell.dart';
 import 'reader_page.dart';
+import 'vocab_list_page.dart';
 
 /// 论文标识：有 DOI 用 DOI，否则用 EndNote 记录号（三台设备共用同一个库，所以一致）。
 String paperKeyOf(Map<String, dynamic> p) =>
@@ -72,6 +73,11 @@ class _PapersPageState extends State<PapersPage> {
     final suggestion = shown.where((p) => p['has_pdf'] == true && !progress.containsKey(paperKeyOf(p))).firstOrNull;
     return Scaffold(
       appBar: AppBar(title: const Text('精读论文'), actions: [
+        IconButton(
+          tooltip: '高频词汇（配论文原句）',
+          icon: const Icon(Icons.local_library_outlined),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const VocabListPage())),
+        ),
         IconButton(
           tooltip: '听力：论文播客、精听训练',
           icon: const Icon(Icons.headphones),

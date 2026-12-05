@@ -308,6 +308,23 @@ class HubClient {
   /// 应用标注写进这篇 PDF 的进度：{pending: 还没写进去的条数, error: 写不进去的原因}。
   Future<Map<String, dynamic>> paperAnnotStatus(int id) => _send('GET', '/api/papers/$id/annots');
 
+  // ---------- 全库检索表：高频词汇、论文原句 ----------
+
+  /// 检索表进度：{state, done, total, eta, n_docs, n_sents, n_words, updated_at}。
+  Future<Map<String, dynamic>> corpusStatus() => _send('GET', '/api/corpus/status');
+
+  /// 更新检索表（只处理新增和改动的文献）；[full] 从头重建。
+  Future<Map<String, dynamic>> corpusBuild({bool full = false}) =>
+      _send('POST', '/api/corpus/build', query: {if (full) 'full': '1'});
+
+  /// 整个高频词表（几千条，应用里筛选、排序）。
+  Future<Map<String, dynamic>> corpusVocab({int limit = 50000}) =>
+      _send('GET', '/api/corpus/vocab', query: {'limit': '$limit'}, wait: const Duration(seconds: 90));
+
+  /// 一个词或搭配在论文里的原句（好的在前，同一篇不扎堆），带命中位置。
+  Future<Map<String, dynamic>> corpusSentences(String q, {int offset = 0, int limit = 30}) =>
+      _send('GET', '/api/corpus/sentences', query: {'q': q, 'offset': '$offset', 'limit': '$limit'}, wait: const Duration(seconds: 60));
+
   /// 让 Hub 马上把同步过去的标注写进 PDF。
   Future<Map<String, dynamic>> applyAnnots() => _send('POST', '/api/annots/apply', wait: const Duration(seconds: 120));
 

@@ -93,6 +93,11 @@ class Study {
     return id;
   }
 
+  /// 已经在复习里的英文内容（小写）：列表里标出“已加入”。
+  Set<String> cardBacks() => {
+        for (final r in db.select('SELECT lower(back) AS b FROM cards WHERE deleted = 0')) r['b'] as String,
+      };
+
   void editCard(String id, Map<String, String> fields) => log.append(Ev.cardEdit, {'card_id': id, ...fields});
 
   void deleteCard(String id) => log.append(Ev.cardDelete, {'card_id': id});

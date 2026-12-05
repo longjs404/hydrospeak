@@ -10,6 +10,7 @@ import 'notebook_page.dart';
 import 'terms_page.dart';
 import 'speak/practice_page.dart';
 import 'today_page.dart';
+import 'read/vocab_list_page.dart';
 
 const kindNames = {'sentence': '原文句子', 'phrase': '搭配与常用句', 'term': '术语', 'word': '词汇', 'correction': '纠错'};
 
@@ -60,6 +61,15 @@ class _ReviewPageState extends State<ReviewPage> {
         const SizedBox(height: 4),
         NotebookLinks(
           onTerms: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TermsPage())),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.local_library_outlined),
+            title: const Text('高频词汇'),
+            subtitle: const Text('你的论文里最常用的学术词、术语和搭配，每个词配论文原句；还有生活场景词汇'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const VocabListPage())),
+          ),
         ),
         const SizedBox(height: 8),
         TextField(

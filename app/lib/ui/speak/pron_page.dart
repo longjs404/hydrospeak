@@ -13,8 +13,13 @@ import 'practice_page.dart';
 final _assetCache = <String, Map<String, dynamic>>{};
 
 /// 读取 assets/content 下的 JSON（缓存）。
-Future<Map<String, dynamic>> loadContentJson(String name) async =>
-    _assetCache[name] ??= asMap(jsonDecode(await rootBundle.loadString('assets/content/$name.json')));
+/// 读应用自带的内容文件。不用 loadString：超过 50 KB 时它会另开 isolate 解码，大文件反而慢，测试里也等不到。
+Future<Map<String, dynamic>> loadContentJson(String name) async {
+  final hit = _assetCache[name];
+  if (hit != null) return hit;
+  final data = await rootBundle.load('assets/content/$name.json');
+  return _assetCache[name] = asMap(jsonDecode(utf8.decode(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes))));
+}
 
 /// Azure 的音标写法和词典里的统一：ɹ → r、ɡ → g。
 String normPhoneme(String p) => p.replaceAll('ɹ', 'r').replaceAll('ɡ', 'g').replaceAll('ː', '');

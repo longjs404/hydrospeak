@@ -1,0 +1,4631 @@
+{
+ "version": 1,
+ "scenes": [
+  {
+   "id": "housing",
+   "title": "租房、看房",
+   "en": "Renting a flat",
+   "icon": "home",
+   "roleplay": "housing",
+   "dialogue": [
+    {
+     "who": "Agent",
+     "en": "Hi, you must be here for the viewing. Come on in.",
+     "zh": "你好，你是来看房的吧？请进。"
+    },
+    {
+     "who": "You",
+     "en": "Thanks. Is the rent inclusive of utilities, or are they paid separately?",
+     "zh": "谢谢。房租包水电煤气吗，还是另外付？"
+    },
+    {
+     "who": "Agent",
+     "en": "Utilities are separate. They usually come to about a hundred euros a month.",
+     "zh": "水电煤气另付，一般每月一百欧左右。"
+    },
+    {
+     "who": "You",
+     "en": "I see. And how much is the deposit?",
+     "zh": "明白了。押金多少？"
+    },
+    {
+     "who": "Agent",
+     "en": "One month's rent. You get it back when you move out, as long as there's no damage.",
+     "zh": "一个月房租。退租时只要没有损坏就退还。"
+    },
+    {
+     "who": "You",
+     "en": "Is the flat furnished?",
+     "zh": "房子带家具吗？"
+    },
+    {
+     "who": "Agent",
+     "en": "Partly. There's a bed, a sofa and a washing machine.",
+     "zh": "部分带：有床、沙发和洗衣机。"
+    },
+    {
+     "who": "You",
+     "en": "What's the minimum length of the lease?",
+     "zh": "最短租期多久？"
+    },
+    {
+     "who": "Agent",
+     "en": "Twelve months, with a two-month notice period.",
+     "zh": "十二个月，退租要提前两个月通知。"
+    },
+    {
+     "who": "You",
+     "en": "Great. Could you send me the contract so I can read it before I sign?",
+     "zh": "好的。能把合同发给我吗？我签之前先看一下。"
+    }
+   ],
+   "words": [
+    {
+     "w": "rent",
+     "zh": "租金；租",
+     "ex": [
+      {
+       "en": "The rent is due on the first of every month.",
+       "zh": "房租每月一号交。"
+      },
+      {
+       "en": "We pay the rent by bank transfer.",
+       "zh": "我们用银行转账付房租。"
+      },
+      {
+       "en": "I'd like to rent a one-bedroom flat near the university.",
+       "zh": "我想在大学附近租个一居室。"
+      }
+     ]
+    },
+    {
+     "w": "deposit",
+     "zh": "押金",
+     "ex": [
+      {
+       "en": "The deposit is one month's rent.",
+       "zh": "押金是一个月的房租。"
+      },
+      {
+       "en": "When will I get my deposit back?",
+       "zh": "押金什么时候退给我？"
+      }
+     ]
+    },
+    {
+     "w": "utilities",
+     "zh": "水电煤气等费用",
+     "ex": [
+      {
+       "en": "Are utilities included in the rent?",
+       "zh": "房租包水电煤气吗？"
+      },
+      {
+       "en": "Utilities come to about a hundred euros a month in winter.",
+       "zh": "冬天水电煤气每月大约一百欧。"
+      }
+     ]
+    },
+    {
+     "w": "furnished",
+     "zh": "带家具的",
+     "ex": [
+      {
+       "en": "I'm looking for a furnished flat for the first year.",
+       "zh": "第一年我想租带家具的房子。"
+      },
+      {
+       "en": "Is the room furnished or unfurnished?",
+       "zh": "房间带家具还是不带？"
+      }
+     ]
+    },
+    {
+     "w": "lease",
+     "zh": "租约",
+     "ex": [
+      {
+       "en": "The lease runs for twelve months.",
+       "zh": "租约为期十二个月。"
+      },
+      {
+       "en": "Can I extend the lease if my contract is renewed?",
+       "zh": "如果我的工作合同续签了，租约能延长吗？"
+      }
+     ]
+    },
+    {
+     "w": "tenant",
+     "zh": "房客，租户",
+     "ex": [
+      {
+       "en": "Tenants are responsible for minor repairs.",
+       "zh": "小修理由房客负责。"
+      },
+      {
+       "en": "The previous tenant left some furniture behind.",
+       "zh": "上一个房客留下了一些家具。"
+      }
+     ]
+    },
+    {
+     "w": "landlord",
+     "zh": "房东",
+     "ex": [
+      {
+       "en": "I'll ask the landlord whether pets are allowed.",
+       "zh": "我问问房东能不能养宠物。"
+      },
+      {
+       "en": "Our landlord fixed the heating within a day.",
+       "zh": "我们房东一天之内就把暖气修好了。"
+      }
+     ]
+    },
+    {
+     "w": "notice period",
+     "zh": "提前通知期",
+     "ex": [
+      {
+       "en": "The notice period is two months.",
+       "zh": "退租要提前两个月通知。"
+      },
+      {
+       "en": "If I find a new job abroad, do I still have to give the full notice period?",
+       "zh": "如果我在国外找到新工作，还要按完整的通知期提前说吗？"
+      }
+     ]
+    },
+    {
+     "w": "viewing",
+     "zh": "看房",
+     "ex": [
+      {
+       "en": "Could we arrange a viewing on Thursday after six?",
+       "zh": "能约周四六点以后看房吗？"
+      },
+      {
+       "en": "There were five other people at the viewing.",
+       "zh": "看房的时候还有另外五个人。"
+      }
+     ]
+    },
+    {
+     "w": "move in",
+     "zh": "搬进来",
+     "ex": [
+      {
+       "en": "When can I move in?",
+       "zh": "我什么时候能搬进来？"
+      },
+      {
+       "en": "We'd like to move in at the beginning of March.",
+       "zh": "我们想三月初搬进去。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bank",
+   "title": "银行开户",
+   "en": "Opening a bank account",
+   "icon": "account_balance",
+   "roleplay": "bank",
+   "dialogue": [
+    {
+     "who": "Clerk",
+     "en": "Good morning. How can I help you?",
+     "zh": "早上好，有什么可以帮您？"
+    },
+    {
+     "who": "You",
+     "en": "I'd like to open a current account. I've just started a job at the university.",
+     "zh": "我想开个活期账户。我刚在大学入职。"
+    },
+    {
+     "who": "Clerk",
+     "en": "Of course. Do you have your passport and proof of address with you?",
+     "zh": "好的。您带了护照和地址证明吗？"
+    },
+    {
+     "who": "You",
+     "en": "Yes, here's my passport and my rental contract.",
+     "zh": "带了，这是护照和租房合同。"
+    },
+    {
+     "who": "Clerk",
+     "en": "Thank you. Your debit card will arrive by post in about a week, and the PIN will come separately.",
+     "zh": "谢谢。借记卡大约一周后寄到，密码另外寄。"
+    },
+    {
+     "who": "You",
+     "en": "Is there a monthly fee for the account?",
+     "zh": "这个账户有月费吗？"
+    },
+    {
+     "who": "Clerk",
+     "en": "It's two euros a month, which includes online banking and the app.",
+     "zh": "每月两欧，包括网银和手机银行。"
+    },
+    {
+     "who": "You",
+     "en": "My salary will be paid into this account. Can I also make international transfers?",
+     "zh": "我的工资会打到这个账户。也能做国际汇款吗？"
+    },
+    {
+     "who": "Clerk",
+     "en": "Yes, in the app. You'll need your IBAN, which is in your welcome letter.",
+     "zh": "可以，在App里操作。要用到IBAN账号，在开户欢迎信里。"
+    },
+    {
+     "who": "You",
+     "en": "Perfect. Thank you for your help.",
+     "zh": "好的，谢谢您。"
+    }
+   ],
+   "words": [
+    {
+     "w": "current account",
+     "zh": "活期账户（美式说 checking account）",
+     "ex": [
+      {
+       "en": "I'd like to open a current account.",
+       "zh": "我想开一个活期账户。"
+      },
+      {
+       "en": "My salary goes into my current account.",
+       "zh": "我的工资打进活期账户。"
+      }
+     ]
+    },
+    {
+     "w": "savings account",
+     "zh": "储蓄账户",
+     "ex": [
+      {
+       "en": "The savings account pays a little interest.",
+       "zh": "储蓄账户有一点利息。"
+      },
+      {
+       "en": "I move some money into my savings account every month.",
+       "zh": "我每月往储蓄账户里转一些钱。"
+      }
+     ]
+    },
+    {
+     "w": "debit card",
+     "zh": "借记卡",
+     "ex": [
+      {
+       "en": "You can pay with your debit card almost everywhere.",
+       "zh": "几乎到处都能用借记卡付款。"
+      },
+      {
+       "en": "My debit card hasn't arrived yet.",
+       "zh": "我的借记卡还没寄到。"
+      }
+     ]
+    },
+    {
+     "w": "proof of address",
+     "zh": "地址证明",
+     "ex": [
+      {
+       "en": "A recent utility bill counts as proof of address.",
+       "zh": "最近的水电账单可以作为地址证明。"
+      },
+      {
+       "en": "I don't have proof of address yet because I've only just arrived.",
+       "zh": "我刚到，还没有地址证明。"
+      }
+     ]
+    },
+    {
+     "w": "transfer",
+     "zh": "转账",
+     "ex": [
+      {
+       "en": "I'll transfer the deposit to the landlord today.",
+       "zh": "我今天把押金转给房东。"
+      },
+      {
+       "en": "International transfers usually take one to three days.",
+       "zh": "国际汇款一般要一到三天。"
+      }
+     ]
+    },
+    {
+     "w": "statement",
+     "zh": "对账单",
+     "ex": [
+      {
+       "en": "You can download your monthly statement in the app.",
+       "zh": "月度对账单可以在App里下载。"
+      },
+      {
+       "en": "The visa office asked for three months of bank statements.",
+       "zh": "签证处要三个月的银行流水。"
+      }
+     ]
+    },
+    {
+     "w": "fee",
+     "zh": "费用",
+     "ex": [
+      {
+       "en": "Is there a fee for withdrawing cash abroad?",
+       "zh": "在国外取现要手续费吗？"
+      },
+      {
+       "en": "The account has no monthly fee for the first year.",
+       "zh": "这个账户第一年没有月费。"
+      }
+     ]
+    },
+    {
+     "w": "withdraw",
+     "zh": "取（钱）",
+     "ex": [
+      {
+       "en": "I need to withdraw some cash for the market.",
+       "zh": "我得取点现金去市场。"
+      },
+      {
+       "en": "How much can I withdraw per day?",
+       "zh": "每天最多能取多少？"
+      }
+     ]
+    },
+    {
+     "w": "PIN",
+     "zh": "（银行卡）密码",
+     "ex": [
+      {
+       "en": "Your PIN will be sent separately for security reasons.",
+       "zh": "为了安全，密码会另外寄给您。"
+      },
+      {
+       "en": "I entered the wrong PIN three times and now the card is blocked.",
+       "zh": "我输错了三次密码，卡被锁了。"
+      }
+     ]
+    },
+    {
+     "w": "block",
+     "zh": "冻结（卡）",
+     "ex": [
+      {
+       "en": "If you lose your card, block it in the app straight away.",
+       "zh": "卡丢了马上在App里冻结。"
+      },
+      {
+       "en": "The bank blocked my card because of a suspicious payment.",
+       "zh": "因为一笔可疑付款，银行把我的卡冻结了。"
+      },
+      {
+       "en": "Could you unblock my card, please?",
+       "zh": "能帮我把卡解冻吗？"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "title": "看医生",
+   "en": "Seeing a doctor",
+   "icon": "medical_services",
+   "roleplay": "doctor",
+   "dialogue": [
+    {
+     "who": "Receptionist",
+     "en": "Good afternoon. How can I help?",
+     "zh": "下午好，有什么可以帮您？"
+    },
+    {
+     "who": "You",
+     "en": "Hi, I'd like to make an appointment. I've had a sore throat and a fever for three days.",
+     "zh": "您好，我想预约。我喉咙痛、发烧已经三天了。"
+    },
+    {
+     "who": "Receptionist",
+     "en": "Are you registered with this practice?",
+     "zh": "您在我们诊所登记过吗？"
+    },
+    {
+     "who": "You",
+     "en": "Yes, I registered last month.",
+     "zh": "登记过，上个月登记的。"
+    },
+    {
+     "who": "Receptionist",
+     "en": "We have a slot at a quarter past four today. Is that OK?",
+     "zh": "今天四点一刻有个空位，可以吗？"
+    },
+    {
+     "who": "Doctor",
+     "en": "So, what seems to be the problem?",
+     "zh": "哪里不舒服？"
+    },
+    {
+     "who": "You",
+     "en": "My throat hurts when I swallow, and I've been feeling very tired.",
+     "zh": "吞咽的时候喉咙痛，而且一直很累。"
+    },
+    {
+     "who": "Doctor",
+     "en": "Are you allergic to any medication?",
+     "zh": "您对什么药过敏吗？"
+    },
+    {
+     "who": "You",
+     "en": "Yes, I'm allergic to penicillin.",
+     "zh": "对，我对青霉素过敏。"
+    },
+    {
+     "who": "Doctor",
+     "en": "Then I'll prescribe something else. If it doesn't get better within a week, come back and see me.",
+     "zh": "那我开别的药。如果一周内没好转，再来找我。"
+    }
+   ],
+   "words": [
+    {
+     "w": "appointment",
+     "zh": "预约",
+     "ex": [
+      {
+       "en": "I'd like to book an appointment for tomorrow morning.",
+       "zh": "我想预约明天上午。"
+      },
+      {
+       "en": "I need to cancel my appointment on Friday.",
+       "zh": "我得取消周五的预约。"
+      }
+     ]
+    },
+    {
+     "w": "symptom",
+     "zh": "症状",
+     "ex": [
+      {
+       "en": "What are your symptoms?",
+       "zh": "您有什么症状？"
+      },
+      {
+       "en": "The symptoms started on Monday evening.",
+       "zh": "症状是周一晚上开始的。"
+      }
+     ]
+    },
+    {
+     "w": "prescription",
+     "zh": "处方",
+     "ex": [
+      {
+       "en": "You'll need a prescription for these antibiotics.",
+       "zh": "这种抗生素要处方才能买。"
+      },
+      {
+       "en": "Can I get a repeat prescription for my allergy tablets?",
+       "zh": "我的抗过敏药能再开一次处方吗？"
+      }
+     ]
+    },
+    {
+     "w": "allergic",
+     "zh": "过敏的",
+     "ex": [
+      {
+       "en": "Are you allergic to anything?",
+       "zh": "您对什么东西过敏吗？"
+      },
+      {
+       "en": "I'm allergic to penicillin.",
+       "zh": "我对青霉素过敏。"
+      }
+     ]
+    },
+    {
+     "w": "sore throat",
+     "zh": "喉咙痛",
+     "ex": [
+      {
+       "en": "I've had a sore throat since the weekend.",
+       "zh": "从周末开始我就喉咙痛。"
+      },
+      {
+       "en": "Drink something warm; it helps a sore throat.",
+       "zh": "喝点热的，对喉咙痛有好处。"
+      }
+     ]
+    },
+    {
+     "w": "fever",
+     "zh": "发烧",
+     "ex": [
+      {
+       "en": "Have you taken your temperature? Do you have a fever?",
+       "zh": "量体温了吗？发烧吗？"
+      },
+      {
+       "en": "The fever went down overnight.",
+       "zh": "烧一夜就退了。"
+      }
+     ]
+    },
+    {
+     "w": "register",
+     "zh": "登记，注册",
+     "ex": [
+      {
+       "en": "You should register with a GP as soon as you arrive.",
+       "zh": "一到就应该在家庭医生那里登记。"
+      },
+      {
+       "en": "I registered at the health centre near my flat.",
+       "zh": "我在住处附近的医疗中心登记了。"
+      }
+     ]
+    },
+    {
+     "w": "health insurance",
+     "zh": "医疗保险",
+     "ex": [
+      {
+       "en": "Could I see your health insurance card, please?",
+       "zh": "请出示您的医保卡。"
+      },
+      {
+       "en": "Does my health insurance cover physiotherapy?",
+       "zh": "我的医疗保险包括理疗吗？"
+      }
+     ]
+    },
+    {
+     "w": "sick leave",
+     "zh": "病假",
+     "ex": [
+      {
+       "en": "I'll email my supervisor that I'm on sick leave today.",
+       "zh": "我发邮件告诉导师我今天请病假。"
+      },
+      {
+       "en": "Do I need a doctor's note for two days of sick leave?",
+       "zh": "请两天病假需要医生证明吗？"
+      }
+     ]
+    },
+    {
+     "w": "side effect",
+     "zh": "副作用",
+     "ex": [
+      {
+       "en": "Are there any side effects I should know about?",
+       "zh": "有什么副作用我需要知道吗？"
+      },
+      {
+       "en": "Drowsiness is a common side effect of this medicine.",
+       "zh": "犯困是这种药常见的副作用。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "title": "药店买药",
+   "en": "At the pharmacy",
+   "icon": "local_pharmacy",
+   "roleplay": "",
+   "dialogue": [
+    {
+     "who": "Pharmacist",
+     "en": "Hi there, what can I get you?",
+     "zh": "您好，需要什么？"
+    },
+    {
+     "who": "You",
+     "en": "I've got a prescription from my doctor.",
+     "zh": "我有医生开的处方。"
+    },
+    {
+     "who": "Pharmacist",
+     "en": "Thanks. It'll be ready in about ten minutes.",
+     "zh": "好的，大约十分钟后可以取。"
+    },
+    {
+     "who": "You",
+     "en": "Do you also have anything for a blocked nose? Something over the counter.",
+     "zh": "还有治鼻塞的药吗？不用处方的那种。"
+    },
+    {
+     "who": "Pharmacist",
+     "en": "This nasal spray works well. Just don't use it for more than seven days.",
+     "zh": "这个鼻喷剂效果不错，只是别连续用超过七天。"
+    },
+    {
+     "who": "You",
+     "en": "And how often should I take the tablets?",
+     "zh": "药片多久吃一次？"
+    },
+    {
+     "who": "Pharmacist",
+     "en": "Twice a day, after meals. Finish the whole course, even if you feel better.",
+     "zh": "一天两次，饭后吃。就算好转了也要把整个疗程吃完。"
+    },
+    {
+     "who": "You",
+     "en": "Can I drink alcohol while I'm taking them?",
+     "zh": "吃药期间能喝酒吗？"
+    },
+    {
+     "who": "Pharmacist",
+     "en": "Better not. Everything you need to know is in the leaflet.",
+     "zh": "最好别喝。需要注意的都在说明书里。"
+    }
+   ],
+   "words": [
+    {
+     "w": "pharmacy",
+     "zh": "药店",
+     "ex": [
+      {
+       "en": "Is there a pharmacy open on Sundays?",
+       "zh": "周日有开门的药店吗？"
+      },
+      {
+       "en": "The pharmacy next to the station is open late.",
+       "zh": "车站旁边的药店开到很晚。"
+      }
+     ]
+    },
+    {
+     "w": "over the counter",
+     "zh": "非处方（直接能买的）",
+     "ex": [
+      {
+       "en": "You can buy this painkiller over the counter.",
+       "zh": "这种止痛药不用处方就能买。"
+      },
+      {
+       "en": "Do you have an over-the-counter cough medicine?",
+       "zh": "有非处方的止咳药吗？"
+      }
+     ]
+    },
+    {
+     "w": "dose",
+     "zh": "剂量",
+     "ex": [
+      {
+       "en": "Don't take more than the recommended dose.",
+       "zh": "不要超过推荐剂量。"
+      },
+      {
+       "en": "The dose for adults is two tablets.",
+       "zh": "成人剂量是两片。"
+      }
+     ]
+    },
+    {
+     "w": "tablet",
+     "zh": "药片",
+     "ex": [
+      {
+       "en": "Take one tablet three times a day.",
+       "zh": "一天三次，每次一片。"
+      },
+      {
+       "en": "These tablets are easier to swallow.",
+       "zh": "这种药片好吞一些。"
+      }
+     ]
+    },
+    {
+     "w": "painkiller",
+     "zh": "止痛药",
+     "ex": [
+      {
+       "en": "I took a painkiller for my headache.",
+       "zh": "我头痛，吃了片止痛药。"
+      },
+      {
+       "en": "Which painkiller is safe to take with this medication?",
+       "zh": "哪种止痛药可以和这个药一起吃？"
+      }
+     ]
+    },
+    {
+     "w": "course",
+     "zh": "疗程",
+     "ex": [
+      {
+       "en": "Finish the whole course of antibiotics.",
+       "zh": "抗生素要吃完整个疗程。"
+      },
+      {
+       "en": "The course lasts five days.",
+       "zh": "疗程五天。"
+      }
+     ]
+    },
+    {
+     "w": "blocked nose",
+     "zh": "鼻塞",
+     "ex": [
+      {
+       "en": "I can't sleep because of my blocked nose.",
+       "zh": "我鼻塞睡不着。"
+      },
+      {
+       "en": "Steam can help with a blocked nose.",
+       "zh": "熏蒸汽对鼻塞有帮助。"
+      }
+     ]
+    },
+    {
+     "w": "leaflet",
+     "zh": "说明书；传单",
+     "ex": [
+      {
+       "en": "Read the leaflet before you take the medicine.",
+       "zh": "吃药前先看说明书。"
+      },
+      {
+       "en": "The leaflet says to take it with food.",
+       "zh": "说明书上说要随餐服用。"
+      }
+     ]
+    },
+    {
+     "w": "refill",
+     "zh": "再配（药）；续杯",
+     "ex": [
+      {
+       "en": "I need a refill of my prescription.",
+       "zh": "我需要按处方再配一次药。"
+      },
+      {
+       "en": "How many refills are left on this prescription?",
+       "zh": "这张处方还能配几次？"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "title": "办手机卡、宽带",
+   "en": "Phone and internet",
+   "icon": "smartphone",
+   "roleplay": "phone_plan",
+   "dialogue": [
+    {
+     "who": "Staff",
+     "en": "Hi, are you looking for a new phone plan?",
+     "zh": "您好，想办新的手机套餐吗？"
+    },
+    {
+     "who": "You",
+     "en": "Yes, I'd like a SIM-only plan with plenty of data.",
+     "zh": "是的，我只要卡，流量多一点的套餐。"
+    },
+    {
+     "who": "Staff",
+     "en": "This one has twenty gigabytes and unlimited calls for fifteen euros a month.",
+     "zh": "这个套餐每月十五欧，二十G流量，电话不限。"
+    },
+    {
+     "who": "You",
+     "en": "Is there a fixed contract, or can I cancel any time?",
+     "zh": "有固定合约期吗？还是随时可以取消？"
+    },
+    {
+     "who": "Staff",
+     "en": "It's a monthly contract, so you can cancel with one month's notice.",
+     "zh": "按月签，提前一个月通知就能取消。"
+    },
+    {
+     "who": "You",
+     "en": "Does it include roaming in other EU countries?",
+     "zh": "包括在其他欧盟国家的漫游吗？"
+    },
+    {
+     "who": "Staff",
+     "en": "Yes, roaming within the EU is included.",
+     "zh": "包括，欧盟内漫游不另收费。"
+    },
+    {
+     "who": "You",
+     "en": "I also need home internet. How long does installation take?",
+     "zh": "我还需要家里的宽带。安装要多久？"
+    },
+    {
+     "who": "Staff",
+     "en": "Usually about two weeks. A technician will come and set up the router.",
+     "zh": "一般两周左右，会有技术员上门装路由器。"
+    }
+   ],
+   "words": [
+    {
+     "w": "SIM-only",
+     "zh": "只办卡（不买手机）的",
+     "ex": [
+      {
+       "en": "A SIM-only plan is cheaper if you already have a phone.",
+       "zh": "已经有手机的话，只办卡的套餐更便宜。"
+      },
+      {
+       "en": "I switched to a SIM-only deal last year.",
+       "zh": "我去年换成了只办卡的套餐。"
+      }
+     ]
+    },
+    {
+     "w": "data",
+     "zh": "（手机）流量",
+     "ex": [
+      {
+       "en": "I've run out of data this month.",
+       "zh": "这个月流量用完了。"
+      },
+      {
+       "en": "How much data do I get with this plan?",
+       "zh": "这个套餐有多少流量？"
+      }
+     ]
+    },
+    {
+     "w": "unlimited",
+     "zh": "无限的",
+     "ex": [
+      {
+       "en": "Calls and texts are unlimited.",
+       "zh": "电话和短信不限量。"
+      },
+      {
+       "en": "Is there an unlimited data option?",
+       "zh": "有不限流量的选项吗？"
+      }
+     ]
+    },
+    {
+     "w": "roaming",
+     "zh": "漫游",
+     "ex": [
+      {
+       "en": "Is roaming included when I travel to conferences?",
+       "zh": "我出国开会时包括漫游吗？"
+      },
+      {
+       "en": "Turn off data roaming to avoid extra charges.",
+       "zh": "关掉数据漫游，免得多收费。"
+      }
+     ]
+    },
+    {
+     "w": "top up",
+     "zh": "充值",
+     "ex": [
+      {
+       "en": "I need to top up my prepaid card.",
+       "zh": "我的预付费卡要充值了。"
+      },
+      {
+       "en": "You can top up online or at the supermarket.",
+       "zh": "可以网上充，也可以在超市充。"
+      }
+     ]
+    },
+    {
+     "w": "coverage",
+     "zh": "信号覆盖",
+     "ex": [
+      {
+       "en": "The coverage in the mountains is poor.",
+       "zh": "山里信号不好。"
+      },
+      {
+       "en": "Check the coverage map before you sign up.",
+       "zh": "办之前先看看信号覆盖图。"
+      }
+     ]
+    },
+    {
+     "w": "router",
+     "zh": "路由器",
+     "ex": [
+      {
+       "en": "Have you tried restarting the router?",
+       "zh": "你试过重启路由器吗？"
+      },
+      {
+       "en": "The router is in the hallway, so the signal is weak in my bedroom.",
+       "zh": "路由器在走廊，卧室里信号弱。"
+      }
+     ]
+    },
+    {
+     "w": "installation",
+     "zh": "安装",
+     "ex": [
+      {
+       "en": "When is the installation appointment?",
+       "zh": "上门安装约在什么时候？"
+      },
+      {
+       "en": "Installation is free if you sign up this month.",
+       "zh": "这个月办理免费安装。"
+      }
+     ]
+    },
+    {
+     "w": "cancel",
+     "zh": "取消",
+     "ex": [
+      {
+       "en": "I'd like to cancel my contract.",
+       "zh": "我想取消合约。"
+      },
+      {
+       "en": "Can I cancel online, or do I need to call?",
+       "zh": "能在网上取消吗，还是得打电话？"
+      }
+     ]
+    },
+    {
+     "w": "bill",
+     "zh": "账单",
+     "ex": [
+      {
+       "en": "My phone bill was higher than usual this month.",
+       "zh": "这个月话费比平时高。"
+      },
+      {
+       "en": "The bill is paid automatically from my account.",
+       "zh": "账单从我的账户自动扣款。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "title": "坐火车、公交",
+   "en": "Trains and buses",
+   "icon": "train",
+   "roleplay": "public_transport",
+   "dialogue": [
+    {
+     "who": "You",
+     "en": "Excuse me, which platform does the train to the airport leave from?",
+     "zh": "请问去机场的火车在几号站台？"
+    },
+    {
+     "who": "Staff",
+     "en": "Platform seven. But there are delays this morning because of a signal failure.",
+     "zh": "七号站台。不过今早信号故障，车次有延误。"
+    },
+    {
+     "who": "You",
+     "en": "Oh no. Is there another way to get there?",
+     "zh": "糟糕，还有别的办法去吗？"
+    },
+    {
+     "who": "Staff",
+     "en": "You can take the bus from the stop outside, or change at Central Station.",
+     "zh": "可以在外面车站坐公交，或者到中央车站换乘。"
+    },
+    {
+     "who": "You",
+     "en": "Can I use my travel card on the bus?",
+     "zh": "公交上能用交通卡吗？"
+    },
+    {
+     "who": "Staff",
+     "en": "Yes. Just remember to check in and check out, or you'll be charged the maximum fare.",
+     "zh": "能。记得上下车都刷卡，不然按最高票价扣钱。"
+    },
+    {
+     "who": "You",
+     "en": "Thanks. And is a return ticket cheaper than two singles?",
+     "zh": "谢谢。往返票比两张单程便宜吗？"
+    },
+    {
+     "who": "Staff",
+     "en": "On this route, a little. Off-peak tickets are cheaper too.",
+     "zh": "这条线路便宜一点。非高峰时段的票也便宜。"
+    }
+   ],
+   "words": [
+    {
+     "w": "platform",
+     "zh": "站台",
+     "ex": [
+      {
+       "en": "The train leaves from platform four.",
+       "zh": "火车从四号站台发车。"
+      },
+      {
+       "en": "Is this the right platform for the airport train?",
+       "zh": "去机场的火车是这个站台吗？"
+      }
+     ]
+    },
+    {
+     "w": "delay",
+     "zh": "延误",
+     "ex": [
+      {
+       "en": "There's a twenty-minute delay on my line.",
+       "zh": "我坐的那条线延误了二十分钟。"
+      },
+      {
+       "en": "Sorry I'm late, my train was delayed.",
+       "zh": "抱歉来晚了，我的火车晚点了。"
+      }
+     ]
+    },
+    {
+     "w": "cancelled",
+     "zh": "取消的",
+     "ex": [
+      {
+       "en": "The 8:15 train has been cancelled.",
+       "zh": "八点一刻那班车取消了。"
+      },
+      {
+       "en": "If your train is cancelled, you can get a refund.",
+       "zh": "如果火车取消了，可以退票。"
+      }
+     ]
+    },
+    {
+     "w": "change",
+     "zh": "换乘",
+     "ex": [
+      {
+       "en": "You need to change at the central station.",
+       "zh": "你得在中央车站换乘。"
+      },
+      {
+       "en": "Do I have to change trains to get to the airport?",
+       "zh": "去机场要换车吗？"
+      }
+     ]
+    },
+    {
+     "w": "return ticket",
+     "zh": "往返票",
+     "ex": [
+      {
+       "en": "A return ticket, please, coming back on Sunday.",
+       "zh": "一张往返票，周日回来。"
+      },
+      {
+       "en": "A return ticket is valid for a month.",
+       "zh": "往返票一个月内有效。"
+      }
+     ]
+    },
+    {
+     "w": "off-peak",
+     "zh": "非高峰时段的",
+     "ex": [
+      {
+       "en": "Off-peak tickets are much cheaper.",
+       "zh": "非高峰时段的票便宜得多。"
+      },
+      {
+       "en": "I travel off-peak to avoid the crowds.",
+       "zh": "我错开高峰出行，避开人多。"
+      }
+     ]
+    },
+    {
+     "w": "fare",
+     "zh": "票价",
+     "ex": [
+      {
+       "en": "How much is the fare to the airport?",
+       "zh": "去机场的票价多少？"
+      },
+      {
+       "en": "Fares go up every January.",
+       "zh": "票价每年一月上调。"
+      }
+     ]
+    },
+    {
+     "w": "check out",
+     "zh": "（出站）刷卡",
+     "ex": [
+      {
+       "en": "Don't forget to check out when you get off the bus.",
+       "zh": "下公交别忘了刷卡。"
+      },
+      {
+       "en": "I forgot to check out, so I was charged the maximum fare.",
+       "zh": "我忘了出站刷卡，被扣了最高票价。"
+      }
+     ]
+    },
+    {
+     "w": "commute",
+     "zh": "通勤",
+     "ex": [
+      {
+       "en": "My commute takes forty minutes by bike and train.",
+       "zh": "我骑车加坐火车通勤要四十分钟。"
+      },
+      {
+       "en": "How long is your commute?",
+       "zh": "你通勤要多久？"
+      }
+     ]
+    },
+    {
+     "w": "timetable",
+     "zh": "时刻表",
+     "ex": [
+      {
+       "en": "Check the timetable in the app before you leave.",
+       "zh": "出门前在App里查一下时刻表。"
+      },
+      {
+       "en": "The weekend timetable is different.",
+       "zh": "周末时刻表不一样。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bike",
+   "title": "自行车",
+   "en": "Bikes",
+   "icon": "pedal_bike",
+   "roleplay": "bike_shop",
+   "dialogue": [
+    {
+     "who": "You",
+     "en": "Hi, my back tyre has a puncture. Could you fix it today?",
+     "zh": "您好，我后胎扎破了，今天能修吗？"
+    },
+    {
+     "who": "Mechanic",
+     "en": "Sure. Leave it here and come back after four.",
+     "zh": "可以。车放这儿，四点以后来取。"
+    },
+    {
+     "who": "You",
+     "en": "Also, the brakes feel a bit loose.",
+     "zh": "还有，刹车有点松。"
+    },
+    {
+     "who": "Mechanic",
+     "en": "I'll adjust them. Your chain needs some oil as well.",
+     "zh": "我调一下。你的链条也该上油了。"
+    },
+    {
+     "who": "You",
+     "en": "How much will that be?",
+     "zh": "一共多少钱？"
+    },
+    {
+     "who": "Mechanic",
+     "en": "About twenty-five euros in total.",
+     "zh": "总共大约二十五欧。"
+    },
+    {
+     "who": "You",
+     "en": "By the way, I'd like a better lock. My last bike was stolen.",
+     "zh": "对了，我想买把好点的锁，上一辆车被偷了。"
+    },
+    {
+     "who": "Mechanic",
+     "en": "Then get a heavy chain lock, and always lock it to something fixed.",
+     "zh": "那就买把重的链条锁，而且一定锁在固定的东西上。"
+    }
+   ],
+   "words": [
+    {
+     "w": "puncture",
+     "zh": "（轮胎）扎破",
+     "ex": [
+      {
+       "en": "I got a puncture on the way to work.",
+       "zh": "我上班路上车胎扎破了。"
+      },
+      {
+       "en": "Can you repair the puncture, or do I need a new inner tube?",
+       "zh": "能补胎吗，还是得换内胎？"
+      }
+     ]
+    },
+    {
+     "w": "tyre",
+     "zh": "轮胎（美式拼 tire）",
+     "ex": [
+      {
+       "en": "The front tyre needs more air.",
+       "zh": "前胎该打气了。"
+      },
+      {
+       "en": "Pump up your tyres once a week.",
+       "zh": "每周给轮胎打一次气。"
+      }
+     ]
+    },
+    {
+     "w": "brake",
+     "zh": "刹车",
+     "ex": [
+      {
+       "en": "The brakes squeak when it rains.",
+       "zh": "下雨时刹车吱吱响。"
+      },
+      {
+       "en": "Can you check the brakes, please?",
+       "zh": "能帮我检查一下刹车吗？"
+      }
+     ]
+    },
+    {
+     "w": "chain",
+     "zh": "链条",
+     "ex": [
+      {
+       "en": "The chain keeps coming off.",
+       "zh": "链条老是掉。"
+      },
+      {
+       "en": "Oil the chain every few weeks.",
+       "zh": "每隔几周给链条上点油。"
+      }
+     ]
+    },
+    {
+     "w": "lock",
+     "zh": "锁；锁上",
+     "ex": [
+      {
+       "en": "Always lock your bike, even for five minutes.",
+       "zh": "哪怕只停五分钟也要锁车。"
+      },
+      {
+       "en": "I bought a second lock for the front wheel.",
+       "zh": "我给前轮又买了一把锁。"
+      }
+     ]
+    },
+    {
+     "w": "lights",
+     "zh": "车灯",
+     "ex": [
+      {
+       "en": "You can get a fine for cycling without lights.",
+       "zh": "晚上骑车不开灯会被罚款。"
+      },
+      {
+       "en": "My back lights need new batteries.",
+       "zh": "我的尾灯要换电池了。"
+      }
+     ]
+    },
+    {
+     "w": "bike lane",
+     "zh": "自行车道",
+     "ex": [
+      {
+       "en": "Stay in the bike lane, it's safer.",
+       "zh": "走自行车道，更安全。"
+      },
+      {
+       "en": "There's a bike lane all the way to campus.",
+       "zh": "有条自行车道一直通到校园。"
+      }
+     ]
+    },
+    {
+     "w": "second-hand",
+     "zh": "二手的",
+     "ex": [
+      {
+       "en": "I bought a second-hand bike for eighty euros.",
+       "zh": "我花八十欧买了辆二手车。"
+      },
+      {
+       "en": "Second-hand bikes are easy to find online.",
+       "zh": "网上很容易找到二手自行车。"
+      }
+     ]
+    },
+    {
+     "w": "repair",
+     "zh": "修理",
+     "ex": [
+      {
+       "en": "The repair will take about an hour.",
+       "zh": "修理大约要一小时。"
+      },
+      {
+       "en": "Is it worth repairing, or should I buy a new one?",
+       "zh": "还值得修吗，还是该买辆新的？"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "registration",
+   "title": "登记住址、办居留",
+   "en": "Registration and residence permit",
+   "icon": "badge",
+   "roleplay": "registration_office",
+   "dialogue": [
+    {
+     "who": "Officer",
+     "en": "Next, please. What can I do for you?",
+     "zh": "下一位。办什么事？"
+    },
+    {
+     "who": "You",
+     "en": "I have an appointment to register my address. I've just moved here for work.",
+     "zh": "我约了登记住址。我刚来这里工作。"
+    },
+    {
+     "who": "Officer",
+     "en": "Could I see your passport, your residence permit and your rental contract?",
+     "zh": "请出示护照、居留许可和租房合同。"
+    },
+    {
+     "who": "You",
+     "en": "Here you are. My residence permit is still being processed, but I have the confirmation letter.",
+     "zh": "给您。我的居留许可还在办，但有确认函。"
+    },
+    {
+     "who": "Officer",
+     "en": "That's fine. Please fill in this form and sign at the bottom.",
+     "zh": "可以。请填这张表，在下面签名。"
+    },
+    {
+     "who": "You",
+     "en": "Do I need a copy of my birth certificate?",
+     "zh": "需要出生证明复印件吗？"
+    },
+    {
+     "who": "Officer",
+     "en": "Only if you're registering family members. Your personal number will be sent by post.",
+     "zh": "只有登记家属时才需要。您的个人编号会邮寄给您。"
+    },
+    {
+     "who": "You",
+     "en": "How long does that usually take?",
+     "zh": "一般要多久？"
+    },
+    {
+     "who": "Officer",
+     "en": "About two weeks. Keep the letter; you'll need it for the bank and the tax office.",
+     "zh": "两周左右。信要保存好，银行和税务局都要用。"
+    }
+   ],
+   "words": [
+    {
+     "w": "residence permit",
+     "zh": "居留许可",
+     "ex": [
+      {
+       "en": "My residence permit is valid for two years.",
+       "zh": "我的居留许可有效期两年。"
+      },
+      {
+       "en": "When should I apply to renew my residence permit?",
+       "zh": "我该什么时候申请续签居留许可？"
+      }
+     ]
+    },
+    {
+     "w": "documents",
+     "zh": "文件，材料",
+     "ex": [
+      {
+       "en": "Please bring the original documents and a copy.",
+       "zh": "请带上原件和复印件。"
+      },
+      {
+       "en": "Which documents do I need for the application?",
+       "zh": "申请需要哪些材料？"
+      }
+     ]
+    },
+    {
+     "w": "form",
+     "zh": "表格",
+     "ex": [
+      {
+       "en": "Please fill in the form in capital letters.",
+       "zh": "请用大写字母填表。"
+      },
+      {
+       "en": "I made a mistake on the form; could I have a new one?",
+       "zh": "我填错了，能再给我一张吗？"
+      }
+     ]
+    },
+    {
+     "w": "sign",
+     "zh": "签名",
+     "ex": [
+      {
+       "en": "Sign here and write today's date, please.",
+       "zh": "请在这里签名，写上今天的日期。"
+      },
+      {
+       "en": "Don't forget to sign both copies.",
+       "zh": "别忘了两份都要签。"
+      }
+     ]
+    },
+    {
+     "w": "valid",
+     "zh": "有效的",
+     "ex": [
+      {
+       "en": "Is my passport valid for at least six more months?",
+       "zh": "我的护照还有至少六个月有效期吗？"
+      },
+      {
+       "en": "This permit is only valid for work at the university.",
+       "zh": "这个许可只限在大学工作。"
+      }
+     ]
+    },
+    {
+     "w": "processing time",
+     "zh": "办理时间",
+     "ex": [
+      {
+       "en": "The processing time is up to ninety days.",
+       "zh": "办理时间最长九十天。"
+      },
+      {
+       "en": "Can you tell me the current processing time?",
+       "zh": "能告诉我现在要办多久吗？"
+      }
+     ]
+    },
+    {
+     "w": "confirmation",
+     "zh": "确认（函）",
+     "ex": [
+      {
+       "en": "You'll get a confirmation by email.",
+       "zh": "您会收到一封确认邮件。"
+      },
+      {
+       "en": "Please keep the confirmation letter with your passport.",
+       "zh": "请把确认函和护照放在一起保管。"
+      }
+     ]
+    },
+    {
+     "w": "copy",
+     "zh": "复印件",
+     "ex": [
+      {
+       "en": "Do you need the original or a copy?",
+       "zh": "要原件还是复印件？"
+      },
+      {
+       "en": "I'll make a copy at the library.",
+       "zh": "我去图书馆复印一份。"
+      }
+     ]
+    },
+    {
+     "w": "tax number",
+     "zh": "税号",
+     "ex": [
+      {
+       "en": "You'll need a tax number before your first salary is paid.",
+       "zh": "第一次发工资前你得有税号。"
+      },
+      {
+       "en": "My tax number is on the letter from the tax office.",
+       "zh": "我的税号在税务局寄来的信上。"
+      }
+     ]
+    },
+    {
+     "w": "apply",
+     "zh": "申请",
+     "ex": [
+      {
+       "en": "I applied for the permit before I left China.",
+       "zh": "我出国前就申请了许可。"
+      },
+      {
+       "en": "You can apply online or in person.",
+       "zh": "可以网上申请，也可以现场办。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grocery",
+   "title": "超市买菜",
+   "en": "Grocery shopping",
+   "icon": "shopping_cart",
+   "roleplay": "",
+   "dialogue": [
+    {
+     "who": "You",
+     "en": "Excuse me, where can I find oat milk?",
+     "zh": "请问燕麦奶在哪儿？"
+    },
+    {
+     "who": "Staff",
+     "en": "Aisle five, next to the cereal.",
+     "zh": "五号通道，在麦片旁边。"
+    },
+    {
+     "who": "You",
+     "en": "Thanks. Is this bread baked today?",
+     "zh": "谢谢。这面包是今天烤的吗？"
+    },
+    {
+     "who": "Staff",
+     "en": "Yes, this morning. It's on offer, too: two for three euros.",
+     "zh": "是，今早烤的。还在打折，三欧两个。"
+    },
+    {
+     "who": "Cashier",
+     "en": "Do you need a bag?",
+     "zh": "要袋子吗？"
+    },
+    {
+     "who": "You",
+     "en": "No thanks, I've brought my own.",
+     "zh": "不用了，我自己带了。"
+    },
+    {
+     "who": "Cashier",
+     "en": "Do you have a loyalty card?",
+     "zh": "有会员卡吗？"
+    },
+    {
+     "who": "You",
+     "en": "Not yet. Is it free?",
+     "zh": "还没有。会员卡免费吗？"
+    },
+    {
+     "who": "Cashier",
+     "en": "Yes, just download the app. Card or cash?",
+     "zh": "免费，下载App就行。刷卡还是现金？"
+    },
+    {
+     "who": "You",
+     "en": "Card, please. Contactless.",
+     "zh": "刷卡，用感应支付。"
+    }
+   ],
+   "words": [
+    {
+     "w": "aisle",
+     "zh": "（货架间的）通道",
+     "ex": [
+      {
+       "en": "Pasta is in aisle three.",
+       "zh": "意面在三号通道。"
+      },
+      {
+       "en": "Which aisle are the spices in?",
+       "zh": "调料在哪个通道？"
+      }
+     ]
+    },
+    {
+     "w": "on offer",
+     "zh": "打折，促销",
+     "ex": [
+      {
+       "en": "Strawberries are on offer this week.",
+       "zh": "草莓这周打折。"
+      },
+      {
+       "en": "I only buy coffee when it's on offer.",
+       "zh": "我只在咖啡打折时买。"
+      }
+     ]
+    },
+    {
+     "w": "checkout",
+     "zh": "收银台",
+     "ex": [
+      {
+       "en": "The self-service checkout is faster.",
+       "zh": "自助收银更快。"
+      },
+      {
+       "en": "There's a long queue at the checkout.",
+       "zh": "收银台排了好长的队。"
+      }
+     ]
+    },
+    {
+     "w": "receipt",
+     "zh": "收据，小票",
+     "ex": [
+      {
+       "en": "Can I have the receipt, please?",
+       "zh": "能给我小票吗？"
+      },
+      {
+       "en": "Keep the receipt in case you want to return it.",
+       "zh": "留着小票，万一要退货。"
+      }
+     ]
+    },
+    {
+     "w": "loyalty card",
+     "zh": "会员卡",
+     "ex": [
+      {
+       "en": "Do you have a loyalty card?",
+       "zh": "您有会员卡吗？"
+      },
+      {
+       "en": "With the loyalty card you get ten percent off.",
+       "zh": "有会员卡打九折。"
+      }
+     ]
+    },
+    {
+     "w": "best before",
+     "zh": "最佳食用日期",
+     "ex": [
+      {
+       "en": "Check the best-before date before you buy.",
+       "zh": "买之前看一下保质期。"
+      },
+      {
+       "en": "These yoghurts are past their best-before date.",
+       "zh": "这些酸奶过了最佳食用日期。"
+      }
+     ]
+    },
+    {
+     "w": "organic",
+     "zh": "有机的",
+     "ex": [
+      {
+       "en": "Organic vegetables are a bit more expensive.",
+       "zh": "有机蔬菜贵一点。"
+      },
+      {
+       "en": "Is this milk organic?",
+       "zh": "这牛奶是有机的吗？"
+      }
+     ]
+    },
+    {
+     "w": "frozen",
+     "zh": "冷冻的",
+     "ex": [
+      {
+       "en": "The frozen food section is at the back.",
+       "zh": "冷冻食品区在后面。"
+      },
+      {
+       "en": "I keep some frozen vegetables for busy weeks.",
+       "zh": "我存些冷冻蔬菜，忙的时候吃。"
+      }
+     ]
+    },
+    {
+     "w": "contactless",
+     "zh": "感应支付（不用插卡）",
+     "ex": [
+      {
+       "en": "Can I pay contactless?",
+       "zh": "能用感应支付吗？"
+      },
+      {
+       "en": "The contactless limit is fifty euros.",
+       "zh": "感应支付上限是五十欧。"
+      }
+     ]
+    },
+    {
+     "w": "queue",
+     "zh": "排队；队伍",
+     "ex": [
+      {
+       "en": "Sorry, are you in the queue?",
+       "zh": "不好意思，您在排队吗？"
+      },
+      {
+       "en": "I queued for twenty minutes at the post office.",
+       "zh": "我在邮局排了二十分钟队。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "restaurant",
+   "title": "餐厅吃饭",
+   "en": "Eating out",
+   "icon": "restaurant",
+   "roleplay": "dinner",
+   "dialogue": [
+    {
+     "who": "Waiter",
+     "en": "Hi, do you have a reservation?",
+     "zh": "您好，有预订吗？"
+    },
+    {
+     "who": "You",
+     "en": "Yes, a table for four under the name Li.",
+     "zh": "有，姓李，四个人。"
+    },
+    {
+     "who": "Waiter",
+     "en": "Right this way. Can I get you something to drink?",
+     "zh": "这边请。先喝点什么？"
+    },
+    {
+     "who": "You",
+     "en": "Just tap water for now, thanks. Could we see the menu?",
+     "zh": "先来点自来水，谢谢。能看看菜单吗？"
+    },
+    {
+     "who": "Waiter",
+     "en": "Of course. Today's special is grilled fish with seasonal vegetables.",
+     "zh": "当然。今天的特色菜是烤鱼配时令蔬菜。"
+    },
+    {
+     "who": "You",
+     "en": "Does the soup contain nuts? One of us has an allergy.",
+     "zh": "汤里有坚果吗？我们有人过敏。"
+    },
+    {
+     "who": "Waiter",
+     "en": "There are no nuts in it, but I'll double-check with the kitchen.",
+     "zh": "没有坚果，不过我再跟厨房确认一下。"
+    },
+    {
+     "who": "You",
+     "en": "Could we have the bill, please? We'd like to split it.",
+     "zh": "能结账吗？我们想分开付。"
+    },
+    {
+     "who": "Waiter",
+     "en": "No problem. Service isn't included, by the way.",
+     "zh": "没问题。另外，服务费不含在内。"
+    }
+   ],
+   "words": [
+    {
+     "w": "reservation",
+     "zh": "预订",
+     "ex": [
+      {
+       "en": "I'd like to make a reservation for Friday night.",
+       "zh": "我想订周五晚上的位子。"
+      },
+      {
+       "en": "Do we need a reservation, or can we just walk in?",
+       "zh": "需要预订吗，还是直接去就行？"
+      }
+     ]
+    },
+    {
+     "w": "menu",
+     "zh": "菜单",
+     "ex": [
+      {
+       "en": "Could we see the menu, please?",
+       "zh": "能看看菜单吗？"
+      },
+      {
+       "en": "Is there a vegetarian menu?",
+       "zh": "有素食菜单吗？"
+      }
+     ]
+    },
+    {
+     "w": "special",
+     "zh": "特色菜",
+     "ex": [
+      {
+       "en": "What's today's special?",
+       "zh": "今天的特色菜是什么？"
+      },
+      {
+       "en": "The lunch special comes with soup.",
+       "zh": "午餐特价套餐带汤。"
+      }
+     ]
+    },
+    {
+     "w": "starter",
+     "zh": "前菜，头盘",
+     "ex": [
+      {
+       "en": "Shall we share a starter?",
+       "zh": "我们合点一个前菜吧？"
+      },
+      {
+       "en": "I'll skip the starter and have a main course.",
+       "zh": "我不要前菜，直接点主菜。"
+      }
+     ]
+    },
+    {
+     "w": "vegetarian",
+     "zh": "素食的；素食者",
+     "ex": [
+      {
+       "en": "Do you have any vegetarian options?",
+       "zh": "有素食吗？"
+      },
+      {
+       "en": "My colleague is vegetarian.",
+       "zh": "我同事吃素。"
+      }
+     ]
+    },
+    {
+     "w": "allergy",
+     "zh": "过敏",
+     "ex": [
+      {
+       "en": "I have a nut allergy.",
+       "zh": "我对坚果过敏。"
+      },
+      {
+       "en": "Please tell the waiter about any food allergies.",
+       "zh": "有食物过敏请告诉服务员。"
+      }
+     ]
+    },
+    {
+     "w": "tap water",
+     "zh": "自来水（可直接喝的）",
+     "ex": [
+      {
+       "en": "Could we have a jug of tap water?",
+       "zh": "能来一壶自来水吗？"
+      },
+      {
+       "en": "Tap water is free here.",
+       "zh": "这里自来水免费。"
+      }
+     ]
+    },
+    {
+     "w": "split",
+     "zh": "分摊",
+     "ex": [
+      {
+       "en": "Let's split the bill.",
+       "zh": "我们分开付吧。"
+      },
+      {
+       "en": "Can we split it four ways?",
+       "zh": "能四个人平摊吗？"
+      }
+     ]
+    },
+    {
+     "w": "tip",
+     "zh": "小费",
+     "ex": [
+      {
+       "en": "How much do people usually tip here?",
+       "zh": "这里一般给多少小费？"
+      },
+      {
+       "en": "I left a small tip because the service was great.",
+       "zh": "服务很好，我留了点小费。"
+      }
+     ]
+    },
+    {
+     "w": "takeaway",
+     "zh": "外卖，外带",
+     "ex": [
+      {
+       "en": "Can I get this as a takeaway?",
+       "zh": "这个能打包带走吗？"
+      },
+      {
+       "en": "We ordered takeaway and worked late.",
+       "zh": "我们点了外卖，加班到很晚。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cafe",
+   "title": "咖啡店、食堂",
+   "en": "Café and canteen",
+   "icon": "local_cafe",
+   "roleplay": "coffee",
+   "dialogue": [
+    {
+     "who": "Barista",
+     "en": "Hi, what can I get you?",
+     "zh": "您好，要点什么？"
+    },
+    {
+     "who": "You",
+     "en": "A medium flat white with oat milk, please.",
+     "zh": "一杯中杯馥芮白，换燕麦奶。"
+    },
+    {
+     "who": "Barista",
+     "en": "For here or to go?",
+     "zh": "在这儿喝还是带走？"
+    },
+    {
+     "who": "You",
+     "en": "To go. Can I use my own cup?",
+     "zh": "带走。能用我自己的杯子吗？"
+    },
+    {
+     "who": "Barista",
+     "en": "Sure, you get twenty cents off with a reusable cup.",
+     "zh": "可以，自带杯子便宜二十分。"
+    },
+    {
+     "who": "Colleague",
+     "en": "Have you tried the canteen yet? The soup of the day is usually good.",
+     "zh": "你去过食堂吗？每日例汤一般挺好喝。"
+    },
+    {
+     "who": "You",
+     "en": "Not yet. Can I pay with my staff card?",
+     "zh": "还没去过。能用员工卡付吗？"
+    },
+    {
+     "who": "Colleague",
+     "en": "Yes, and staff get a discount if you pay with the card.",
+     "zh": "能，用员工卡还有折扣。"
+    }
+   ],
+   "words": [
+    {
+     "w": "to go",
+     "zh": "带走",
+     "ex": [
+      {
+       "en": "For here or to go?",
+       "zh": "在这儿吃还是带走？"
+      },
+      {
+       "en": "To go, please, I'm running late.",
+       "zh": "带走，我要迟到了。"
+      }
+     ]
+    },
+    {
+     "w": "decaf",
+     "zh": "低咖啡因的",
+     "ex": [
+      {
+       "en": "Could I have a decaf latte?",
+       "zh": "能来一杯低咖啡因拿铁吗？"
+      },
+      {
+       "en": "I switch to decaf after lunch.",
+       "zh": "午饭后我改喝低咖啡因的。"
+      }
+     ]
+    },
+    {
+     "w": "reusable",
+     "zh": "可重复使用的",
+     "ex": [
+      {
+       "en": "I always bring a reusable cup.",
+       "zh": "我总是自带杯子。"
+      },
+      {
+       "en": "You get a discount with a reusable cup.",
+       "zh": "自带杯子有折扣。"
+      }
+     ]
+    },
+    {
+     "w": "canteen",
+     "zh": "食堂",
+     "ex": [
+      {
+       "en": "Shall we have lunch in the canteen?",
+       "zh": "我们去食堂吃午饭吧？"
+      },
+      {
+       "en": "The canteen closes at two.",
+       "zh": "食堂两点关门。"
+      }
+     ]
+    },
+    {
+     "w": "soup of the day",
+     "zh": "每日例汤",
+     "ex": [
+      {
+       "en": "What's the soup of the day?",
+       "zh": "今天的例汤是什么？"
+      },
+      {
+       "en": "The soup of the day is tomato.",
+       "zh": "今天的例汤是番茄汤。"
+      }
+     ]
+    },
+    {
+     "w": "discount",
+     "zh": "折扣",
+     "ex": [
+      {
+       "en": "Staff get a ten percent discount.",
+       "zh": "员工打九折。"
+      },
+      {
+       "en": "Is there a discount for students?",
+       "zh": "学生有折扣吗？"
+      }
+     ]
+    },
+    {
+     "w": "snack",
+     "zh": "零食，小吃",
+     "ex": [
+      {
+       "en": "I'll grab a snack before the seminar.",
+       "zh": "研讨会前我先去买点吃的。"
+      },
+      {
+       "en": "There's a snack machine on the second floor.",
+       "zh": "二楼有零食售卖机。"
+      }
+     ]
+    },
+    {
+     "w": "napkin",
+     "zh": "餐巾纸",
+     "ex": [
+      {
+       "en": "Could I have a few napkins?",
+       "zh": "能给我几张餐巾纸吗？"
+      },
+      {
+       "en": "Napkins are next to the cutlery.",
+       "zh": "餐巾纸在餐具旁边。"
+      }
+     ]
+    },
+    {
+     "w": "cutlery",
+     "zh": "刀叉餐具",
+     "ex": [
+      {
+       "en": "Where can I find the cutlery?",
+       "zh": "餐具在哪儿？"
+      },
+      {
+       "en": "Please put your cutlery on the tray.",
+       "zh": "请把餐具放在托盘上。"
+      }
+     ]
+    },
+    {
+     "w": "dairy-free",
+     "zh": "不含乳制品的",
+     "ex": [
+      {
+       "en": "Is this cake dairy-free?",
+       "zh": "这个蛋糕不含奶吗？"
+      },
+      {
+       "en": "They have several dairy-free milk options.",
+       "zh": "他们有好几种不含乳的“奶”可选。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "first_day",
+   "title": "入职第一天",
+   "en": "First day at work",
+   "icon": "work",
+   "roleplay": "",
+   "dialogue": [
+    {
+     "who": "HR",
+     "en": "Welcome! Let's start with your access card. It opens the building and your office.",
+     "zh": "欢迎！先给你门禁卡，大楼和办公室都能开。"
+    },
+    {
+     "who": "You",
+     "en": "Thank you. When will I get my university account?",
+     "zh": "谢谢。我什么时候能拿到大学的账号？"
+    },
+    {
+     "who": "HR",
+     "en": "IT will email your login details today. Change your password when you first log in.",
+     "zh": "信息中心今天会把登录信息发邮件给你。第一次登录要改密码。"
+    },
+    {
+     "who": "You",
+     "en": "Is there an induction for new staff?",
+     "zh": "新员工有入职培训吗？"
+    },
+    {
+     "who": "HR",
+     "en": "Yes, next Tuesday. You'll also need to complete the online safety training.",
+     "zh": "有，下周二。你还要完成网上的安全培训。"
+    },
+    {
+     "who": "You",
+     "en": "Who should I contact if I have questions about my contract?",
+     "zh": "合同有问题我该找谁？"
+    },
+    {
+     "who": "HR",
+     "en": "Me, or the HR helpdesk. Your line manager is Dr Smith, whom you've already met.",
+     "zh": "找我或者人事服务台。你的直属上司是史密斯博士，你们已经见过了。"
+    },
+    {
+     "who": "You",
+     "en": "Great. Where's the printer on this floor?",
+     "zh": "好的。这层的打印机在哪儿？"
+    },
+    {
+     "who": "HR",
+     "en": "Next to the kitchen. Use your access card to release your print jobs.",
+     "zh": "在茶水间旁边。用门禁卡刷一下就能打印。"
+    }
+   ],
+   "words": [
+    {
+     "w": "access card",
+     "zh": "门禁卡",
+     "ex": [
+      {
+       "en": "My access card doesn't work at the side entrance.",
+       "zh": "我的门禁卡开不了侧门。"
+      },
+      {
+       "en": "You'll get your access card on the first day.",
+       "zh": "第一天就会拿到门禁卡。"
+      }
+     ]
+    },
+    {
+     "w": "induction",
+     "zh": "入职培训",
+     "ex": [
+      {
+       "en": "The induction covers safety and IT.",
+       "zh": "入职培训包括安全和IT。"
+      },
+      {
+       "en": "Have you done the induction yet?",
+       "zh": "你参加入职培训了吗？"
+      }
+     ]
+    },
+    {
+     "w": "login details",
+     "zh": "登录信息",
+     "ex": [
+      {
+       "en": "IT sent my login details to my private email.",
+       "zh": "信息中心把登录信息发到了我的私人邮箱。"
+      },
+      {
+       "en": "Don't share your login details with anyone.",
+       "zh": "别把登录信息告诉任何人。"
+      }
+     ]
+    },
+    {
+     "w": "password",
+     "zh": "密码",
+     "ex": [
+      {
+       "en": "You have to change your password every six months.",
+       "zh": "每六个月必须改一次密码。"
+      },
+      {
+       "en": "I've forgotten my password again.",
+       "zh": "我又忘了密码。"
+      }
+     ]
+    },
+    {
+     "w": "line manager",
+     "zh": "直属上司",
+     "ex": [
+      {
+       "en": "My line manager approves my holiday requests.",
+       "zh": "我的休假申请由直属上司批。"
+      },
+      {
+       "en": "Who is your line manager?",
+       "zh": "你的直属上司是谁？"
+      }
+     ]
+    },
+    {
+     "w": "contract",
+     "zh": "合同",
+     "ex": [
+      {
+       "en": "My contract starts on the first of October.",
+       "zh": "我的合同十月一号开始。"
+      },
+      {
+       "en": "Is the contract for two years or three?",
+       "zh": "合同是两年还是三年？"
+      }
+     ]
+    },
+    {
+     "w": "payslip",
+     "zh": "工资单",
+     "ex": [
+      {
+       "en": "You can find your payslip in the HR portal.",
+       "zh": "工资单在人事系统里能看到。"
+      },
+      {
+       "en": "My first payslip was smaller because of tax.",
+       "zh": "因为扣税，我第一张工资单少一些。"
+      }
+     ]
+    },
+    {
+     "w": "annual leave",
+     "zh": "年假",
+     "ex": [
+      {
+       "en": "How many days of annual leave do we get?",
+       "zh": "我们有几天年假？"
+      },
+      {
+       "en": "I'm taking annual leave in August.",
+       "zh": "我八月休年假。"
+      }
+     ]
+    },
+    {
+     "w": "helpdesk",
+     "zh": "服务台",
+     "ex": [
+      {
+       "en": "Contact the IT helpdesk if your laptop doesn't connect.",
+       "zh": "笔记本连不上网就联系IT服务台。"
+      },
+      {
+       "en": "The helpdesk opens at eight.",
+       "zh": "服务台八点开门。"
+      }
+     ]
+    },
+    {
+     "w": "probation",
+     "zh": "试用期",
+     "ex": [
+      {
+       "en": "The probation period is six months.",
+       "zh": "试用期六个月。"
+      },
+      {
+       "en": "We'll have a meeting at the end of your probation.",
+       "zh": "试用期结束时我们会开个会。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "it_help",
+   "title": "找 IT 帮忙",
+   "en": "IT help desk",
+   "icon": "computer",
+   "roleplay": "",
+   "dialogue": [
+    {
+     "who": "You",
+     "en": "Hi, I can't connect to the university Wi-Fi on my laptop.",
+     "zh": "您好，我的笔记本连不上学校的无线网。"
+    },
+    {
+     "who": "IT",
+     "en": "Have you installed the certificate from the IT website?",
+     "zh": "您装了IT网站上的证书吗？"
+    },
+    {
+     "who": "You",
+     "en": "No, I didn't know I needed to.",
+     "zh": "没有，我不知道要装。"
+    },
+    {
+     "who": "IT",
+     "en": "It's in the setup guide. Have you also set up two-factor authentication?",
+     "zh": "设置指南里有。双重验证您设置了吗？"
+    },
+    {
+     "who": "You",
+     "en": "Yes, on my phone. But I also need access to my group's shared drive.",
+     "zh": "设置了，用手机。不过我还需要我们组共享盘的权限。"
+    },
+    {
+     "who": "IT",
+     "en": "Your supervisor has to request that. I'll open a ticket for you.",
+     "zh": "这个要您导师申请。我给您开个工单。"
+    },
+    {
+     "who": "You",
+     "en": "Thanks. Can I install software myself?",
+     "zh": "谢谢。我能自己装软件吗？"
+    },
+    {
+     "who": "IT",
+     "en": "Only from the software centre. For anything else, submit a request.",
+     "zh": "只能从软件中心装。别的软件要提交申请。"
+    },
+    {
+     "who": "You",
+     "en": "One more thing: is there a VPN for working from home?",
+     "zh": "还有一个问题：在家办公有VPN吗？"
+    },
+    {
+     "who": "IT",
+     "en": "Yes. Download the client and log in with your staff account.",
+     "zh": "有。下载客户端，用员工账号登录。"
+    }
+   ],
+   "words": [
+    {
+     "w": "Wi-Fi",
+     "zh": "无线网",
+     "ex": [
+      {
+       "en": "The Wi-Fi in the meeting room is very slow.",
+       "zh": "会议室的无线网很慢。"
+      },
+      {
+       "en": "What's the Wi-Fi password for guests?",
+       "zh": "访客的无线网密码是什么？"
+      }
+     ]
+    },
+    {
+     "w": "two-factor authentication",
+     "zh": "双重验证",
+     "ex": [
+      {
+       "en": "Two-factor authentication is required for email.",
+       "zh": "登录邮箱需要双重验证。"
+      },
+      {
+       "en": "I lost my phone, so I can't do two-factor authentication.",
+       "zh": "我手机丢了，没法做双重验证。"
+      }
+     ]
+    },
+    {
+     "w": "shared drive",
+     "zh": "共享盘",
+     "ex": [
+      {
+       "en": "Our data are on the group's shared drive.",
+       "zh": "我们的数据在组里的共享盘上。"
+      },
+      {
+       "en": "Save the slides to the shared drive.",
+       "zh": "把幻灯片存到共享盘上。"
+      }
+     ]
+    },
+    {
+     "w": "ticket",
+     "zh": "（技术支持）工单",
+     "ex": [
+      {
+       "en": "I've opened a ticket for your problem.",
+       "zh": "我已经为您的问题开了工单。"
+      },
+      {
+       "en": "What's your ticket number?",
+       "zh": "您的工单号是多少？"
+      }
+     ]
+    },
+    {
+     "w": "VPN",
+     "zh": "VPN（远程访问内网）",
+     "ex": [
+      {
+       "en": "You need the VPN to access the library from home.",
+       "zh": "在家访问图书馆要用VPN。"
+      },
+      {
+       "en": "The VPN keeps disconnecting.",
+       "zh": "VPN老是断线。"
+      }
+     ]
+    },
+    {
+     "w": "install",
+     "zh": "安装",
+     "ex": [
+      {
+       "en": "Can I install Python on my work laptop?",
+       "zh": "工作电脑上能装Python吗？"
+      },
+      {
+       "en": "The software was installed overnight.",
+       "zh": "软件是夜里自动装好的。"
+      }
+     ]
+    },
+    {
+     "w": "back up",
+     "zh": "备份",
+     "ex": [
+      {
+       "en": "Back up your data every week.",
+       "zh": "每周备份一次数据。"
+      },
+      {
+       "en": "Is the shared drive backed up automatically?",
+       "zh": "共享盘会自动备份吗？"
+      }
+     ]
+    },
+    {
+     "w": "update",
+     "zh": "更新",
+     "ex": [
+      {
+       "en": "Your laptop will restart to install updates.",
+       "zh": "笔记本会重启安装更新。"
+      },
+      {
+       "en": "Please update the app to the latest version.",
+       "zh": "请把应用更新到最新版本。"
+      }
+     ]
+    },
+    {
+     "w": "account",
+     "zh": "账号",
+     "ex": [
+      {
+       "en": "My account has been locked.",
+       "zh": "我的账号被锁了。"
+      },
+      {
+       "en": "Students and staff have different accounts.",
+       "zh": "学生和员工的账号不一样。"
+      }
+     ]
+    },
+    {
+     "w": "crash",
+     "zh": "（程序、电脑）崩溃",
+     "ex": [
+      {
+       "en": "The program crashes every time I open a large file.",
+       "zh": "每次打开大文件程序就崩溃。"
+      },
+      {
+       "en": "My laptop crashed and I lost an hour of work.",
+       "zh": "我的电脑死机了，丢了一个小时的工作。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expenses",
+   "title": "报销、出差",
+   "en": "Expenses and travel claims",
+   "icon": "receipt_long",
+   "roleplay": "",
+   "dialogue": [
+    {
+     "who": "You",
+     "en": "Hi, I'd like to claim my travel expenses for the conference in Vienna.",
+     "zh": "您好，我想报销去维也纳开会的差旅费。"
+    },
+    {
+     "who": "Admin",
+     "en": "Sure. Have you filled in the expense form?",
+     "zh": "好的。报销单填了吗？"
+    },
+    {
+     "who": "You",
+     "en": "Yes. Here are the invoices for the hotel, the train and the registration fee.",
+     "zh": "填了。这是酒店、火车票和注册费的发票。"
+    },
+    {
+     "who": "Admin",
+     "en": "Thanks. Meals are covered by the daily allowance, so you don't need those receipts.",
+     "zh": "谢谢。餐费按每日补贴报，不用那些小票。"
+    },
+    {
+     "who": "You",
+     "en": "Which budget should it be charged to?",
+     "zh": "从哪个经费里出？"
+    },
+    {
+     "who": "Admin",
+     "en": "Your project's travel budget. Your supervisor needs to approve it first.",
+     "zh": "你项目的差旅经费。要先让导师审批。"
+    },
+    {
+     "who": "You",
+     "en": "How long does it usually take to be reimbursed?",
+     "zh": "一般多久能报下来？"
+    },
+    {
+     "who": "Admin",
+     "en": "About three weeks after approval. The money goes straight into your bank account.",
+     "zh": "审批后大约三周，钱直接打到你的银行账户。"
+    }
+   ],
+   "words": [
+    {
+     "w": "expenses",
+     "zh": "开支，费用",
+     "ex": [
+      {
+       "en": "Keep all your receipts so you can claim your expenses.",
+       "zh": "保存好所有票据才能报销。"
+      },
+      {
+       "en": "Are taxi fares included in travel expenses?",
+       "zh": "出租车费算差旅费吗？"
+      }
+     ]
+    },
+    {
+     "w": "claim",
+     "zh": "申请（报销、理赔）",
+     "ex": [
+      {
+       "en": "I need to submit my claim by the end of the month.",
+       "zh": "我得在月底前交报销申请。"
+      },
+      {
+       "en": "Can I claim the visa fee?",
+       "zh": "签证费能报销吗？"
+      }
+     ]
+    },
+    {
+     "w": "reimburse",
+     "zh": "报销，偿还",
+     "ex": [
+      {
+       "en": "The university will reimburse your train ticket.",
+       "zh": "学校会报销你的火车票。"
+      },
+      {
+       "en": "When will I be reimbursed?",
+       "zh": "我什么时候能拿到报销款？"
+      }
+     ]
+    },
+    {
+     "w": "invoice",
+     "zh": "发票",
+     "ex": [
+      {
+       "en": "The hotel will send an invoice to the university.",
+       "zh": "酒店会把发票寄给学校。"
+      },
+      {
+       "en": "Please ask for an invoice with the university's address on it.",
+       "zh": "请开抬头是学校地址的发票。"
+      }
+     ]
+    },
+    {
+     "w": "allowance",
+     "zh": "补贴",
+     "ex": [
+      {
+       "en": "The daily allowance covers meals.",
+       "zh": "每日补贴包含餐费。"
+      },
+      {
+       "en": "Is there an allowance for relocation?",
+       "zh": "有搬家补贴吗？"
+      }
+     ]
+    },
+    {
+     "w": "budget",
+     "zh": "预算，经费",
+     "ex": [
+      {
+       "en": "Is there enough money left in the travel budget?",
+       "zh": "差旅经费还够吗？"
+      },
+      {
+       "en": "We need to stay within budget.",
+       "zh": "我们得控制在预算内。"
+      }
+     ]
+    },
+    {
+     "w": "approve",
+     "zh": "批准",
+     "ex": [
+      {
+       "en": "My supervisor has approved the trip.",
+       "zh": "导师批准了这次出差。"
+      },
+      {
+       "en": "Has my request been approved yet?",
+       "zh": "我的申请批了吗？"
+      }
+     ]
+    },
+    {
+     "w": "registration fee",
+     "zh": "注册费",
+     "ex": [
+      {
+       "en": "The registration fee for the conference is four hundred euros.",
+       "zh": "会议注册费四百欧。"
+      },
+      {
+       "en": "Early registration fees are lower.",
+       "zh": "早鸟注册费便宜些。"
+      }
+     ]
+    },
+    {
+     "w": "booking",
+     "zh": "预订",
+     "ex": [
+      {
+       "en": "I made the booking through the university's travel agent.",
+       "zh": "我是通过学校的差旅代理订的。"
+      },
+      {
+       "en": "Can you change my booking to a later flight?",
+       "zh": "能把我的预订改到晚一点的航班吗？"
+      }
+     ]
+    },
+    {
+     "w": "deadline",
+     "zh": "截止日期",
+     "ex": [
+      {
+       "en": "The deadline for claims is three months after the trip.",
+       "zh": "报销截止日期是出差后三个月。"
+      },
+      {
+       "en": "I missed the deadline by one day.",
+       "zh": "我错过截止日期一天。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scheduling",
+   "title": "约时间、安排会议",
+   "en": "Scheduling meetings",
+   "icon": "event",
+   "roleplay": "one_on_one",
+   "dialogue": [
+    {
+     "who": "You",
+     "en": "Hi Anna, are you free sometime this week to talk about the data?",
+     "zh": "嗨安娜，这周有空聊聊数据吗？"
+    },
+    {
+     "who": "Colleague",
+     "en": "I'm pretty busy until Wednesday. How about Thursday afternoon?",
+     "zh": "周三前我挺忙的。周四下午怎么样？"
+    },
+    {
+     "who": "You",
+     "en": "Thursday works for me. Shall we say two o'clock?",
+     "zh": "周四可以。定在两点？"
+    },
+    {
+     "who": "Colleague",
+     "en": "Could we make it half past two? I have a seminar until two.",
+     "zh": "能改成两点半吗？我有个研讨会到两点。"
+    },
+    {
+     "who": "You",
+     "en": "Sure. I'll send you a calendar invite.",
+     "zh": "好的，我给你发个日历邀请。"
+    },
+    {
+     "who": "Colleague",
+     "en": "Great. In person or online?",
+     "zh": "好。当面还是线上？"
+    },
+    {
+     "who": "You",
+     "en": "In person, if that's OK. I'll book a meeting room.",
+     "zh": "方便的话当面吧，我来订会议室。"
+    },
+    {
+     "who": "You",
+     "en": "Sorry, something's come up. Could we reschedule to Friday morning?",
+     "zh": "抱歉，临时有事。能改到周五上午吗？"
+    }
+   ],
+   "words": [
+    {
+     "w": "available",
+     "zh": "有空的；可用的",
+     "ex": [
+      {
+       "en": "Are you available on Thursday afternoon?",
+       "zh": "你周四下午有空吗？"
+      },
+      {
+       "en": "I'm not available until next week.",
+       "zh": "我下周才有空。"
+      }
+     ]
+    },
+    {
+     "w": "calendar invite",
+     "zh": "日历邀请",
+     "ex": [
+      {
+       "en": "I'll send you a calendar invite.",
+       "zh": "我给你发个日历邀请。"
+      },
+      {
+       "en": "Did you get my calendar invite?",
+       "zh": "收到我的日历邀请了吗？"
+      }
+     ]
+    },
+    {
+     "w": "reschedule",
+     "zh": "改期",
+     "ex": [
+      {
+       "en": "Could we reschedule our meeting?",
+       "zh": "我们的会能改个时间吗？"
+      },
+      {
+       "en": "The workshop has been rescheduled to May.",
+       "zh": "研讨班改到五月了。"
+      }
+     ]
+    },
+    {
+     "w": "postpone",
+     "zh": "推迟",
+     "ex": [
+      {
+       "en": "Let's postpone the discussion until we have the results.",
+       "zh": "等结果出来再讨论吧。"
+      },
+      {
+       "en": "The meeting was postponed by a week.",
+       "zh": "会议推迟了一周。"
+      }
+     ]
+    },
+    {
+     "w": "agenda",
+     "zh": "议程",
+     "ex": [
+      {
+       "en": "Could you send the agenda before the meeting?",
+       "zh": "会前能把议程发一下吗？"
+      },
+      {
+       "en": "The first item on the agenda is the budget.",
+       "zh": "议程第一项是预算。"
+      }
+     ]
+    },
+    {
+     "w": "book",
+     "zh": "预订",
+     "ex": [
+      {
+       "en": "I've booked a meeting room for two hours.",
+       "zh": "我订了两小时的会议室。"
+      },
+      {
+       "en": "All the rooms are booked this afternoon.",
+       "zh": "今天下午所有房间都被订满了。"
+      }
+     ]
+    },
+    {
+     "w": "in person",
+     "zh": "当面",
+     "ex": [
+      {
+       "en": "Shall we meet in person or online?",
+       "zh": "我们当面见还是线上？"
+      },
+      {
+       "en": "It's easier to explain in person.",
+       "zh": "当面解释更容易。"
+      }
+     ]
+    },
+    {
+     "w": "running late",
+     "zh": "要迟到一会儿",
+     "ex": [
+      {
+       "en": "Sorry, I'm running late; I'll be there in ten minutes.",
+       "zh": "抱歉我要晚一点，十分钟后到。"
+      },
+      {
+       "en": "The previous meeting is running late.",
+       "zh": "上一个会拖堂了。"
+      }
+     ]
+    },
+    {
+     "w": "follow up",
+     "zh": "跟进",
+     "ex": [
+      {
+       "en": "I'll follow up with an email.",
+       "zh": "我会发邮件跟进。"
+      },
+      {
+       "en": "Let's follow up on this next week.",
+       "zh": "这件事我们下周再跟进。"
+      }
+     ]
+    },
+    {
+     "w": "clash",
+     "zh": "（时间）冲突",
+     "ex": [
+      {
+       "en": "The meeting clashes with my teaching.",
+       "zh": "这个会和我的课冲突了。"
+      },
+      {
+       "en": "Sorry, I have a clash at that time.",
+       "zh": "抱歉，那个时间我有别的事。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "small_talk",
+   "title": "闲聊：天气、周末",
+   "en": "Small talk",
+   "icon": "chat",
+   "roleplay": "weekend",
+   "dialogue": [
+    {
+     "who": "Colleague",
+     "en": "Morning! How was your weekend?",
+     "zh": "早！周末过得怎么样？"
+    },
+    {
+     "who": "You",
+     "en": "Pretty relaxing, thanks. We went for a walk by the lake. How about you?",
+     "zh": "挺放松的，谢谢。我们去湖边散步了。你呢？"
+    },
+    {
+     "who": "Colleague",
+     "en": "Not bad, although the weather was awful on Sunday.",
+     "zh": "还行，就是周日天气太差了。"
+    },
+    {
+     "who": "You",
+     "en": "Yes, it poured all afternoon. Is it always this rainy here?",
+     "zh": "是啊，下了一下午大雨。这里总是这么多雨吗？"
+    },
+    {
+     "who": "Colleague",
+     "en": "Pretty much from October to March, I'm afraid. You get used to it.",
+     "zh": "恐怕十月到三月差不多都这样，会习惯的。"
+    },
+    {
+     "who": "You",
+     "en": "I'll need a better umbrella, then!",
+     "zh": "那我得买把好点的伞了！"
+    },
+    {
+     "who": "Colleague",
+     "en": "A good raincoat is better. The wind breaks umbrellas.",
+     "zh": "还是买件好雨衣吧，风会把伞吹坏。"
+    },
+    {
+     "who": "You",
+     "en": "Good tip. Any plans for the holidays?",
+     "zh": "好主意。假期有什么安排吗？"
+    },
+    {
+     "who": "Colleague",
+     "en": "Going home to see my family. What about you?",
+     "zh": "回家看家人。你呢？"
+    }
+   ],
+   "words": [
+    {
+     "w": "how's it going",
+     "zh": "最近怎么样",
+     "ex": [
+      {
+       "en": "Hi, how's it going?",
+       "zh": "嗨，最近怎么样？"
+      },
+      {
+       "en": "How's it going with the new flat?",
+       "zh": "新房子住得怎么样？"
+      }
+     ]
+    },
+    {
+     "w": "pretty",
+     "zh": "相当，挺（口语）",
+     "ex": [
+      {
+       "en": "It was pretty quiet in the lab today.",
+       "zh": "今天实验室挺安静的。"
+      },
+      {
+       "en": "I'm pretty tired after the conference.",
+       "zh": "开完会我挺累的。"
+      }
+     ]
+    },
+    {
+     "w": "pour",
+     "zh": "（雨）下得很大",
+     "ex": [
+      {
+       "en": "It's pouring outside.",
+       "zh": "外面下着大雨。"
+      },
+      {
+       "en": "It poured all afternoon.",
+       "zh": "下了一下午大雨。"
+      }
+     ]
+    },
+    {
+     "w": "forecast",
+     "zh": "天气预报",
+     "ex": [
+      {
+       "en": "The forecast says it'll be sunny tomorrow.",
+       "zh": "天气预报说明天晴。"
+      },
+      {
+       "en": "Did you check the forecast before the field trip?",
+       "zh": "去野外之前你看天气预报了吗？"
+      }
+     ]
+    },
+    {
+     "w": "chilly",
+     "zh": "冷飕飕的",
+     "ex": [
+      {
+       "en": "It's a bit chilly this morning.",
+       "zh": "今早有点冷。"
+      },
+      {
+       "en": "Bring a jacket; the evenings are chilly.",
+       "zh": "带件外套，晚上凉。"
+      }
+     ]
+    },
+    {
+     "w": "get used to",
+     "zh": "习惯",
+     "ex": [
+      {
+       "en": "You'll get used to the weather.",
+       "zh": "你会习惯这里的天气的。"
+      },
+      {
+       "en": "I'm still getting used to cycling everywhere.",
+       "zh": "我还在适应到哪儿都骑车。"
+      }
+     ]
+    },
+    {
+     "w": "catch up",
+     "zh": "叙叙旧，聊聊近况",
+     "ex": [
+      {
+       "en": "Let's catch up over coffee.",
+       "zh": "我们喝杯咖啡聊聊近况吧。"
+      },
+      {
+       "en": "It was nice to catch up with you.",
+       "zh": "很高兴和你聊了聊。"
+      }
+     ]
+    },
+    {
+     "w": "day off",
+     "zh": "休息日",
+     "ex": [
+      {
+       "en": "I'm taking a day off on Friday.",
+       "zh": "我周五休一天假。"
+      },
+      {
+       "en": "What did you do on your day off?",
+       "zh": "你休息那天干什么了？"
+      }
+     ]
+    },
+    {
+     "w": "trip",
+     "zh": "旅行，出行",
+     "ex": [
+      {
+       "en": "How was your trip?",
+       "zh": "这趟出行怎么样？"
+      },
+      {
+       "en": "We're planning a short trip to the coast.",
+       "zh": "我们打算去海边短途旅行。"
+      }
+     ]
+    },
+    {
+     "w": "plans",
+     "zh": "计划，安排",
+     "ex": [
+      {
+       "en": "Any plans for the weekend?",
+       "zh": "周末有什么安排吗？"
+      },
+      {
+       "en": "I don't have any plans yet.",
+       "zh": "我还没什么安排。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "social",
+   "title": "同事聚会",
+   "en": "Drinks and dinners with colleagues",
+   "icon": "celebration",
+   "roleplay": "",
+   "dialogue": [
+    {
+     "who": "Colleague",
+     "en": "A few of us are going for drinks after work on Friday. Want to join?",
+     "zh": "周五下班我们几个去喝一杯，一起来吗？"
+    },
+    {
+     "who": "You",
+     "en": "I'd love to. Where are you going?",
+     "zh": "好啊。去哪儿？"
+    },
+    {
+     "who": "Colleague",
+     "en": "The pub around the corner. It's a farewell for Tom; he's leaving for a job in Canada.",
+     "zh": "拐角那家酒吧。给汤姆送别，他要去加拿大工作了。"
+    },
+    {
+     "who": "You",
+     "en": "Oh, I didn't know. Should we get him a present?",
+     "zh": "啊，我都不知道。要给他买个礼物吗？"
+    },
+    {
+     "who": "Colleague",
+     "en": "We're collecting money for a card and a gift. Five euros each?",
+     "zh": "我们在凑钱买卡片和礼物，每人五欧？"
+    },
+    {
+     "who": "You",
+     "en": "Sure. This round is on me. What are you having?",
+     "zh": "好的。这轮我请，你喝什么？"
+    },
+    {
+     "who": "Colleague",
+     "en": "Just a soft drink for me, I'm cycling home. Thanks!",
+     "zh": "我来杯软饮就行，我要骑车回家。谢谢！"
+    },
+    {
+     "who": "You",
+     "en": "Cheers, Tom. Good luck with the new job!",
+     "zh": "干杯，汤姆！新工作顺利！"
+    }
+   ],
+   "words": [
+    {
+     "w": "join",
+     "zh": "加入，一起",
+     "ex": [
+      {
+       "en": "Would you like to join us for lunch?",
+       "zh": "要和我们一起吃午饭吗？"
+      },
+      {
+       "en": "Mind if I join you?",
+       "zh": "我可以坐这儿吗？/我能加入吗？"
+      }
+     ]
+    },
+    {
+     "w": "farewell",
+     "zh": "告别（会）",
+     "ex": [
+      {
+       "en": "We're having a farewell party for Maria.",
+       "zh": "我们要给玛丽亚办欢送会。"
+      },
+      {
+       "en": "He gave a short farewell speech.",
+       "zh": "他做了简短的告别致辞。"
+      }
+     ]
+    },
+    {
+     "w": "round",
+     "zh": "（请喝酒的）一轮",
+     "ex": [
+      {
+       "en": "It's my round. What would you like?",
+       "zh": "这轮我请，你要喝什么？"
+      },
+      {
+       "en": "We each paid for a round.",
+       "zh": "我们每人请了一轮。"
+      }
+     ]
+    },
+    {
+     "w": "on me",
+     "zh": "我请客",
+     "ex": [
+      {
+       "en": "Coffee's on me today.",
+       "zh": "今天咖啡我请。"
+      },
+      {
+       "en": "This round is on me.",
+       "zh": "这一轮我请。"
+      }
+     ]
+    },
+    {
+     "w": "soft drink",
+     "zh": "软饮料（不含酒精）",
+     "ex": [
+      {
+       "en": "I'll just have a soft drink.",
+       "zh": "我喝杯软饮就好。"
+      },
+      {
+       "en": "Do they serve soft drinks?",
+       "zh": "他们有软饮吗？"
+      }
+     ]
+    },
+    {
+     "w": "cheers",
+     "zh": "干杯；谢谢（口语）",
+     "ex": [
+      {
+       "en": "Cheers, everyone!",
+       "zh": "大家干杯！"
+      },
+      {
+       "en": "Cheers for your help yesterday.",
+       "zh": "谢谢你昨天帮忙。"
+      }
+     ]
+    },
+    {
+     "w": "invite",
+     "zh": "邀请",
+     "ex": [
+      {
+       "en": "Thanks for the invite!",
+       "zh": "谢谢邀请！"
+      },
+      {
+       "en": "I invited the whole group to my birthday dinner.",
+       "zh": "我请了全组人来吃我的生日饭。"
+      }
+     ]
+    },
+    {
+     "w": "potluck",
+     "zh": "百家宴（每人带一道菜）",
+     "ex": [
+      {
+       "en": "Let's have a potluck at the end of the year.",
+       "zh": "年底我们办个每人带一道菜的聚餐吧。"
+      },
+      {
+       "en": "I'm bringing dumplings to the potluck.",
+       "zh": "聚餐我带饺子。"
+      }
+     ]
+    },
+    {
+     "w": "host",
+     "zh": "主人；主办",
+     "ex": [
+      {
+       "en": "Who's hosting the Christmas dinner this year?",
+       "zh": "今年圣诞晚餐谁来办？"
+      },
+      {
+       "en": "Thank the host before you leave.",
+       "zh": "走之前谢谢主人。"
+      }
+     ]
+    },
+    {
+     "w": "RSVP",
+     "zh": "回复是否出席",
+     "ex": [
+      {
+       "en": "Please RSVP by Wednesday.",
+       "zh": "请在周三前回复是否参加。"
+      },
+      {
+       "en": "I forgot to RSVP to the dinner.",
+       "zh": "我忘了回复晚宴是否参加。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repairs",
+   "title": "报修",
+   "en": "Repairs at home",
+   "icon": "build",
+   "roleplay": "housing",
+   "dialogue": [
+    {
+     "who": "You",
+     "en": "Hi, this is the tenant in flat 3B. The heating isn't working, and the radiators are cold.",
+     "zh": "您好，我是3B的租户。暖气不热了，暖气片是凉的。"
+    },
+    {
+     "who": "Landlord",
+     "en": "Oh dear. Have you checked the pressure on the boiler?",
+     "zh": "哎呀。您看过锅炉的水压吗？"
+    },
+    {
+     "who": "You",
+     "en": "It shows zero point five. I think it should be higher.",
+     "zh": "显示0.5，我觉得应该更高一些。"
+    },
+    {
+     "who": "Landlord",
+     "en": "Yes, about one and a half. I'll send a plumber tomorrow morning. Will you be in?",
+     "zh": "对，应该1.5左右。我明早派个水管工过去。您在家吗？"
+    },
+    {
+     "who": "You",
+     "en": "I'll be at work, but you can use the spare key.",
+     "zh": "我在上班，您可以用备用钥匙。"
+    },
+    {
+     "who": "Landlord",
+     "en": "Fine. And the kitchen tap you mentioned last week?",
+     "zh": "好。上周您说的厨房水龙头呢？"
+    },
+    {
+     "who": "You",
+     "en": "It's still leaking. And there's some mould in the bathroom.",
+     "zh": "还在漏水。另外浴室有些发霉。"
+    },
+    {
+     "who": "Landlord",
+     "en": "Open the window after showers. I'll ask the plumber to look at the tap too.",
+     "zh": "洗完澡开窗通风。我让水管工顺便看看水龙头。"
+    }
+   ],
+   "words": [
+    {
+     "w": "heating",
+     "zh": "暖气",
+     "ex": [
+      {
+       "en": "The heating comes on at six.",
+       "zh": "暖气六点开始供。"
+      },
+      {
+       "en": "Our heating bill was high in January.",
+       "zh": "一月份我们的暖气费很高。"
+      }
+     ]
+    },
+    {
+     "w": "boiler",
+     "zh": "锅炉，热水器",
+     "ex": [
+      {
+       "en": "The boiler makes a strange noise.",
+       "zh": "锅炉有怪声。"
+      },
+      {
+       "en": "The boiler needs a service every year.",
+       "zh": "锅炉每年要保养一次。"
+      }
+     ]
+    },
+    {
+     "w": "leak",
+     "zh": "漏（水）",
+     "ex": [
+      {
+       "en": "There's a leak under the sink.",
+       "zh": "水槽下面漏水。"
+      },
+      {
+       "en": "The roof leaks when it rains heavily.",
+       "zh": "雨大的时候屋顶漏水。"
+      }
+     ]
+    },
+    {
+     "w": "plumber",
+     "zh": "水管工",
+     "ex": [
+      {
+       "en": "I've called a plumber.",
+       "zh": "我叫了水管工。"
+      },
+      {
+       "en": "The plumber will come between eight and twelve.",
+       "zh": "水管工八点到十二点之间来。"
+      }
+     ]
+    },
+    {
+     "w": "tap",
+     "zh": "水龙头（美式说 faucet）",
+     "ex": [
+      {
+       "en": "The hot tap doesn't work.",
+       "zh": "热水龙头不出水。"
+      },
+      {
+       "en": "Turn the tap off properly.",
+       "zh": "把水龙头关紧。"
+      }
+     ]
+    },
+    {
+     "w": "mould",
+     "zh": "霉（美式拼 mold）",
+     "ex": [
+      {
+       "en": "There's mould on the bathroom ceiling.",
+       "zh": "浴室天花板发霉了。"
+      },
+      {
+       "en": "Opening the window helps prevent mould.",
+       "zh": "开窗通风能防霉。"
+      }
+     ]
+    },
+    {
+     "w": "spare key",
+     "zh": "备用钥匙",
+     "ex": [
+      {
+       "en": "The landlord has a spare key.",
+       "zh": "房东有备用钥匙。"
+      },
+      {
+       "en": "I left a spare key with my neighbour.",
+       "zh": "我在邻居那儿放了把备用钥匙。"
+      }
+     ]
+    },
+    {
+     "w": "broken",
+     "zh": "坏了的",
+     "ex": [
+      {
+       "en": "The washing machine is broken.",
+       "zh": "洗衣机坏了。"
+      },
+      {
+       "en": "My door lock is broken.",
+       "zh": "我的门锁坏了。"
+      }
+     ]
+    },
+    {
+     "w": "maintenance",
+     "zh": "维护，维修",
+     "ex": [
+      {
+       "en": "Who is responsible for maintenance?",
+       "zh": "维修由谁负责？"
+      },
+      {
+       "en": "Maintenance work will be done on Monday.",
+       "zh": "维修工作周一进行。"
+      }
+     ]
+    },
+    {
+     "w": "urgent",
+     "zh": "紧急的",
+     "ex": [
+      {
+       "en": "Is it urgent, or can it wait until Monday?",
+       "zh": "很急吗，还是可以等到周一？"
+      },
+      {
+       "en": "Please report urgent repairs by phone.",
+       "zh": "紧急维修请打电话报修。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "post",
+   "title": "寄快递、取包裹",
+   "en": "Post and parcels",
+   "icon": "local_shipping",
+   "roleplay": "",
+   "dialogue": [
+    {
+     "who": "You",
+     "en": "Hi, I'd like to send this parcel to China.",
+     "zh": "您好，我想把这个包裹寄到中国。"
+    },
+    {
+     "who": "Clerk",
+     "en": "Sure. Could you put it on the scale? What's inside?",
+     "zh": "好的，放秤上吧。里面是什么？"
+    },
+    {
+     "who": "You",
+     "en": "Books and some clothes.",
+     "zh": "书和一些衣服。"
+    },
+    {
+     "who": "Clerk",
+     "en": "You'll need to fill in a customs form. Would you like it tracked?",
+     "zh": "需要填报关单。要可追踪的吗？"
+    },
+    {
+     "who": "You",
+     "en": "Yes, please. How long will it take?",
+     "zh": "要的。多久能到？"
+    },
+    {
+     "who": "Clerk",
+     "en": "About two weeks by standard post, or five days by express.",
+     "zh": "普通邮寄两周左右，快递五天。"
+    },
+    {
+     "who": "You",
+     "en": "Standard is fine. Also, I missed a delivery yesterday. I've got this card.",
+     "zh": "普通就行。另外我昨天错过了一个快递，这是通知卡。"
+    },
+    {
+     "who": "Clerk",
+     "en": "Let me see. You can collect it here with your ID.",
+     "zh": "我看看。您带身份证件在这里取就行。"
+    }
+   ],
+   "words": [
+    {
+     "w": "parcel",
+     "zh": "包裹",
+     "ex": [
+      {
+       "en": "I'm expecting a parcel today.",
+       "zh": "我今天有个包裹要到。"
+      },
+      {
+       "en": "The parcel was left with my neighbour.",
+       "zh": "包裹放在了邻居家。"
+      }
+     ]
+    },
+    {
+     "w": "customs",
+     "zh": "海关",
+     "ex": [
+      {
+       "en": "The parcel is stuck in customs.",
+       "zh": "包裹卡在海关了。"
+      },
+      {
+       "en": "You may have to pay customs duty on it.",
+       "zh": "可能要交关税。"
+      }
+     ]
+    },
+    {
+     "w": "tracking number",
+     "zh": "追踪单号",
+     "ex": [
+      {
+       "en": "Can you give me the tracking number?",
+       "zh": "能给我追踪单号吗？"
+      },
+      {
+       "en": "The tracking number doesn't work yet.",
+       "zh": "追踪单号还查不到。"
+      }
+     ]
+    },
+    {
+     "w": "delivery",
+     "zh": "投递，送货",
+     "ex": [
+      {
+       "en": "Delivery is free for orders over fifty euros.",
+       "zh": "满五十欧免运费。"
+      },
+      {
+       "en": "I missed the delivery because I was at work.",
+       "zh": "我在上班，错过了投递。"
+      }
+     ]
+    },
+    {
+     "w": "collect",
+     "zh": "领取",
+     "ex": [
+      {
+       "en": "You can collect your parcel at the post office.",
+       "zh": "你可以到邮局领包裹。"
+      },
+      {
+       "en": "When can I collect it?",
+       "zh": "我什么时候能取？"
+      }
+     ]
+    },
+    {
+     "w": "postage",
+     "zh": "邮费",
+     "ex": [
+      {
+       "en": "How much is the postage to China?",
+       "zh": "寄到中国邮费多少？"
+      },
+      {
+       "en": "Postage is included in the price.",
+       "zh": "价格已含邮费。"
+      }
+     ]
+    },
+    {
+     "w": "envelope",
+     "zh": "信封",
+     "ex": [
+      {
+       "en": "I need a large envelope for these documents.",
+       "zh": "这些文件我需要个大信封。"
+      },
+      {
+       "en": "Write the address on the front of the envelope.",
+       "zh": "地址写在信封正面。"
+      }
+     ]
+    },
+    {
+     "w": "stamp",
+     "zh": "邮票",
+     "ex": [
+      {
+       "en": "Two stamps for Europe, please.",
+       "zh": "两张寄欧洲的邮票。"
+      },
+      {
+       "en": "Do you sell stamps here?",
+       "zh": "这里卖邮票吗？"
+      }
+     ]
+    },
+    {
+     "w": "return",
+     "zh": "退回，退货",
+     "ex": [
+      {
+       "en": "I'd like to return this; it's the wrong size.",
+       "zh": "我想退货，尺码不对。"
+      },
+      {
+       "en": "Print the return label and drop the parcel at the post office.",
+       "zh": "打印退货标签，把包裹送到邮局。"
+      }
+     ]
+    },
+    {
+     "w": "signature",
+     "zh": "签名，签收",
+     "ex": [
+      {
+       "en": "This parcel needs a signature on delivery.",
+       "zh": "这个包裹需要签收。"
+      },
+      {
+       "en": "Can my neighbour give a signature for my parcel?",
+       "zh": "我的包裹可以让邻居代签吗？"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haircut",
+   "title": "理发",
+   "en": "Getting a haircut",
+   "icon": "content_cut",
+   "roleplay": "",
+   "dialogue": [
+    {
+     "who": "Hairdresser",
+     "en": "Hi, what are we doing today?",
+     "zh": "您好，今天怎么剪？"
+    },
+    {
+     "who": "You",
+     "en": "Just a trim, please. Not too short.",
+     "zh": "修一下就好，别太短。"
+    },
+    {
+     "who": "Hairdresser",
+     "en": "Sure. Shorter on the sides?",
+     "zh": "好的。两边短一点？"
+    },
+    {
+     "who": "You",
+     "en": "Yes, a bit shorter on the sides and a little off the top.",
+     "zh": "对，两边短一点，顶上稍微剪一点。"
+    },
+    {
+     "who": "Hairdresser",
+     "en": "And your fringe? Shall I keep it as it is?",
+     "zh": "刘海呢？保持原样？"
+    },
+    {
+     "who": "You",
+     "en": "Keep it as it is, please.",
+     "zh": "保持原样吧。"
+    },
+    {
+     "who": "Hairdresser",
+     "en": "Would you like a wash and a blow-dry?",
+     "zh": "要洗头吹干吗？"
+    },
+    {
+     "who": "You",
+     "en": "No, that's fine. Do I need to book next time, or can I just walk in?",
+     "zh": "不用了。下次要预约吗，还是直接来？"
+    },
+    {
+     "who": "Hairdresser",
+     "en": "Walk-ins are fine on weekdays, but book for Saturdays.",
+     "zh": "工作日直接来就行，周六最好预约。"
+    }
+   ],
+   "words": [
+    {
+     "w": "trim",
+     "zh": "修剪",
+     "ex": [
+      {
+       "en": "Just a trim, please.",
+       "zh": "修一下就好。"
+      },
+      {
+       "en": "I need a trim before the conference.",
+       "zh": "开会前我得修修头发。"
+      }
+     ]
+    },
+    {
+     "w": "sides",
+     "zh": "两边",
+     "ex": [
+      {
+       "en": "Short on the sides, please.",
+       "zh": "两边剪短。"
+      },
+      {
+       "en": "Could you take a bit more off the sides?",
+       "zh": "两边能再剪短一点吗？"
+      }
+     ]
+    },
+    {
+     "w": "fringe",
+     "zh": "刘海（美式说 bangs）",
+     "ex": [
+      {
+       "en": "I'd like to keep my fringe.",
+       "zh": "我想留着刘海。"
+      },
+      {
+       "en": "My fringe keeps getting in my eyes.",
+       "zh": "我的刘海老挡眼睛。"
+      }
+     ]
+    },
+    {
+     "w": "walk-in",
+     "zh": "不预约直接来的（客人）",
+     "ex": [
+      {
+       "en": "Do you take walk-ins?",
+       "zh": "不预约能直接来吗？"
+      },
+      {
+       "en": "Walk-ins usually wait about twenty minutes.",
+       "zh": "不预约的一般要等二十分钟左右。"
+      }
+     ]
+    },
+    {
+     "w": "parting",
+     "zh": "（头发）分缝",
+     "ex": [
+      {
+       "en": "Which side is your parting on?",
+       "zh": "你头发往哪边分？"
+      },
+      {
+       "en": "I usually have a side parting.",
+       "zh": "我一般侧分。"
+      }
+     ]
+    },
+    {
+     "w": "layers",
+     "zh": "（发型）层次",
+     "ex": [
+      {
+       "en": "Could you add some layers?",
+       "zh": "能剪出点层次吗？"
+      },
+      {
+       "en": "Layers would make it look lighter.",
+       "zh": "打薄出层次会显得轻盈一些。"
+      }
+     ]
+    },
+    {
+     "w": "blow-dry",
+     "zh": "吹干（造型）",
+     "ex": [
+      {
+       "en": "Would you like a blow-dry?",
+       "zh": "要吹干吗？"
+      },
+      {
+       "en": "The price includes a wash and blow-dry.",
+       "zh": "价格包括洗头和吹干。"
+      }
+     ]
+    },
+    {
+     "w": "clippers",
+     "zh": "电推子",
+     "ex": [
+      {
+       "en": "Number three clippers on the sides, please.",
+       "zh": "两边用三号推子推。"
+      },
+      {
+       "en": "Do you use clippers or scissors?",
+       "zh": "您用推子还是剪刀？"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gym",
+   "title": "健身、运动",
+   "en": "Gym and sports",
+   "icon": "fitness_center",
+   "roleplay": "",
+   "dialogue": [
+    {
+     "who": "Staff",
+     "en": "Hi, are you a member?",
+     "zh": "您好，您是会员吗？"
+    },
+    {
+     "who": "You",
+     "en": "Not yet. I'd like to sign up. What kind of membership do you offer?",
+     "zh": "还不是。我想办卡，有哪些会员？"
+    },
+    {
+     "who": "Staff",
+     "en": "Monthly or annual. Annual is cheaper, and university staff get a discount.",
+     "zh": "月卡或年卡。年卡更划算，大学员工有折扣。"
+    },
+    {
+     "who": "You",
+     "en": "Are classes included?",
+     "zh": "包括团课吗？"
+    },
+    {
+     "who": "Staff",
+     "en": "Yes, all group classes, like yoga and spinning. You book them in the app.",
+     "zh": "包括，所有团课，比如瑜伽、动感单车，在App里预约。"
+    },
+    {
+     "who": "You",
+     "en": "Is there a changing room with showers?",
+     "zh": "有带淋浴的更衣室吗？"
+    },
+    {
+     "who": "Staff",
+     "en": "Yes. The lockers need a coin or your own padlock.",
+     "zh": "有。储物柜要投币，或者用自己的挂锁。"
+    },
+    {
+     "who": "You",
+     "en": "Can I do a free trial first?",
+     "zh": "能先免费体验一次吗？"
+    },
+    {
+     "who": "Staff",
+     "en": "Of course. Here's a day pass.",
+     "zh": "当然，这是一张日票。"
+    }
+   ],
+   "words": [
+    {
+     "w": "membership",
+     "zh": "会员资格",
+     "ex": [
+      {
+       "en": "How much is the membership?",
+       "zh": "会员费多少？"
+      },
+      {
+       "en": "I cancelled my gym membership.",
+       "zh": "我把健身房会员退了。"
+      }
+     ]
+    },
+    {
+     "w": "sign up",
+     "zh": "报名，注册",
+     "ex": [
+      {
+       "en": "I signed up for a yoga class.",
+       "zh": "我报了个瑜伽课。"
+      },
+      {
+       "en": "Sign up online to get a discount.",
+       "zh": "网上报名有折扣。"
+      }
+     ]
+    },
+    {
+     "w": "class",
+     "zh": "（健身）课",
+     "ex": [
+      {
+       "en": "The spinning class is full.",
+       "zh": "动感单车课满了。"
+      },
+      {
+       "en": "There's a running class on Tuesday evenings.",
+       "zh": "周二晚上有跑步课。"
+      }
+     ]
+    },
+    {
+     "w": "locker",
+     "zh": "储物柜",
+     "ex": [
+      {
+       "en": "Leave your bag in a locker.",
+       "zh": "把包放在储物柜里。"
+      },
+      {
+       "en": "The lockers need a one-euro coin.",
+       "zh": "储物柜要投一欧硬币。"
+      }
+     ]
+    },
+    {
+     "w": "changing room",
+     "zh": "更衣室",
+     "ex": [
+      {
+       "en": "The changing rooms are downstairs.",
+       "zh": "更衣室在楼下。"
+      },
+      {
+       "en": "Is there a hair dryer in the changing room?",
+       "zh": "更衣室有吹风机吗？"
+      }
+     ]
+    },
+    {
+     "w": "free trial",
+     "zh": "免费体验",
+     "ex": [
+      {
+       "en": "Is there a free trial?",
+       "zh": "可以免费体验吗？"
+      },
+      {
+       "en": "I did a free trial before I joined.",
+       "zh": "我入会前先免费体验过。"
+      }
+     ]
+    },
+    {
+     "w": "work out",
+     "zh": "锻炼",
+     "ex": [
+      {
+       "en": "I usually work out before work.",
+       "zh": "我一般上班前锻炼。"
+      },
+      {
+       "en": "How often do you work out?",
+       "zh": "你多久锻炼一次？"
+      }
+     ]
+    },
+    {
+     "w": "injury",
+     "zh": "伤",
+     "ex": [
+      {
+       "en": "I've got a knee injury, so no running for now.",
+       "zh": "我膝盖受伤了，暂时不能跑步。"
+      },
+      {
+       "en": "Warm up properly to avoid injuries.",
+       "zh": "好好热身，避免受伤。"
+      }
+     ]
+    },
+    {
+     "w": "stretch",
+     "zh": "拉伸",
+     "ex": [
+      {
+       "en": "Don't forget to stretch after running.",
+       "zh": "跑完别忘了拉伸。"
+      },
+      {
+       "en": "Stretching helps my back after a long day at the desk.",
+       "zh": "坐了一天之后拉伸对我的背有好处。"
+      }
+     ]
+    },
+    {
+     "w": "team",
+     "zh": "队",
+     "ex": [
+      {
+       "en": "Our department has a football team.",
+       "zh": "我们系有支足球队。"
+      },
+      {
+       "en": "Do you want to join the volleyball team?",
+       "zh": "你想加入排球队吗？"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "travel",
+   "title": "订酒店、坐飞机",
+   "en": "Hotels and flights",
+   "icon": "flight",
+   "roleplay": "",
+   "dialogue": [
+    {
+     "who": "You",
+     "en": "Hi, I'd like to book a single room for three nights, from the 12th to the 15th.",
+     "zh": "您好，我想订个单人间，12号到15号，住三晚。"
+    },
+    {
+     "who": "Receptionist",
+     "en": "Certainly. Breakfast is fifteen euros extra per day.",
+     "zh": "好的。早餐每天另加十五欧。"
+    },
+    {
+     "who": "You",
+     "en": "That's fine. What time is check-out?",
+     "zh": "可以。几点退房？"
+    },
+    {
+     "who": "Receptionist",
+     "en": "Eleven o'clock. You can leave your luggage with us afterwards.",
+     "zh": "十一点。退房后行李可以寄存在这里。"
+    },
+    {
+     "who": "You",
+     "en": "Great. Is the booking refundable if my plans change?",
+     "zh": "好的。如果行程有变，这个预订能退吗？"
+    },
+    {
+     "who": "Receptionist",
+     "en": "Yes, free cancellation up to forty-eight hours before arrival.",
+     "zh": "可以，入住前四十八小时内免费取消。"
+    },
+    {
+     "who": "Agent",
+     "en": "Window or aisle seat?",
+     "zh": "靠窗还是靠过道？"
+    },
+    {
+     "who": "You",
+     "en": "An aisle seat, please. Can I take this bag on board as carry-on?",
+     "zh": "靠过道。这个包能随身带上飞机吗？"
+    },
+    {
+     "who": "Agent",
+     "en": "Yes, that size is fine. Here's your boarding pass. Boarding starts at gate twelve at ten fifteen.",
+     "zh": "可以，这个尺寸没问题。这是登机牌，十点一刻在十二号登机口登机。"
+    }
+   ],
+   "words": [
+    {
+     "w": "single room",
+     "zh": "单人间",
+     "ex": [
+      {
+       "en": "A single room for two nights, please.",
+       "zh": "一个单人间，住两晚。"
+      },
+      {
+       "en": "Single rooms in this hotel are quite small.",
+       "zh": "这家酒店的单人间挺小的。"
+      }
+     ]
+    },
+    {
+     "w": "check-out",
+     "zh": "退房",
+     "ex": [
+      {
+       "en": "Can I have a late check-out?",
+       "zh": "能晚点退房吗？"
+      },
+      {
+       "en": "Check-out is at eleven.",
+       "zh": "十一点退房。"
+      }
+     ]
+    },
+    {
+     "w": "luggage",
+     "zh": "行李",
+     "ex": [
+      {
+       "en": "Can I leave my luggage here after check-out?",
+       "zh": "退房后能把行李寄存在这儿吗？"
+      },
+      {
+       "en": "My luggage didn't arrive.",
+       "zh": "我的行李没到。"
+      }
+     ]
+    },
+    {
+     "w": "refundable",
+     "zh": "可退款的",
+     "ex": [
+      {
+       "en": "Is this ticket refundable?",
+       "zh": "这张票能退吗？"
+      },
+      {
+       "en": "The cheapest fare is non-refundable.",
+       "zh": "最便宜的票价不能退。"
+      }
+     ]
+    },
+    {
+     "w": "cancellation",
+     "zh": "取消",
+     "ex": [
+      {
+       "en": "There's free cancellation until Friday.",
+       "zh": "周五前可免费取消。"
+      },
+      {
+       "en": "There's a cancellation fee of twenty euros.",
+       "zh": "取消要收二十欧手续费。"
+      }
+     ]
+    },
+    {
+     "w": "boarding pass",
+     "zh": "登机牌",
+     "ex": [
+      {
+       "en": "Here's my boarding pass.",
+       "zh": "这是我的登机牌。"
+      },
+      {
+       "en": "I'll download my boarding pass to my phone.",
+       "zh": "我把登机牌下载到手机上。"
+      }
+     ]
+    },
+    {
+     "w": "carry-on",
+     "zh": "随身行李",
+     "ex": [
+      {
+       "en": "Is this bag OK as carry-on?",
+       "zh": "这个包能当随身行李吗？"
+      },
+      {
+       "en": "Only one carry-on bag is allowed.",
+       "zh": "只能带一件随身行李。"
+      }
+     ]
+    },
+    {
+     "w": "layover",
+     "zh": "中转停留",
+     "ex": [
+      {
+       "en": "I have a three-hour layover in Frankfurt.",
+       "zh": "我在法兰克福中转停留三小时。"
+      },
+      {
+       "en": "A short layover is risky if the first flight is late.",
+       "zh": "如果第一程晚点，中转时间太短有风险。"
+      }
+     ]
+    },
+    {
+     "w": "aisle seat",
+     "zh": "靠过道的座位",
+     "ex": [
+      {
+       "en": "Could I have an aisle seat?",
+       "zh": "能给我靠过道的座位吗？"
+      },
+      {
+       "en": "I prefer an aisle seat on long flights.",
+       "zh": "长途飞行我喜欢坐过道。"
+      }
+     ]
+    },
+    {
+     "w": "jet lag",
+     "zh": "时差反应",
+     "ex": [
+      {
+       "en": "I'm still suffering from jet lag.",
+       "zh": "我还在倒时差。"
+      },
+      {
+       "en": "Jet lag is worse when I fly east.",
+       "zh": "往东飞时差反应更厉害。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emergency",
+   "title": "紧急情况",
+   "en": "Emergencies",
+   "icon": "emergency",
+   "roleplay": "",
+   "dialogue": [
+    {
+     "who": "You",
+     "en": "Hello, I need an ambulance. My colleague fell down the stairs and can't move his leg.",
+     "zh": "喂，我需要救护车。我同事从楼梯上摔下来，腿动不了。"
+    },
+    {
+     "who": "Operator",
+     "en": "Is he conscious and breathing?",
+     "zh": "他有意识吗？有呼吸吗？"
+    },
+    {
+     "who": "You",
+     "en": "Yes, he's conscious, but he's in a lot of pain.",
+     "zh": "有意识，但非常疼。"
+    },
+    {
+     "who": "Operator",
+     "en": "What's the address?",
+     "zh": "地址是哪里？"
+    },
+    {
+     "who": "You",
+     "en": "Building five, Science Park, second floor. I'll wait at the entrance.",
+     "zh": "科学园五号楼二楼。我在门口等。"
+    },
+    {
+     "who": "Operator",
+     "en": "Don't move him. The ambulance is on its way.",
+     "zh": "不要挪动他，救护车已经出发了。"
+    },
+    {
+     "who": "Nurse",
+     "en": "Are you a relative?",
+     "zh": "您是家属吗？"
+    },
+    {
+     "who": "You",
+     "en": "No, a colleague. I'll call his wife now.",
+     "zh": "不是，我是同事。我现在给他妻子打电话。"
+    }
+   ],
+   "words": [
+    {
+     "w": "emergency",
+     "zh": "紧急情况",
+     "ex": [
+      {
+       "en": "In an emergency in Europe, call one-one-two.",
+       "zh": "在欧洲遇到紧急情况打112。"
+      },
+      {
+       "en": "Is this an emergency, or can it wait until tomorrow?",
+       "zh": "这是紧急情况吗，还是可以等到明天？"
+      }
+     ]
+    },
+    {
+     "w": "ambulance",
+     "zh": "救护车",
+     "ex": [
+      {
+       "en": "Call an ambulance!",
+       "zh": "快叫救护车！"
+      },
+      {
+       "en": "The ambulance arrived in ten minutes.",
+       "zh": "救护车十分钟就到了。"
+      }
+     ]
+    },
+    {
+     "w": "conscious",
+     "zh": "有意识的，清醒的",
+     "ex": [
+      {
+       "en": "Is he conscious?",
+       "zh": "他有意识吗？"
+      },
+      {
+       "en": "She was conscious but confused.",
+       "zh": "她有意识，但有点糊涂。"
+      }
+     ]
+    },
+    {
+     "w": "injured",
+     "zh": "受伤的",
+     "ex": [
+      {
+       "en": "Is anyone injured?",
+       "zh": "有人受伤吗？"
+      },
+      {
+       "en": "He injured his wrist playing football.",
+       "zh": "他踢球伤了手腕。"
+      }
+     ]
+    },
+    {
+     "w": "A&E",
+     "zh": "急诊室（美式说 emergency room, ER）",
+     "ex": [
+      {
+       "en": "We spent four hours in A&E last night.",
+       "zh": "我们昨晚在急诊室待了四个小时。"
+      },
+      {
+       "en": "Go to A&E if the pain gets worse.",
+       "zh": "如果更疼了就去急诊。"
+      }
+     ]
+    },
+    {
+     "w": "first aid",
+     "zh": "急救",
+     "ex": [
+      {
+       "en": "Is there a first aid kit in the lab?",
+       "zh": "实验室有急救箱吗？"
+      },
+      {
+       "en": "I did a first aid course last year.",
+       "zh": "我去年上过急救课。"
+      }
+     ]
+    },
+    {
+     "w": "fire alarm",
+     "zh": "火警警报",
+     "ex": [
+      {
+       "en": "The fire alarm went off during the seminar.",
+       "zh": "研讨会时火警响了。"
+      },
+      {
+       "en": "There's a fire alarm test every Monday at ten.",
+       "zh": "每周一十点测试火警。"
+      }
+     ]
+    },
+    {
+     "w": "evacuate",
+     "zh": "疏散",
+     "ex": [
+      {
+       "en": "Evacuate the building by the nearest exit.",
+       "zh": "从最近的出口疏散。"
+      },
+      {
+       "en": "We had to evacuate because of a gas leak.",
+       "zh": "因为燃气泄漏我们只好疏散。"
+      }
+     ]
+    },
+    {
+     "w": "report",
+     "zh": "报告，报案",
+     "ex": [
+      {
+       "en": "I'd like to report a stolen bike.",
+       "zh": "我想报案，自行车被偷了。"
+      },
+      {
+       "en": "You should report the accident to your manager.",
+       "zh": "你应该把事故报告给主管。"
+      }
+     ]
+    },
+    {
+     "w": "insurance claim",
+     "zh": "保险理赔",
+     "ex": [
+      {
+       "en": "I need a police report for the insurance claim.",
+       "zh": "保险理赔需要报案证明。"
+      },
+      {
+       "en": "How long does an insurance claim take?",
+       "zh": "保险理赔要多久？"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recycling",
+   "title": "垃圾分类",
+   "en": "Rubbish and recycling",
+   "icon": "recycling",
+   "roleplay": "",
+   "dialogue": [
+    {
+     "who": "Neighbour",
+     "en": "Hi! Just so you know, the rubbish is collected on Tuesday mornings.",
+     "zh": "嗨！告诉你一声，垃圾周二早上收。"
+    },
+    {
+     "who": "You",
+     "en": "Thanks! What about recycling?",
+     "zh": "谢谢！可回收的呢？"
+    },
+    {
+     "who": "Neighbour",
+     "en": "Paper goes in the blue bin, plastic and cans in the orange bags, and glass goes to the bottle bank on the corner.",
+     "zh": "纸放蓝桶，塑料和易拉罐放橙色袋子，玻璃送到拐角的玻璃回收箱。"
+    },
+    {
+     "who": "You",
+     "en": "And food waste?",
+     "zh": "厨余呢？"
+    },
+    {
+     "who": "Neighbour",
+     "en": "The green bin, for food and garden waste. Bulky waste like old furniture needs a special collection.",
+     "zh": "绿桶，放厨余和园林垃圾。旧家具这类大件垃圾要预约专门收运。"
+    },
+    {
+     "who": "You",
+     "en": "How do I arrange that?",
+     "zh": "怎么预约？"
+    },
+    {
+     "who": "Neighbour",
+     "en": "Book it on the council website. It's free twice a year.",
+     "zh": "在市政网站上预约，一年两次免费。"
+    }
+   ],
+   "words": [
+    {
+     "w": "rubbish",
+     "zh": "垃圾（美式说 trash/garbage）",
+     "ex": [
+      {
+       "en": "Could you take the rubbish out?",
+       "zh": "你能把垃圾拿出去吗？"
+      },
+      {
+       "en": "Rubbish is collected on Tuesdays.",
+       "zh": "垃圾每周二收。"
+      }
+     ]
+    },
+    {
+     "w": "recycling",
+     "zh": "可回收物；回收",
+     "ex": [
+      {
+       "en": "Recycling goes in the blue bin.",
+       "zh": "可回收物放蓝桶。"
+      },
+      {
+       "en": "We sort our recycling every weekend.",
+       "zh": "我们每周末整理可回收物。"
+      }
+     ]
+    },
+    {
+     "w": "bin",
+     "zh": "垃圾桶",
+     "ex": [
+      {
+       "en": "Put it in the green bin.",
+       "zh": "放进绿桶。"
+      },
+      {
+       "en": "The bins are emptied every week.",
+       "zh": "垃圾桶每周清空一次。"
+      }
+     ]
+    },
+    {
+     "w": "food waste",
+     "zh": "厨余垃圾",
+     "ex": [
+      {
+       "en": "Food waste goes in the green bin.",
+       "zh": "厨余垃圾放绿桶。"
+      },
+      {
+       "en": "We try to reduce food waste.",
+       "zh": "我们尽量少浪费食物。"
+      }
+     ]
+    },
+    {
+     "w": "collection",
+     "zh": "收运",
+     "ex": [
+      {
+       "en": "The next collection is on Tuesday.",
+       "zh": "下次收运是周二。"
+      },
+      {
+       "en": "Collections are delayed because of the holiday.",
+       "zh": "因为放假，收运推迟了。"
+      }
+     ]
+    },
+    {
+     "w": "bulky waste",
+     "zh": "大件垃圾",
+     "ex": [
+      {
+       "en": "Old sofas count as bulky waste.",
+       "zh": "旧沙发算大件垃圾。"
+      },
+      {
+       "en": "Book a bulky waste collection online.",
+       "zh": "在网上预约大件垃圾收运。"
+      }
+     ]
+    },
+    {
+     "w": "council",
+     "zh": "市政当局",
+     "ex": [
+      {
+       "en": "The council website has the collection calendar.",
+       "zh": "市政网站上有收运日历。"
+      },
+      {
+       "en": "I called the council about the broken streetlight.",
+       "zh": "我打电话给市政部门说路灯坏了。"
+      }
+     ]
+    },
+    {
+     "w": "packaging",
+     "zh": "包装",
+     "ex": [
+      {
+       "en": "There's too much plastic packaging.",
+       "zh": "塑料包装太多了。"
+      },
+      {
+       "en": "Flatten cardboard packaging before you recycle it.",
+       "zh": "纸箱包装压平了再回收。"
+      }
+     ]
+    },
+    {
+     "w": "bottle bank",
+     "zh": "玻璃瓶回收箱",
+     "ex": [
+      {
+       "en": "Take the empty bottles to the bottle bank.",
+       "zh": "把空瓶送到玻璃回收箱。"
+      },
+      {
+       "en": "The bottle bank is next to the supermarket.",
+       "zh": "玻璃回收箱在超市旁边。"
+      }
+     ]
+    },
+    {
+     "w": "neighbour",
+     "zh": "邻居（美式拼 neighbor）",
+     "ex": [
+      {
+       "en": "Our neighbours are very friendly.",
+       "zh": "我们的邻居很友好。"
+      },
+      {
+       "en": "I asked my neighbour to water the plants.",
+       "zh": "我请邻居帮忙浇花。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

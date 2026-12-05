@@ -16,7 +16,7 @@ const practiceGroups = <String, String>{
 };
 
 String practiceGroupOf(String kind) => switch (kind) {
-      'review' || 'notebook' => 'review',
+      'review' || 'notebook' || 'vocab' => 'review',
       'read' || 'retell' => 'read',
       'interview' || 'roleplay' => 'talk',
       'diary' || 'answers' || 'rehearsal' || 'mistakes' || 'patterns' || 'capsule' => 'speak',

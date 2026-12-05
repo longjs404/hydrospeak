@@ -188,10 +188,13 @@ void _paintNoteIcon(Canvas canvas, Offset at, double size, Color color) {
 ///
 /// 显示的是 Hub 给的“去掉应用标注的副本”，应用自己画这些标注，所以不会画两遍；改了、删了也马上看得到。
 class PdfAnnotatorPage extends StatefulWidget {
-  const PdfAnnotatorPage({super.key, required this.paper, this.file});
+  const PdfAnnotatorPage({super.key, required this.paper, this.file, this.initialPage});
 
   /// 文献（至少有 id、title）
   final Map<String, dynamic> paper;
+
+  /// 打开到哪一页（从论文原句跳过来时）；不给就回到上次看到的地方。
+  final int? initialPage;
 
   /// 直接打开本机文件（测试用）；不给就经 Hub 取。
   final File? file;
@@ -923,7 +926,7 @@ class PdfAnnotatorPageState extends State<PdfAnnotatorPage> with PracticeTimer {
     final viewer = PdfViewer.file(
       file!.path,
       controller: controller,
-      initialPageNumber: app.settings.local('pdf_page_$rid', 1),
+      initialPageNumber: widget.initialPage ?? app.settings.local('pdf_page_$rid', 1),
       params: PdfViewerParams(
         backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
         textSelectionParams: PdfTextSelectionParams(
