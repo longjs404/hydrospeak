@@ -290,13 +290,26 @@ class HubClient {
       _send('GET', '/api/papers/$id/text', wait: const Duration(seconds: 90));
 
   /// 下载 PDF 原文（含已写入的生词标注）到本机文件。
-  Future<File> downloadPdf(int id, File target) async {
-    final r = await raw('GET', '/api/papers/$id/pdf', wait: const Duration(seconds: 120));
+  /// [clean] 为 true 时下载去掉应用标注的副本（应用里自己画这些标注）。返回文件，版本写在 [target].version 旁边的文件里由调用方管。
+  Future<File> downloadPdf(int id, File target, {bool clean = false}) async {
+    final r = await raw('GET', '/api/papers/$id/pdf', query: {if (clean) 'clean': '1'}, wait: const Duration(seconds: 180));
     _check(r);
     await target.parent.create(recursive: true);
-    await target.writeAsBytes(r.bytes, flush: true);
+    final tmp = File('${target.path}.part');
+    await tmp.writeAsBytes(r.bytes, flush: true);
+    await tmp.rename(target.path);
     return target;
   }
+
+  /// PDF 的版本（文件大小和修改时间）：没变就不用重新下载。
+  Future<String> pdfVersion(int id, {bool clean = true}) async =>
+      asStr((await _send('GET', '/api/papers/$id/pdf/version', query: {if (clean) 'clean': '1'}))['v']);
+
+  /// 应用标注写进这篇 PDF 的进度：{pending: 还没写进去的条数, error: 写不进去的原因}。
+  Future<Map<String, dynamic>> paperAnnotStatus(int id) => _send('GET', '/api/papers/$id/annots');
+
+  /// 让 Hub 马上把同步过去的标注写进 PDF。
+  Future<Map<String, dynamic>> applyAnnots() => _send('POST', '/api/annots/apply', wait: const Duration(seconds: 120));
 
   /// 这篇论文值得标注的术语和难词（Hub 按词典、术语库和“已认识”名单挑选）。
   Future<Map<String, dynamic>> vocab(int id, {int level = 0, bool terms = true, bool words = true}) =>

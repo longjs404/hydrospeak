@@ -44,7 +44,10 @@ def _fitz():
 
 
 def _ours(annot) -> bool:
+    """生词标注（不含在应用里手动做的标注，那些的 /NM 以 hs- 开头）。"""
     info = annot.info or {}
+    if str(info.get("id", "")).startswith("hs-"):
+        return False
     return info.get("title") == MARK or str(info.get("subject", "")).startswith(MARK)
 
 

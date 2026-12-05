@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:path_provider/path_provider.dart';
 
 import '../../app_state.dart';
 import '../../core/numbers.dart';
@@ -14,6 +12,7 @@ import '../listen/podcast_page.dart';
 import '../speak/phrasebank_page.dart';
 import 'lookup_sheets.dart';
 import 'papers_page.dart';
+import 'pdf_annotator_page.dart';
 import 'retell_page.dart';
 import 'vocab.dart';
 
@@ -186,7 +185,7 @@ class _ReaderPageState extends State<ReaderPage> with PracticeTimer {
       final results = await Future.wait([hub.paper(id), hub.paperText(id)]);
       final text = results[1];
       if (asStr(text['status']) != 'ok') {
-        throw Exception(asStr(text['status']) == 'no_text_layer' ? '这个 PDF 是扫描件，没有文字层，无法逐段阅读。可以点右上角打开 PDF。' : 'PDF 读取失败：${asStr(text['error'])}');
+        throw Exception(asStr(text['status']) == 'no_text_layer' ? '这个 PDF 是扫描件，没有文字层，无法逐段阅读。可以打开 PDF 原文，用手写和便签做标注。' : 'PDF 读取失败：${asStr(text['error'])}');
       }
       if (!mounted) return;
       final p = asList(text['paras']).map(asMap).toList();
@@ -281,19 +280,9 @@ class _ReaderPageState extends State<ReaderPage> with PracticeTimer {
     );
   }
 
-  Future<void> _openPdf() async {
-    final hub = app.hub();
-    if (hub == null) return;
-    showMessage(context, '正在取 PDF…');
-    try {
-      final dir = await getTemporaryDirectory();
-      final f = await hub.downloadPdf(id, File('${dir.path}/hydrospeak_pdf/paper_$id.pdf'));
-      final err = await openLocalFile(f.path, mime: 'application/pdf');
-      if (err != null && mounted) showMessage(context, err);
-    } on Exception catch (e) {
-      if (mounted) showMessage(context, '$e');
-    }
-  }
+  /// 在应用里打开 PDF：可以高亮、划线、批注、手写，标注同步后写进 PDF 原文件。
+  Future<void> _openPdf() => Navigator.push(
+      context, MaterialPageRoute<void>(builder: (_) => PdfAnnotatorPage(paper: {...widget.paper, 'title': title})));
 
   Widget _contextMenu(BuildContext context, EditableTextState state, int i) {
     final value = state.textEditingValue;
@@ -345,7 +334,7 @@ class _ReaderPageState extends State<ReaderPage> with PracticeTimer {
             ),
             onPressed: _openVocabPanel,
           ),
-          IconButton(tooltip: '打开 PDF', icon: const Icon(Icons.picture_as_pdf_outlined), onPressed: _openPdf),
+          IconButton(tooltip: 'PDF 原文（可高亮、批注、手写）', icon: const Icon(Icons.picture_as_pdf_outlined), onPressed: _openPdf),
           PopupMenuButton<String>(
             onSelected: (v) {
               switch (v) {

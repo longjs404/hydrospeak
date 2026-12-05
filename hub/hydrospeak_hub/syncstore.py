@@ -132,6 +132,25 @@ class SyncStore:
                 pass
         return out
 
+    def docs(self, coll: str) -> dict:
+        """某个文档集合的最新状态（按时间戳、事件 id 后写者胜，和应用端一致）：
+        {文档 id: (版本, 数据或 None)}；None 表示已删除。版本是“时间戳:事件 id”。"""
+        needle = f'%"coll":"{coll}"%'
+        with self._connect() as c:
+            rows = c.execute("SELECT data, ts, id FROM events WHERE type = 'doc.put' AND data LIKE ? ORDER BY ts, id",
+                             (needle,)).fetchall()
+        out: dict = {}
+        for d, ts, eid in rows:
+            try:
+                data = json.loads(d)
+            except ValueError:
+                continue
+            if data.get("coll") != coll or not isinstance(data.get("id"), str):
+                continue
+            body = None if data.get("deleted") else data.get("data")
+            out[data["id"]] = (f"{ts}:{eid}", body if isinstance(body, dict) or body is None else None)
+        return out
+
     def devices(self) -> list:
         with self._connect() as con:
             rows = con.execute("select d.device_id, d.name, d.platform, d.last_seen, "

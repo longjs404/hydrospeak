@@ -17,6 +17,7 @@ from .library import Library, LibraryError
 from .netinfo import addresses
 from .syncstore import SyncError, SyncStore
 from .terms import TermJob
+from .user_annots import COLL as ANNOT_COLL, AnnotApplier, PdfVersions, clean_copy, version_of
 
 
 def create_app(cfg: dict, home: Path) -> FastAPI:
@@ -24,7 +25,14 @@ def create_app(cfg: dict, home: Path) -> FastAPI:
     store = SyncStore(Path(home) / "sync.db")
     library = Library(cfg["library"], Path(home) / "cache")
     terms = TermJob(library, Path(home) / "cache" / "terms", cfg["library"].get("own_docs_dir") or "")
+    backups = Path(home) / "pdf_backup"
+    pdf_versions = PdfVersions(Path(home))
+    applier = AnnotApplier(store, library, Path(home), backups if cfg.get("annotate", {}).get("backup", True) else None,
+                           pdf_versions)
     app.state.store, app.state.library, app.state.terms, app.state.cfg = store, library, terms, cfg
+    app.state.applier = applier
+    if cfg.get("server", {}).get("background", True):
+        applier.schedule(5.0)                      # 启动后把上次没写进去的标注补写
 
     def auth(authorization: str | None = Header(default=None), token: str | None = Query(default=None)) -> None:
         given = ""
@@ -77,10 +85,14 @@ def create_app(cfg: dict, home: Path) -> FastAPI:
     @app.post("/api/sync/push", dependencies=[Depends(auth)])
     def push(body: dict = Body(...)):
         try:
-            return store.push(body.get("device_id"), body.get("events") or [], body.get("device_name") or "",
-                              body.get("platform") or "")
+            res = store.push(body.get("device_id"), body.get("events") or [], body.get("device_name") or "",
+                             body.get("platform") or "")
         except SyncError as e:
             raise HTTPException(status_code=400, detail=str(e))
+        if any(isinstance(ev, dict) and ev.get("type") == "doc.put" and (ev.get("data") or {}).get("coll") == ANNOT_COLL
+               for ev in body.get("events") or []):
+            applier.schedule(2.0)                  # 有新的 PDF 标注：过两秒写进原文件
+        return res
 
     @app.get("/api/sync/pull", dependencies=[Depends(auth)])
     def pull(after: int = 0, limit: int = 1000, exclude: str = "", device_name: str = "", platform: str = ""):
@@ -122,14 +134,50 @@ def create_app(cfg: dict, home: Path) -> FastAPI:
     def paper_text(rid: int):
         return lib_call(library.paper_text, rid)
 
-    @app.get("/api/papers/{rid}/pdf", dependencies=[Depends(auth)])
-    def paper_pdf(rid: int):
+    clean_dir = Path(home) / "cache" / "clean_pdf"
+
+    def pdf_for(rid: int, clean: bool) -> Path:
         path = lib_call(library.pdf_file, rid)
+        if not clean:
+            return path
+        try:
+            return clean_copy(path, clean_dir / str(rid))
+        except Exception as e:  # noqa: BLE001  打不开就给原文件
+            if isinstance(e, HTTPException):
+                raise
+            return path
+
+    def pdf_version(rid: int, clean: bool) -> str:
+        path = lib_call(library.pdf_file, rid)
+        return "c" + pdf_versions.effective(path) if clean else version_of(path)
+
+    @app.get("/api/papers/{rid}/pdf", dependencies=[Depends(auth)])
+    def paper_pdf(rid: int, clean: int = 0):
+        """clean=1：去掉应用标注的副本（应用里自己画这些标注）。"""
+        v = pdf_version(rid, bool(clean))
+        path = pdf_for(rid, bool(clean))
         return FileResponse(path, media_type="application/pdf", filename=f"paper-{rid}.pdf",
-                            content_disposition_type="inline")
+                            content_disposition_type="inline", headers={"X-PDF-Version": v})
+
+    @app.get("/api/papers/{rid}/pdf/version", dependencies=[Depends(auth)])
+    def paper_pdf_version(rid: int, clean: int = 0):
+        """版本没变就不用重新下载。clean=1 时，Hub 自己写入应用标注不算变化。"""
+        return {"v": pdf_version(rid, bool(clean))}
+
+    # ---------- 应用里做的 PDF 标注：写进原文件的进度 ----------
+    @app.get("/api/annots/status", dependencies=[Depends(auth)])
+    def annots_status():
+        return applier.status()
+
+    @app.get("/api/papers/{rid}/annots", dependencies=[Depends(auth)])
+    def paper_annots_status(rid: int):
+        return applier.status(rid)
+
+    @app.post("/api/annots/apply", dependencies=[Depends(auth)])
+    def annots_apply():
+        return applier.run()
 
     # ---------- 生词：挑选、写入 PDF ----------
-    backups = Path(home) / "pdf_backup"
     index_path = Path(home) / "cache" / "annotations.json"
 
     def annot_index() -> dict:
