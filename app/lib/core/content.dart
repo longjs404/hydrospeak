@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'util.dart';
+import 'wordbooks.dart';
 
 class GlossaryEntry {
   GlossaryEntry(this.en, this.zh, this.note);
@@ -165,12 +166,24 @@ class DrillSection {
 }
 
 class Content {
-  Content({required this.glossary, required this.groups, required this.scenarios, required this.drills});
+  Content(
+      {required this.glossary,
+      required this.groups,
+      required this.scenarios,
+      required this.drills,
+      this.wordbooks = const []});
 
-  factory Content.fromJson({required String glossary, required String scenarios, required String drills}) {
+  /// [wordbooks] 是 assets/content/wordbooks.json，[lifeVocab] 是 life_vocab.json（编成“出国生活词汇”一本）。
+  factory Content.fromJson(
+      {required String glossary,
+      required String scenarios,
+      required String drills,
+      String? wordbooks,
+      String? lifeVocab}) {
     final s = asMap(jsonDecode(scenarios));
     final d = asMap(jsonDecode(drills));
     return Content(
+      wordbooks: parseBuiltinBooks(wordbooks, lifeVocab),
       glossary: Glossary.fromJson(glossary),
       groups: [
         for (final g in asList(s['groups']).map(asMap))
@@ -189,6 +202,9 @@ class Content {
   final List<ScenarioGroup> groups;
   final List<Scenario> scenarios;
   final List<DrillSection> drills;
+
+  /// 内置单词本（默认那本在前）。
+  final List<WordBook> wordbooks;
 
   List<Scenario> inGroup(String id) => scenarios.where((s) => s.group == id).toList();
 }

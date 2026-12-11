@@ -12,6 +12,8 @@ Content loadContent() => Content.fromJson(
       glossary: File('assets/content/glossary.json').readAsStringSync(),
       scenarios: File('assets/content/scenarios.json').readAsStringSync(),
       drills: File('assets/content/drills.json').readAsStringSync(),
+      wordbooks: File('assets/content/wordbooks.json').readAsStringSync(),
+      lifeVocab: File('assets/content/life_vocab.json').readAsStringSync(),
     );
 
 Future<AppState> pumpApp(WidgetTester tester, {Size size = const Size(420, 900)}) async {
