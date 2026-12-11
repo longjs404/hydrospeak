@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -12,6 +13,7 @@ import '../services/clip_watcher.dart';
 import '../services/hub.dart';
 import '../services/llm.dart';
 import '../services/relay.dart';
+import '../services/url_scheme.dart';
 import 'common.dart';
 import 'scan_page.dart';
 import 'speak/place_dialog.dart';
@@ -37,6 +39,10 @@ class SettingsPage extends StatelessWidget {
         _VocabSection(app: app),
         const SectionTitle('服务（只需在一台设备上填写，自动加密同步到另外两台）'),
         _ProvidersSection(app: app),
+        if (Platform.isWindows || app.linkhub.enabled) ...[
+          const SectionTitle('联动（同一台电脑上的 LitDesk、ResearchNote、ReviewMe）'),
+          _LinkSection(app: app),
+        ],
         const SectionTitle('关于'),
         Card(
           child: Column(children: [
@@ -759,4 +765,93 @@ class _ProvidersSectionState extends State<_ProvidersSection> {
             child: FilledButton.icon(onPressed: _save, icon: const Icon(Icons.save), label: const Text('保存服务设置')),
           ),
       ]);
+}
+
+/// 联动：LitDesk 里选的原句进句子本，练习记录给 ReviewMe 复盘，hydrospeak:// 链接打开精读和句子本（docs/LINKAGE.md）。
+class _LinkSection extends StatelessWidget {
+  const _LinkSection({required this.app});
+
+  final AppState app;
+
+  static const _names = {'litdesk': 'LitDesk', 'researchnote': 'ResearchNote', 'reviewme': 'ReviewMe'};
+
+  Future<void> _pickDir(BuildContext context) async {
+    final hub = app.linkhub;
+    final uri = await FilePicker.pickDirectory(
+        dialogTitle: '选择联动目录（几个软件设成同一个）', initialDirectory: Directory(hub.dir).existsSync() ? hub.dir : null);
+    if (uri == null) return;
+    hub.dir = uri.scheme == 'file' ? uri.toFilePath() : uri.toString();
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: app.linkhub,
+        builder: (context, _) {
+          final hub = app.linkhub;
+          final apps = hub.enabled ? hub.apps() : const <String, Map<String, dynamic>>{};
+          final theme = Theme.of(context);
+          return Card(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              SwitchListTile(
+                title: const Text('开启联动'),
+                subtitle: const Text('LitDesk 里选的原句自动进句子本；每天的练习记录交给 ReviewMe 复盘；别的软件里能直接打开这里的精读和句子本'),
+                value: hub.enabled,
+                onChanged: (v) => hub.enabled = v,
+              ),
+              if (hub.enabled) ...[
+                ListTile(
+                  leading: const Icon(Icons.folder_outlined),
+                  title: const Text('联动目录'),
+                  subtitle: Text('${hub.dir}\n几个软件要设成同一个文件夹，默认是 文档\\LinkHub'),
+                  trailing: Wrap(spacing: 4, children: [
+                    TextButton(onPressed: () => _pickDir(context), child: const Text('更改')),
+                    if (app.settings.local<String>('linkage_dir', '').isNotEmpty)
+                      TextButton(onPressed: () => hub.dir = '', child: const Text('默认')),
+                    IconButton(
+                      tooltip: '打开文件夹',
+                      icon: const Icon(Icons.open_in_new),
+                      onPressed: () async {
+                        Directory(hub.dir).createSync(recursive: true);
+                        final err = await openLocalFile(hub.dir);
+                        if (err != null && context.mounted) showMessage(context, err);
+                      },
+                    ),
+                  ]),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: Wrap(spacing: 8, runSpacing: 8, children: [
+                    for (final a in _names.keys)
+                      Chip(
+                        avatar: Icon(apps.containsKey(a) ? Icons.link : Icons.link_off, size: 18),
+                        label: Text('${_names[a]}${apps.containsKey(a) ? ' ${asStr(apps[a]!['app_version'])}' : '（还没有登记）'}'),
+                      ),
+                  ]),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: Text(
+                    [
+                      if (hub.imported > 0) '这次启动后收到 ${hub.imported} 句',
+                      if (hub.lastWrite != null) '上次检查 ${TimeOfDay.fromDateTime(hub.lastWrite!).format(context)}',
+                      if (hub.lastError.isNotEmpty) '出错：${hub.lastError}',
+                    ].join(' · '),
+                    style: theme.textTheme.bodySmall?.copyWith(color: hub.lastError.isNotEmpty ? theme.colorScheme.error : null),
+                  ),
+                ),
+                if (Platform.isWindows)
+                  SwitchListTile(
+                    title: const Text('登记 hydrospeak:// 链接'),
+                    subtitle: const Text('LitDesk、ReviewMe 里点“去 HydroSpeak 精读”“打开句子本”时打开这里'),
+                    value: hub.registerLinks,
+                    onChanged: (v) {
+                      hub.registerLinks = v;
+                      if (v) registerUrlScheme(scheme: 'hydrospeak', name: 'HydroSpeak');
+                    },
+                  ),
+              ],
+            ]),
+          );
+        },
+      );
 }

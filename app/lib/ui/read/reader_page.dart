@@ -365,6 +365,9 @@ class _ReaderPageState extends State<ReaderPage> with PracticeTimer {
                 case 'podcast':
                   Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => PodcastPage(paperKey: key, title: title, paras: [for (final p in paras) asStr(p['text'])])));
+                case 'litdesk':
+                  final link = app.linkhub.litDeskLink(widget.paper);
+                  if (link != null) unawaited(openExternal(context, link));
                 case 'summary':
                   final abs = asStr(detail?['abstract']).trim();
                   final text = abs.isNotEmpty ? abs : paras.take(3).map((p) => asStr(p['text'])).join('\n\n');
@@ -380,6 +383,8 @@ class _ReaderPageState extends State<ReaderPage> with PracticeTimer {
               const PopupMenuItem(value: 'patterns', child: ListTile(leading: Icon(Icons.format_quote), title: Text('本篇句型'))),
               const PopupMenuItem(value: 'dictation', child: ListTile(leading: Icon(Icons.edit_note), title: Text('本篇句子听写'))),
               const PopupMenuItem(value: 'summary', child: ListTile(leading: Icon(Icons.summarize_outlined), title: Text('写本篇摘要'))),
+              if (app.linkhub.litDeskLink(widget.paper) != null)
+                const PopupMenuItem(value: 'litdesk', child: ListTile(leading: Icon(Icons.compare_outlined), title: Text('在 LitDesk 打开'))),
             ],
           ),
         ],

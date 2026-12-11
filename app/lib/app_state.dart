@@ -23,10 +23,13 @@ import 'services/audio.dart';
 import 'services/clip_watcher.dart';
 import 'services/hub.dart';
 import 'services/hub_connection.dart';
+import 'services/linkhub.dart';
 import 'services/relay.dart';
 import 'services/llm.dart';
+import 'services/prompts.dart';
 import 'services/reminders.dart';
 import 'services/speech.dart';
+import 'services/url_scheme.dart';
 import 'services/wav.dart';
 
 class SecureSecretStore implements SecretStore {
@@ -55,7 +58,8 @@ class AppState extends ChangeNotifier {
     required this.player,
     required this.platform,
     required this.connection,
-  }) : docs = Docs(db, log) {
+  })  : docs = Docs(db, log),
+        linkhub = LinkHubService(db: db, settings: settings, study: study, appVersion: version) {
     log.addListener(_onLocalChange);
     settings.addListener(notifyListeners);
     sync.addListener(notifyListeners);
@@ -78,6 +82,9 @@ class AppState extends ChangeNotifier {
   /// 同步的通用文档和记录（已认识的词、面试答案、口语日记等）。
   final Docs docs;
 
+  /// 和 LitDesk、ResearchNote、ReviewMe 联动（电脑上的联动目录，见 docs/LINKAGE.md）。
+  final LinkHubService linkhub;
+
   /// 离线英汉词典（启动后在后台载入，载入前为 null）。
   OfflineDictionary? dictionary;
 
@@ -85,7 +92,7 @@ class AppState extends ChangeNotifier {
   final ClipWatcher clip = ClipWatcher();
 
   /// 应用版本（和 pubspec.yaml 一致，测试里核对）。
-  static const version = '0.4.0';
+  static const version = '0.5.0';
 
   /// 本地投影的版本：新版本认识了新的事件类型时，按全部事件重算一次。
   static const projectionVersion = '2';
@@ -193,17 +200,23 @@ class AppState extends ChangeNotifier {
     return (zh: '', ipa: '', source: '', entry: null);
   }
 
-  /// 启动后：同步、安排提醒。
+  /// 启动后：同步、安排提醒、联动。
   Future<void> startBackground() async {
     unawaited(loadDictionary());
     reminders.isDoneToday = () => study.doneToday(settings.dailyMinutes);
     sync.start();
+    if (Platform.isWindows && linkhub.enabled && linkhub.registerLinks) {
+      registerUrlScheme(scheme: 'hydrospeak', name: 'HydroSpeak');
+    }
+    linkhub.translate ??= (en) async => llm.available ? await llm.chat(Prompts.translate(en), maxTokens: 400) : null;
+    linkhub.start();
     unawaited(sync.syncNow(quiet: true).then((_) => rescheduleReminders()));
     await rescheduleReminders();
   }
 
   void _onLocalChange() {
     sync.scheduleSoon();
+    linkhub.markDirty();
     if (study.doneToday(settings.dailyMinutes)) {
       unawaited(reminders.cancelToday());
     }
@@ -277,6 +290,7 @@ class AppState extends ChangeNotifier {
   void dispose() {
     log.removeListener(_onLocalChange);
     sync.dispose();
+    linkhub.dispose();
     connection.close();
     recorder.dispose();
     player.dispose();

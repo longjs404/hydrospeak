@@ -1,6 +1,6 @@
 ; HydroSpeak Windows 安装包（Inno Setup 6）。CI 里用：ISCC /DAppVersion=0.1.0 /DBuildNumber=12 HydroSpeak.iss
 #ifndef AppVersion
-  #define AppVersion "0.4.0"
+  #define AppVersion "0.5.0"
 #endif
 #ifndef BuildNumber
   #define BuildNumber "0"
@@ -40,6 +40,12 @@ Source: "..\..\app\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags:
 ; AppUserModelID 与应用里通知设置一致，Windows 通知才会显示应用名和图标
 Name: "{autoprograms}\HydroSpeak"; Filename: "{app}\HydroSpeak.exe"; AppUserModelID: "Longjs.HydroSpeak"
 Name: "{autodesktop}\HydroSpeak"; Filename: "{app}\HydroSpeak.exe"; Tasks: desktopicon; AppUserModelID: "Longjs.HydroSpeak"
+
+[Registry]
+; hydrospeak:// 链接（LitDesk、ReviewMe 里点“去 HydroSpeak 精读”“打开句子本”），软件启动时也会自己登记
+Root: HKCU; Subkey: "Software\Classes\hydrospeak"; ValueType: string; ValueName: ""; ValueData: "URL:HydroSpeak Protocol"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\hydrospeak"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKCU; Subkey: "Software\Classes\hydrospeak\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\HydroSpeak.exe"" ""%1"""
 
 [Run]
 Filename: "{app}\HydroSpeak.exe"; Description: "Launch HydroSpeak"; Flags: nowait postinstall skipifsilent

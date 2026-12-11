@@ -2,7 +2,7 @@ name: hydrospeak
 description: "HydroSpeak: hydrometeorology English trainer"
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 0.4.0
+version: 0.5.0
 
 environment:
   sdk: ^3.14.0
@@ -41,6 +41,8 @@ dependencies:
   ffi: ^2.2.0
   home_widget: ^0.10.0
   pdfrx: ^3.2.0
+  app_links: ^7.2.2
+  win32_registry: ^3.0.3
 
 dev_dependencies:
   flutter_test:
