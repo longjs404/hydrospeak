@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:app_links/app_links.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -10,6 +13,10 @@ Future<void> main() async {
   try {
     final state = await AppState.create();
     runApp(ChangeNotifierProvider<AppState>.value(value: state, child: const HydroSpeakApp()));
+    if (Platform.isWindows) {
+      // hydrospeak:// 链接：第一次启动带的和之后别的软件转过来的都从这里来（LitDesk 等，见 docs/LINKAGE.md）
+      AppLinks().uriLinkStream.listen((u) => state.linkhub.handleLink('$u'), onError: (_) {});
+    }
     await state.startBackground();
   } catch (e, st) {
     runApp(StartupError('$e\n\n$st'));

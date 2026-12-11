@@ -8,11 +8,14 @@ import 'package:material_ui/material_ui.dart';
 import '../app_state.dart';
 import '../services/clip_watcher.dart';
 import '../services/home_widget_sync.dart';
+import '../services/linkhub.dart';
 import 'common.dart';
+import 'notebook_page.dart';
 import 'progress_page.dart';
 import 'read/clip_lookup.dart';
 import 'read/lookup_sheets.dart';
 import 'read/papers_page.dart';
+import 'read/reader_page.dart';
 import 'review_page.dart';
 import 'settings_page.dart';
 import 'speak/speak_page.dart';
@@ -27,7 +30,7 @@ class AppShell extends StatefulWidget {
   State<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   int index = 0;
   late final AppState app = appOf(context, listen: false);
 
@@ -36,12 +39,21 @@ class _AppShellState extends State<AppShell> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     app.reminders.onOpen = _onNotification;
     app.reminders.launchPayload().then((p) {
       if (p != null && mounted) _onNotification(p);
     }, onError: (_) {});
     app.addListener(_syncClip);
     _syncClip();
+    // LitDesk、ReviewMe 里点 hydrospeak:// 链接（docs/LINKAGE.md）
+    _linkSub = app.linkhub.opens.listen(_onLink);
+    final early = app.linkhub.takePending();
+    if (early != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _onLink(early);
+      });
+    }
     if (!kIsWeb && Platform.isAndroid) {
       // 桌面小组件：数据变了过几秒刷新一次；点小组件打开复习页
       app.addListener(_scheduleWidget);
@@ -53,6 +65,7 @@ class _AppShellState extends State<AppShell> {
 
   Timer? _widgetTimer;
   StreamSubscription<Uri?>? _widgetSub;
+  StreamSubscription<LinkTarget>? _linkSub;
 
   void _scheduleWidget() {
     _widgetTimer?.cancel();
@@ -63,12 +76,20 @@ class _AppShellState extends State<AppShell> {
     if (uri != null && uri.host == 'widget' && mounted) go(1);
   }
 
+  /// 窗口回到前台：马上看一眼联动收件箱（刚在 LitDesk 里发来的句子不用等一分钟）。
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) app.linkhub.tick();
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     app.removeListener(_syncClip);
     app.removeListener(_scheduleWidget);
     _widgetTimer?.cancel();
     _widgetSub?.cancel();
+    _linkSub?.cancel();
     app.clip.stop();
     super.dispose();
   }
@@ -82,6 +103,42 @@ class _AppShellState extends State<AppShell> {
       return;
     }
     go(payload == 'weekly' ? 4 : 0);
+  }
+
+  /// hydrospeak://sentences 打开句子本；hydrospeak://paper 切到精读，在 EndNote 文献里找到这篇后打开阅读。
+  Future<void> _onLink(LinkTarget t) async {
+    if (!mounted) return;
+    final nav = Navigator.of(context);
+    if (t.kind == 'sentences') {
+      nav.popUntil((r) => r.isFirst);
+      await nav.push(MaterialPageRoute<void>(builder: (_) => const NotebookPage.sentences()));
+      return;
+    }
+    nav.popUntil((r) => r.isFirst);
+    go(2);
+    final hub = app.hub();
+    if (hub == null) {
+      showMessage(context, '还没有设置 Hub，读不到 EndNote 里的论文：在 设置 › Hub 里填写地址和令牌');
+      return;
+    }
+    Map<String, dynamic>? paper;
+    try {
+      paper = LinkHubService.pickPaper(await hub.papers(), t);
+    } on Exception catch (e) {
+      if (mounted) showMessage(context, '读取论文列表失败：$e');
+      return;
+    } finally {
+      hub.close();
+    }
+    if (!mounted) return;
+    if (paper == null) {
+      showMessage(context, 'EndNote 库里没有找到这篇${t.title.isEmpty ? '' : '：${t.title}'}');
+    } else if (paper['has_pdf'] != true) {
+      showMessage(context, '这篇在 EndNote 里没有 PDF 附件');
+    } else {
+      final hit = paper;
+      await nav.push(MaterialPageRoute<void>(builder: (_) => ReaderPage(paper: hit)));
+    }
   }
 
   void _showWord(String word) {

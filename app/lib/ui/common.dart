@@ -332,6 +332,16 @@ Future<String?> openLocalFile(String path, {String? mime}) async {
   return ok ? null : '打不开文件：$path';
 }
 
+/// 用系统打开链接（网页、litdesk:// 这类别的软件的链接）；打不开时在页面底部提示。
+Future<void> openExternal(BuildContext context, String url) async {
+  final uri = Uri.tryParse(url);
+  var ok = false;
+  try {
+    ok = uri != null && await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } catch (_) {}
+  if (!ok && context.mounted) showMessage(context, '打不开链接：$url');
+}
+
 /// 确认对话框：点确认按钮返回 true。
 Future<bool> confirmDialog(BuildContext context, String title, String body, {String ok = '删除'}) async =>
     await showDialog<bool>(
