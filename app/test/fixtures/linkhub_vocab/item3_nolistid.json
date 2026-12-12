@@ -1,0 +1,19 @@
+{
+  "format": "linkhub-item",
+  "version": 1,
+  "id": "c3d4e5f6a7b8",
+  "from": "litdesk",
+  "to": "hydrospeak",
+  "created": "2026-12-12T11:00:00Z",
+  "kind": "vocab",
+  "title": "生词表：三篇积雪文献",
+  "text": "从 3 篇积雪文献里挑的词",
+  "refs": [],
+  "extra": {
+    "list": "积雪三篇",
+    "items": [
+      {"text": "Snow Water Equivalent", "kind": "term", "zh": "雪水当量", "example": "Snow water equivalent peaked in March.", "page": 0, "ref": 5},
+      {"key": "sublimation", "text": "sublimation", "rank": 9000.0, "count": "3", "examples": [{"text": "Sublimation losses were large on windy ridges.", "page": 2, "ref": 0}]}
+    ]
+  }
+}

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app_state.dart';
 import '../core/stats.dart';
 import '../core/util.dart';
+import '../core/word_quiz.dart';
 import 'listen/dictation_pages.dart';
 import 'listen/listening_page.dart';
 import 'read/timed_reading_page.dart';
@@ -14,6 +15,8 @@ import 'speak/shadowing_page.dart';
 import 'write/paraphrase_page.dart';
 import 'write/summary_page.dart';
 import 'write/writing_studio_page.dart';
+import 'wordbook/quiz_page.dart';
+import 'wordbook/wordbook_home.dart';
 
 /// 四项技能。
 const skills = ['listen', 'speak', 'read', 'write'];
@@ -51,6 +54,7 @@ final skillActivities = <String, List<SkillActivity>>{
     SkillActivity('句子听写', '听一句写一句，按词批改', (c) => _push(c, const SentenceDictationPage())),
     SkillActivity('数字听力', '年份、百分比、单位，最容易听错的地方', (c) => _push(c, const NumbersDrillPage())),
     SkillActivity('生活对话', '24 个出国生活场景，连播着听', (c) => _push(c, const VocabListPage(kind: 'life'))),
+    SkillActivity('单词听写', '听单词本里学过的词，拼出来', (c) => _push(c, const QuizPage(mode: QuizMode.listen))),
   ],
   'speak': [
     SkillActivity('即兴应答', '准备 15 秒，回答一个突然的问题', (c) => _push(c, const ImpromptuPage())),
@@ -62,6 +66,7 @@ final skillActivities = <String, List<SkillActivity>>{
     SkillActivity('限时阅读', '计时读一篇摘要，做三道理解题', (c) => _push(c, const TimedReadingPage())),
     SkillActivity('精读论文', '读一段、说一段，生词写进 PDF', (c) => AppShell.goTo(c, 2)),
     SkillActivity('高频词汇', '你的论文里最常用的词和原句', (c) => _push(c, const VocabListPage())),
+    SkillActivity('单词本', '每天一组水文气象和科研写作词，学完就进复习', (c) => _push(c, const WordBookHomePage())),
   ],
   'write': [
     SkillActivity('场景写作', '写一封工作或生活里的邮件，看批改和范文', (c) => _push(c, const WritingStudioPage())),

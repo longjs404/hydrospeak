@@ -1,0 +1,100 @@
+# id: ai-data
+# title: AI 与数据科学
+# en: AI and data science
+# desc: 机器学习基础、深度学习结构、数据与模型构建、评价与不确定性四个单元，例句都放在水文气象的场景里
+# default: false
+
+## 机器学习基础
+machine learning | n. | 机器学习 | | Machine learning models learn patterns directly from data. | 机器学习模型直接从数据中学习规律。
+deep learning | n. | 深度学习 | | Deep learning has improved streamflow prediction at many gauges. | 深度学习提升了许多站点的径流预测。
+supervised learning | n. | 监督学习 | | Supervised learning requires labeled training data. | 监督学习需要有标签的训练数据。
+unsupervised learning | n. | 无监督学习 | clustering | Unsupervised learning groups catchments without any labels. | 无监督学习在没有标签的情况下对流域分组。
+training set | n. | 训练集 | | The training set covers 1990 to 2010. | 训练集覆盖 1990 至 2010 年。
+validation set | n. | 验证集 | | The validation set is used to choose the hyperparameters. | 验证集用于选择超参数。
+test set | n. | 测试集 | held-out test set | Performance is reported on a held-out test set. | 性能报告基于留出的测试集。
+feature | n. | 特征 | input features; feature engineering | Static features such as elevation and soil type describe each catchment. | 海拔和土壤类型等静态特征描述了每个流域。
+label | n. | 标签 | | Observed streamflow serves as the label for training. | 训练时以实测径流作为标签。
+overfitting | n. | 过拟合 | prevent overfitting | Early stopping helps prevent overfitting. | 早停有助于防止过拟合。
+underfitting | n. | 欠拟合 | | A model that is too simple suffers from underfitting. | 过于简单的模型会欠拟合。
+generalization | n. | 泛化 | generalization ability | Good generalization to ungauged basins is the real test. | 能否很好地泛化到无资料流域才是真正的检验。
+regularization | n. | 正则化 | L2 regularization | Regularization penalizes overly complex models. | 正则化对过于复杂的模型施加惩罚。
+cross-validation | n. | 交叉验证 | k-fold cross-validation | We used ten-fold cross-validation across basins. | 我们在流域间做了十折交叉验证。
+hyperparameter | n. | 超参数 | hyperparameter tuning | Hyperparameter tuning took longer than training the final model. | 调超参数花的时间比训练最终模型还长。
+loss function | n. | 损失函数 | | We used the Nash-Sutcliffe efficiency as the loss function. | 我们用纳什效率系数作为损失函数。
+gradient descent | n. | 梯度下降 | stochastic gradient descent | Gradient descent updates the weights step by step. | 梯度下降一步步更新权重。
+learning rate | n. | 学习率 | learning rate schedule | A learning rate that is too high makes training unstable. | 学习率太高会使训练不稳定。
+epoch | n. | 轮次（把训练数据完整过一遍） | | The model converged after thirty epochs. | 模型训练 30 轮后收敛。
+batch size | n. | 批大小 | | We used a batch size of 256 sequences. | 我们的批大小为 256 条序列。
+converge | v. | 收敛 | | Training did not converge with the default settings. | 默认设置下训练没有收敛。
+weight | n. | 权重 | model weights | The weights are initialized randomly. | 权重随机初始化。
+random forest | n. | 随机森林 | | Random forest ranked temperature as the most important predictor. | 随机森林把气温排为最重要的预测因子。
+predictor | n. | 预测因子 | | We selected twelve predictors, including precipitation and snow depth. | 我们选取了十二个预测因子，包括降水和雪深。
+classification | n. | 分类 | land cover classification | Classification of snow and cloud is difficult in optical images. | 在光学影像中区分雪和云很困难。
+clustering | n. | 聚类 | k-means clustering | Clustering grouped the stations into four climate regimes. | 聚类把站点分为四种气候类型。
+
+## 深度学习结构
+neural network | n. | 神经网络 | artificial neural network | A neural network with two hidden layers was sufficient. | 有两个隐藏层的神经网络就够了。
+LSTM | n. | 长短期记忆网络 | long short-term memory | LSTM networks can remember snow accumulation over several months. | LSTM 网络能记住几个月的积雪累积。
+recurrent neural network | n. | 循环神经网络（RNN） | | A recurrent neural network processes the time series step by step. | 循环神经网络逐时间步处理时间序列。
+convolutional neural network | n. | 卷积神经网络（CNN） | | A convolutional neural network extracts spatial patterns from satellite images. | 卷积神经网络从卫星影像中提取空间格局。
+transformer | n. | Transformer 模型 | vision transformer | The transformer captures long-range dependencies with self-attention. | Transformer 用自注意力捕捉长距离依赖。
+attention mechanism | n. | 注意力机制 | self-attention | The attention mechanism shows which past days matter most. | 注意力机制显示哪些过去的日子最重要。
+encoder | n. | 编码器 | encoder-decoder | The encoder compresses the input sequence into a hidden state. | 编码器把输入序列压缩为隐藏状态。
+decoder | n. | 解码器 | | The decoder generates the forecast one step at a time. | 解码器逐步生成预报。
+cell state | n. | 单元状态（LSTM） | | Some cell states of the LSTM closely track snow water equivalent. | LSTM 的某些单元状态和雪水当量高度吻合。
+embedding | n. | 嵌入（向量） | catchment embedding | Each catchment is represented by a learned embedding. | 每个流域由一个学习得到的嵌入向量表示。
+dropout | n. | 随机失活（Dropout） | dropout rate | A dropout rate of 0.4 reduced overfitting. | 0.4 的失活率减轻了过拟合。
+activation function | n. | 激活函数 | ReLU | The ReLU activation function is simple and fast. | ReLU 激活函数简单且快。
+layer | n. | 层 | hidden layer; output layer | The output layer predicts discharge for the next day. | 输出层预测第二天的流量。
+graph neural network | n. | 图神经网络 | | A graph neural network passes information along the river network. | 图神经网络沿河网传递信息。
+diffusion model | n. | 扩散模型 | | Diffusion models can generate realistic precipitation fields. | 扩散模型能够生成逼真的降水场。
+generative model | n. | 生成模型 | | Generative models produce ensembles of plausible weather. | 生成模型能产生一组合理的天气集合。
+architecture | n. | （网络）结构 | model architecture | We kept the same architecture for all basins. | 所有流域都使用相同的网络结构。
+backpropagation | n. | 反向传播 | | Backpropagation computes the gradient of the loss for every weight. | 反向传播为每个权重计算损失的梯度。
+sequence length | n. | 序列长度 | input sequence length | A sequence length of 365 days lets the model see a full year. | 365 天的序列长度让模型能看到完整的一年。
+
+## 数据与模型构建
+dataset | n. | 数据集 | benchmark dataset | CAMELS is a widely used dataset of 671 catchments in the United States. | CAMELS 是一个广泛使用的数据集，包含美国 671 个流域。
+preprocessing | n. | 预处理 | data preprocessing | Preprocessing included gap filling and unit conversion. | 预处理包括缺测插补和单位换算。
+normalization | n. | 标准化；归一化 | min-max normalization | Normalization puts all inputs on a similar scale. | 标准化让所有输入处在相近的量级。
+missing value | n. | 缺失值 | | Missing values were filled by linear interpolation. | 缺失值用线性插值填补。
+imputation | n. | 插补 | | Imputation of missing streamflow can bias the training. | 对缺失径流的插补可能使训练产生偏差。
+data augmentation | n. | 数据增强 | | Data augmentation added noise to the forcing data. | 数据增强在驱动数据中加入了噪声。
+baseline | n. | 基线（对照） | baseline model | We compare the LSTM with a persistence baseline. | 我们把 LSTM 与持续性基线进行比较。
+ablation study | n. | 消融实验 | | An ablation study shows that the snow inputs matter most. | 消融实验表明积雪输入最重要。
+state of the art | n. | 最新水平 | state-of-the-art model | The model is close to the state of the art on CAMELS. | 该模型在 CAMELS 上接近最新水平。
+interpretability | n. | 可解释性 | model interpretability | Interpretability is essential if hydrologists are to trust the model. | 如果要让水文学家信任模型，可解释性必不可少。
+explainable AI | n. | 可解释人工智能 | XAI; SHAP | Explainable AI methods such as SHAP rank the inputs by importance. | SHAP 等可解释人工智能方法按重要性对输入排序。
+feature importance | n. | 特征重要性 | | Feature importance shows that snow depth drives the spring predictions. | 特征重要性显示雪深主导春季的预测。
+physics-informed | adj. | 物理约束的 | physics-informed neural network | A physics-informed loss enforces the water balance. | 物理约束的损失函数强制满足水量平衡。
+hybrid model | n. | 混合模型 | | The hybrid model keeps the snow module but replaces routing with a neural network. | 混合模型保留了积雪模块，但用神经网络替代汇流。
+surrogate model | n. | 代理模型 | | A surrogate model runs a thousand times faster than the original. | 代理模型的运行速度是原模型的一千倍。
+emulator | n. | 仿真模型 | | The emulator reproduces the climate model at a fraction of the cost. | 仿真模型以很小的计算代价再现了气候模式的结果。
+transfer learning | n. | 迁移学习 | | Transfer learning helps when local data are scarce. | 本地数据少时，迁移学习很有帮助。
+fine-tuning | n. | 微调 | | Fine-tuning on local data improved the forecast in small basins. | 用本地数据微调提升了小流域的预报。
+pretrained | adj. | 预训练的 | pretrained model | We started from a model pretrained on global data. | 我们从在全球数据上预训练的模型出发。
+foundation model | n. | 基础模型 | weather foundation model | Foundation models for weather are trained on decades of reanalysis. | 天气基础模型用几十年的再分析资料训练。
+large language model | n. | 大语言模型 | LLM | A large language model helped us summarize the literature. | 大语言模型帮助我们总结文献。
+inference | n. | 推理；推断 | inference time | Inference takes less than a second per basin. | 每个流域的推理时间不到一秒。
+GPU | n. | 图形处理器 | | Training on a single GPU took six hours. | 在单个 GPU 上训练用了六小时。
+open source | adj. | 开源的 | open-source code | The code is open source and available on GitHub. | 代码开源，可在 GitHub 上获取。
+reproducibility | n. | 可复现性 | | Sharing code and data improves reproducibility. | 共享代码和数据提高了可复现性。
+
+## 评价与不确定性
+accuracy | n. | 准确率；精度 | | The classifier reached an accuracy of 92 percent. | 分类器的准确率达到 92%。
+precision | n. | 精确率 | precision and recall | High precision means few false alarms. | 精确率高意味着误报少。 | 测量里也指精密度
+recall | n. | 召回率 | | Recall measures how many real floods the model detects. | 召回率衡量模型检测出了多少真实洪水。
+F1 score | n. | F1 分数 | | The F1 score balances precision and recall. | F1 分数兼顾精确率和召回率。
+confusion matrix | n. | 混淆矩阵 | | The confusion matrix shows that cloud is often mistaken for snow. | 混淆矩阵显示云常被误判为雪。
+false alarm | n. | 误报 | false alarm ratio | The warning system produced too many false alarms. | 预警系统误报太多。
+hit rate | n. | 命中率 | probability of detection | The hit rate for heavy rain events was 0.7. | 强降雨事件的命中率为 0.7。
+mean absolute error | n. | 平均绝对误差（MAE） | | The mean absolute error is 0.8 degrees. | 平均绝对误差为 0.8 °C。
+probabilistic forecast | n. | 概率预报 | | A probabilistic forecast gives the chance of exceeding a flood threshold. | 概率预报给出超过洪水阈值的概率。
+uncertainty quantification | n. | 不确定性量化 | | Uncertainty quantification tells users how much to trust each forecast. | 不确定性量化告诉用户每次预报有多可信。
+Monte Carlo | n. | 蒙特卡罗（方法） | Monte Carlo dropout | Monte Carlo dropout gives a simple estimate of predictive uncertainty. | 蒙特卡罗随机失活可以简单估计预测的不确定性。
+well-calibrated | adj. | 概率校准良好的 | | A well-calibrated forecast that says thirty percent is right about thirty percent of the time. | 校准良好的预报说 30% 的概率时，事件确实约有 30% 的时候发生。 | 这里的 calibrated 指概率可靠，和水文模型的率定不同
+out-of-sample | adj. | 样本外的 | out-of-sample test | Out-of-sample tests are the only fair way to compare models. | 样本外检验是比较模型唯一公平的方式。
+extrapolation | n. | 外推 | | Extrapolation to warmer climates is risky for data-driven models. | 对数据驱动模型来说，外推到更暖的气候是有风险的。
+temporal split | n. | 按时间划分 | spatial split | A temporal split keeps the test years separate from the training years. | 按时间划分使测试年份与训练年份分开。
+data leakage | n. | 数据泄露 | | Data leakage makes the test results look better than they really are. | 数据泄露会让测试结果看起来比实际更好。
+bias-variance trade-off | n. | 偏差-方差权衡 | | The bias-variance trade-off explains why more complex models are not always better. | 偏差-方差权衡解释了为什么更复杂的模型不一定更好。

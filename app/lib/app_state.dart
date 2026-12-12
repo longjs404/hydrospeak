@@ -19,6 +19,7 @@ import 'core/settings.dart';
 import 'core/study.dart';
 import 'core/sync.dart';
 import 'core/util.dart';
+import 'core/wordbooks.dart';
 import 'services/audio.dart';
 import 'services/clip_watcher.dart';
 import 'services/hub.dart';
@@ -58,8 +59,10 @@ class AppState extends ChangeNotifier {
     required this.player,
     required this.platform,
     required this.connection,
-  })  : docs = Docs(db, log),
-        linkhub = LinkHubService(db: db, settings: settings, study: study, appVersion: version) {
+  }) : docs = Docs(db, log) {
+    wordbooks = WordBooks(
+        db: db, docs: docs, study: study, settings: settings, builtins: content.wordbooks, clock: study.clock);
+    linkhub = LinkHubService(db: db, settings: settings, study: study, wordbooks: wordbooks, appVersion: version);
     log.addListener(_onLocalChange);
     settings.addListener(notifyListeners);
     sync.addListener(notifyListeners);
@@ -82,8 +85,11 @@ class AppState extends ChangeNotifier {
   /// 同步的通用文档和记录（已认识的词、面试答案、口语日记等）。
   final Docs docs;
 
+  /// 单词本：内置的几本，加上 LitDesk 发来的生词表和自己论文的高频词。
+  late final WordBooks wordbooks;
+
   /// 和 LitDesk、ResearchNote、ReviewMe 联动（电脑上的联动目录，见 docs/LINKAGE.md）。
-  final LinkHubService linkhub;
+  late final LinkHubService linkhub;
 
   /// 离线英汉词典（启动后在后台载入，载入前为 null）。
   OfflineDictionary? dictionary;
@@ -92,7 +98,7 @@ class AppState extends ChangeNotifier {
   final ClipWatcher clip = ClipWatcher();
 
   /// 应用版本（和 pubspec.yaml 一致，测试里核对）。
-  static const version = '0.5.0';
+  static const version = '0.6.0';
 
   /// 本地投影的版本：新版本认识了新的事件类型时，按全部事件重算一次。
   static const projectionVersion = '2';
@@ -122,6 +128,8 @@ class AppState extends ChangeNotifier {
       glossary: await rootBundle.loadString('assets/content/glossary.json'),
       scenarios: await rootBundle.loadString('assets/content/scenarios.json'),
       drills: await rootBundle.loadString('assets/content/drills.json'),
+      wordbooks: await rootBundle.loadString('assets/content/wordbooks.json'),
+      lifeVocab: await rootBundle.loadString('assets/content/life_vocab.json'),
     );
     final connection = HubConnection(settings, relayFactory: (cfg, token) => RelayRoute(cfg, token));
     final state = AppState._(

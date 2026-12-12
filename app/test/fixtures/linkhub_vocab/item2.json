@@ -1,0 +1,27 @@
+{
+  "format": "linkhub-item",
+  "version": 1,
+  "id": "b2c3d4e5f6a7",
+  "from": "litdesk",
+  "to": "hydrospeak",
+  "created": "2026-12-12T09:30:00+08:00",
+  "kind": "vocab",
+  "title": "生词表：Permafrost degradation and winter baseflow",
+  "text": "",
+  "refs": [
+    {"uid": "p_1", "enl_id": 12, "doi": "https://doi.org/10.1000/pf", "title": "Permafrost degradation and winter baseflow", "first_author": "Yang", "year": 2021},
+    {"uid": "p_2", "enl_id": 15, "doi": "10.1000/gw", "title": "Groundwater and permafrost", "first_author": "Walvoord", "year": 2016}
+  ],
+  "extra": {
+    "list_id": "paper-12",
+    "list": "Yang 2021 冻土退化与冬季基流",
+    "level": 0,
+    "items": [
+      {"key": "talik", "kind": "term", "text": "talik", "zh": "融区（多年冻土中的不冻层）", "ipa": "", "count": 9,
+       "example": "Closed taliks form beneath large lakes.", "page": 2, "ref": 1, "forms": ["taliks", "talik"]},
+      {"key": "suprapermafrost water", "kind": "term", "text": "suprapermafrost water", "zh": "冻结层上水", "count": 2,
+       "example": "Suprapermafrost water discharges into streams in autumn.", "page": 7, "ref": 1},
+      {"key": "attribute to", "kind": "phrase", "text": "attribute to", "zh": "把……归因于", "count": 0, "example": "", "page": 0}
+    ]
+  }
+}

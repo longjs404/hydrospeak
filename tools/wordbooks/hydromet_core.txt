@@ -1,0 +1,267 @@
+# id: hydromet-core
+# title: 水文气象核心词汇
+# en: Hydrometeorology core
+# desc: 降水、蒸散发、径流、地下水、冰川积雪、冻土、气候变化、观测、模型和统计十个单元，每个词配领域释义、常用搭配和例句
+# default: true
+
+## 降水与大气过程
+precipitation | n. | 降水（雨、雪、冰雹的总称） | heavy precipitation; precipitation extremes | Annual precipitation on the southeastern plateau exceeds 800 millimeters. | 高原东南部的年降水量超过 800 毫米。 | rainfall 只指降雨，precipitation 包括降雪
+rainfall | n. | 降雨（量） | rainfall intensity; daily rainfall | Most of the annual rainfall falls between June and September. | 全年降雨大多集中在 6 到 9 月。
+snowfall | n. | 降雪（量） | snowfall fraction; heavy snowfall | The snowfall fraction declines as winter temperatures rise. | 随着冬季气温升高，降雪占比下降。
+convection | n. | 对流 | deep convection; convective precipitation | Afternoon convection produces short but intense showers. | 午后对流带来短暂而强烈的阵雨。
+orographic | adj. | 地形（引起）的 | orographic precipitation; orographic lifting | Orographic lifting enhances precipitation on the windward slopes. | 地形抬升使迎风坡降水增多。
+windward | adj. | 迎风的 | windward slope; windward side | The windward side of the range receives twice as much rain. | 山脉迎风一侧的降雨量是另一侧的两倍。
+leeward | adj. | 背风的 | leeward side; rain shadow | Valleys on the leeward side lie in a rain shadow. | 背风一侧的河谷处在雨影区。
+moisture transport | n. | 水汽输送 | moisture transport pathway; water vapor flux | The Indian monsoon dominates moisture transport into the southern plateau. | 印度季风主导着向高原南部的水汽输送。
+water vapor | n. | 水汽 | water vapor flux; precipitable water vapor | Warmer air can hold more water vapor, about seven percent more per degree of warming. | 气温每升高 1 度，空气可容纳的水汽约增加 7%。 | 英式拼写 water vapour
+precipitable water | n. | 可降水量 | total precipitable water | Precipitable water has increased over the past four decades. | 过去四十年可降水量有所增加。
+monsoon | n. | 季风 | Indian summer monsoon; monsoon onset | The onset of the Indian summer monsoon brings heavy rain in early June. | 印度夏季风在六月初爆发，带来强降雨。
+westerlies | n. | 西风带 | mid-latitude westerlies; westerly jet | In winter the westerlies deliver most of the snowfall to the Pamirs. | 冬季帕米尔高原的降雪大多由西风带带来。
+jet stream | n. | 急流 | subtropical jet stream; jet position | A northward shift of the jet stream altered the storm tracks. | 急流北移改变了风暴路径。
+atmospheric river | n. | 大气河 | landfalling atmospheric river | A single atmospheric river can deliver a third of the annual precipitation. | 一次大气河过程可以带来全年三分之一的降水。
+cyclone | n. | 气旋 | tropical cyclone; extratropical cyclone | Tropical cyclones caused most of the extreme rainfall events in the record. | 记录中的大多数极端降雨事件由热带气旋造成。
+anticyclone | n. | 反气旋 | blocking anticyclone | A persistent anticyclone kept the region dry for weeks. | 持续的反气旋使该地区连续几周干旱少雨。
+latent heat | n. | 潜热 | latent heat release; latent heat flux | Latent heat released by condensation fuels the storm. | 凝结释放的潜热为风暴提供能量。
+condensation | n. | 凝结 | condensation nuclei | Condensation occurs when the air cools to its dew point. | 空气冷却到露点时发生凝结。
+dew point | n. | 露点（温度） | dew point temperature | The dew point dropped sharply after the cold front passed. | 冷锋过境后露点急剧下降。
+relative humidity | n. | 相对湿度 | low relative humidity | Relative humidity alone does not tell us how much moisture the air holds. | 只看相对湿度并不能知道空气中有多少水汽。
+boundary layer | n. | 边界层 | atmospheric boundary layer; boundary layer height | Daytime heating deepens the boundary layer over the plateau. | 白天加热使高原上空的边界层增厚。
+aerosol | n. | 气溶胶 | aerosol optical depth; black carbon aerosols | Aerosols can suppress light rain by creating more, smaller droplets. | 气溶胶会形成更多更小的云滴，从而抑制小雨。
+cloud microphysics | n. | 云微物理 | cloud microphysics scheme | The cloud microphysics scheme controls how snow and graupel form in the model. | 云微物理方案决定模式中雪和霰如何形成。
+diurnal cycle | n. | 日变化 | diurnal cycle of precipitation | In the valleys, the diurnal cycle of precipitation peaks at night. | 河谷地区降水的日变化在夜间达到峰值。
+intensity | n. | 强度 | rainfall intensity; intensity-duration-frequency curve | Short-duration rainfall intensity has increased faster than daily totals. | 短历时降雨强度的增幅快于日降水总量。
+
+## 蒸散发与地表能量
+evapotranspiration | n. | 蒸散发 | actual evapotranspiration; potential evapotranspiration | Evapotranspiration returns about sixty percent of land precipitation to the atmosphere. | 陆地降水约有 60% 通过蒸散发回到大气。 | 蒸发 evaporation 加上植物蒸腾 transpiration
+evaporation | n. | 蒸发 | open-water evaporation; pan evaporation | Pan evaporation decreased at many stations despite the warming. | 尽管气温升高，许多站点的蒸发皿蒸发量反而下降。 | 不含植物蒸腾，和 evapotranspiration 不同
+transpiration | n. | （植物）蒸腾 | plant transpiration; transpiration fraction | Transpiration dominates evapotranspiration during the growing season. | 生长季蒸散发以植物蒸腾为主。
+interception | n. | 截留 | canopy interception; interception loss | Canopy interception removes much of the light rain before it reaches the ground. | 冠层截留在小雨落地前就拦下了大部分。
+potential evapotranspiration | n. | 潜在蒸散发 | reference evapotranspiration; Penman-Monteith equation | Potential evapotranspiration was estimated with the Penman-Monteith equation. | 潜在蒸散发用 Penman-Monteith 公式估算。
+aridity index | n. | 干燥度指数 | | In the Budyko framework, the aridity index is the ratio of potential evapotranspiration to precipitation. | 在 Budyko 框架中，干燥度指数是潜在蒸散发与降水之比。 | 有的文献把降水除以潜在蒸散发也叫 aridity index，读时看定义
+Budyko framework | n. | Budyko 框架 | Budyko curve | The Budyko framework relates long-term evaporation to the aridity index. | Budyko 框架把多年平均蒸发和干燥度指数联系起来。
+surface energy balance | n. | 地表能量平衡 | surface energy budget | In the surface energy balance, net radiation is split into sensible, latent and ground heat fluxes. | 在地表能量平衡中，净辐射分配为感热、潜热和土壤热通量。
+net radiation | n. | 净辐射 | | Net radiation peaks in early summer on the plateau. | 高原上的净辐射在初夏达到最大。
+sensible heat | n. | 感热 | sensible heat flux | Sensible heat flux dominates before the monsoon arrives. | 季风到来之前以感热通量为主。
+ground heat flux | n. | 土壤热通量 | | Ground heat flux controls how fast the active layer thaws. | 土壤热通量决定活动层融化的快慢。
+albedo | n. | 反照率 | surface albedo; snow albedo feedback | Fresh snow has an albedo above 0.8. | 新雪的反照率高于 0.8。
+flux | n. | 通量 | heat flux; carbon flux; flux tower | Eddy covariance towers measure the flux of water and carbon. | 涡度相关通量塔测量水和碳的通量。
+eddy covariance | n. | 涡度相关（法） | eddy covariance tower; energy balance closure | Eddy covariance data often show an energy balance closure gap of about twenty percent. | 涡度相关数据常有约 20% 的能量不闭合。
+Bowen ratio | n. | 波文比 | | A high Bowen ratio means that sensible heat exceeds latent heat. | 波文比高说明感热大于潜热。
+vapor pressure deficit | n. | 饱和水汽压差 | VPD | A rising vapor pressure deficit increases the atmospheric demand for water. | 饱和水汽压差上升，大气对水分的需求随之增加。
+stomatal conductance | n. | 气孔导度 | | Plants reduce stomatal conductance under drought stress. | 干旱胁迫下植物会降低气孔导度。
+leaf area index | n. | 叶面积指数 | LAI | Leaf area index controls how evapotranspiration is split between plants and soil. | 叶面积指数决定蒸散发在植物和土壤之间的分配。
+land surface temperature | n. | 地表温度 | LST | MODIS land surface temperature is available at one kilometer resolution. | MODIS 地表温度产品的分辨率为 1 公里。
+shortwave radiation | n. | 短波辐射 | incoming shortwave radiation | Incoming shortwave radiation is strongest at noon. | 入射短波辐射在正午最强。
+longwave radiation | n. | 长波辐射 | downward longwave radiation | Clouds increase downward longwave radiation at night. | 夜间云会增加向下的长波辐射。
+canopy | n. | 冠层 | canopy cover; canopy height | Dense canopy cover shades the snowpack and delays the melt. | 茂密的冠层遮蔽积雪，使融化推迟。
+land-atmosphere interaction | n. | 陆气相互作用 | land-atmosphere coupling | Soil moisture affects precipitation through land-atmosphere interaction. | 土壤湿度通过陆气相互作用影响降水。
+
+## 径流与流域水文
+runoff | n. | 径流 | surface runoff; runoff generation | Runoff generation is dominated by snowmelt in spring. | 春季产流以融雪为主。
+streamflow | n. | 河川径流；河道流量 | streamflow observations; streamflow simulation | Observed streamflow at the outlet was used to calibrate the model. | 用流域出口的实测流量率定模型。
+discharge | n. | 流量 | river discharge; peak discharge | Peak discharge reached 3,200 cubic meters per second during the flood. | 洪水期间洪峰流量达到每秒 3200 立方米。 | 河道流量，不是排放
+baseflow | n. | 基流 | baseflow index; winter baseflow | Winter baseflow has increased as the permafrost thaws. | 随着冻土融化，冬季基流增加了。
+catchment | n. | 流域；集水区 | catchment area; headwater catchment | The study catchment covers 1,200 square kilometers of alpine meadow. | 研究流域面积 1200 平方公里，以高寒草甸为主。
+basin | n. | 流域 | river basin; basin scale | The upper Yellow River basin supplies a large share of the river's flow. | 黄河上游流域贡献了黄河很大一部分径流。 | 水文里通常指流域，不是盆地
+watershed | n. | 流域（美式）；分水岭 | watershed management | In American usage, a watershed usually means the same as a catchment. | 在美式英语里，watershed 通常和 catchment 意思相同。 | 英式英语里多指分水岭
+headwater | n. | 源头；源区 | headwater streams; headwater region | Headwater streams respond quickly to rainfall. | 源头溪流对降雨响应很快。
+tributary | n. | 支流 | major tributary | The tributary contributes about forty percent of the flow at the confluence. | 这条支流在汇口处约占流量的 40%。
+confluence | n. | 汇口；汇流处 | | Water quality changes sharply below the confluence. | 汇口下游水质变化明显。
+hydrograph | n. | （流量）过程线 | flood hydrograph; storm hydrograph | The flood hydrograph shows a sharp rise and a slow recession. | 洪水过程线陡涨缓落。
+recession | n. | 退水 | recession curve; recession constant | We fitted a recession curve to the dry-season flows. | 我们对枯水期流量拟合了退水曲线。
+peak flow | n. | 洪峰流量 | annual peak flow | The annual peak flow now occurs two weeks earlier. | 年最大洪峰流量现在提前了两周出现。
+flood | n. | 洪水 | flash flood; flood frequency; flood risk | Flash floods can develop within an hour of intense rainfall. | 强降雨后一小时内就可能形成山洪。
+low flow | n. | 枯水流量 | low-flow period; low-flow index | Low flows are critical for downstream water supply in spring. | 春季的枯水流量对下游供水至关重要。
+flow regime | n. | 径流情势 | natural flow regime | Dams have altered the natural flow regime of the river. | 大坝改变了这条河的天然径流情势。
+runoff coefficient | n. | 径流系数 | | The runoff coefficient is the fraction of precipitation that becomes runoff. | 径流系数是降水中形成径流的比例。
+water balance | n. | 水量平衡 | catchment water balance; water budget | The water balance was closed with an error of less than five percent. | 水量平衡闭合误差小于 5%。
+water yield | n. | 产水量 | | Afforestation reduced water yield in the semi-arid catchments. | 植树造林降低了半干旱流域的产水量。
+routing | n. | 汇流演算 | river routing; flow routing | River routing determines when the runoff arrives at the outlet. | 河道汇流演算决定径流何时到达出口。
+lag time | n. | 滞时 | | The lag time between peak rainfall and peak discharge is about six hours. | 雨峰和洪峰之间的滞时约为六小时。
+rating curve | n. | 水位流量关系曲线 | stage-discharge relationship | Discharge was derived from stage using a rating curve. | 流量由水位通过水位流量关系曲线换算得到。
+stage | n. | 水位 | river stage; stage gauge | River stage was recorded every fifteen minutes. | 河道水位每 15 分钟记录一次。 | 不是阶段
+gauging station | n. | 水文站 | stream gauge | Only three gauging stations operate in the entire headwater region. | 整个源区只有三个水文站在运行。
+ungauged | adj. | 无资料的 | ungauged basins; prediction in ungauged basins | Predicting streamflow in ungauged basins remains a major challenge. | 无资料流域的径流预测仍是一大难题。
+regionalization | n. | 区域化；参数移植 | parameter regionalization | Parameter regionalization transfers calibrated parameters to ungauged basins. | 参数区域化把率定好的参数移植到无资料流域。
+
+## 土壤水与地下水
+soil moisture | n. | 土壤湿度；土壤水分 | soil moisture content; root-zone soil moisture | Soil moisture memory can persist for several weeks. | 土壤湿度的记忆效应可以持续几周。
+infiltration | n. | 下渗；入渗 | infiltration capacity; infiltration rate | Frozen soil sharply reduces infiltration. | 冻结的土壤会大大降低下渗。
+percolation | n. | 深层渗漏 | deep percolation | Deep percolation recharges the aquifer below the root zone. | 深层渗漏补给根系层以下的含水层。
+groundwater | n. | 地下水 | groundwater recharge; groundwater table | Groundwater sustains river flow during the dry season. | 旱季靠地下水维持河道流量。
+recharge | n. | 补给 | groundwater recharge | Most groundwater recharge occurs during snowmelt. | 地下水补给大多发生在融雪期。
+aquifer | n. | 含水层 | confined aquifer; unconfined aquifer | Pumping has lowered the water table in the shallow aquifer by several meters. | 抽水使浅层含水层的水位下降了好几米。
+water table | n. | 地下水位 | shallow water table | Wetlands form where the water table is close to the surface. | 地下水位接近地表的地方会形成湿地。
+hydraulic conductivity | n. | 导水率；渗透系数 | saturated hydraulic conductivity | Hydraulic conductivity drops by orders of magnitude when the soil freezes. | 土壤冻结时导水率下降几个数量级。
+porosity | n. | 孔隙度 | effective porosity | Peat soils have a very high porosity. | 泥炭土的孔隙度很高。
+field capacity | n. | 田间持水量 | | Drainage stops once the soil reaches field capacity. | 土壤达到田间持水量后排水就停止了。
+wilting point | n. | 凋萎点 | permanent wilting point | Below the wilting point, plants can no longer extract water. | 低于凋萎点时，植物再也吸不到水。
+saturation | n. | 饱和 | saturation excess; saturated zone | Runoff from saturation occurs when the soil is already full. | 土壤已经蓄满时就会产生蓄满产流。
+infiltration excess | n. | 超渗（产流） | infiltration-excess overland flow | Infiltration excess runoff is common on bare, crusted soils. | 在裸露、结皮的土壤上，超渗产流很常见。
+overland flow | n. | 坡面流；地表漫流 | | Overland flow carries sediment into the channel. | 坡面流把泥沙带进河道。
+interflow | n. | 壤中流 | subsurface stormflow | Interflow moves sideways through the soil above an impermeable layer. | 壤中流在不透水层之上沿土层侧向流动。
+preferential flow | n. | 优先流 | macropore flow | Preferential flow through macropores bypasses the soil matrix. | 通过大孔隙的优先流绕过了土壤基质。
+root zone | n. | 根系层 | root-zone storage | Root zone storage capacity limits evapotranspiration in dry years. | 干旱年份，根系层蓄水容量限制了蒸散发。
+terrestrial water storage | n. | 陆地水储量 | GRACE; TWS | GRACE satellites detect changes in terrestrial water storage. | GRACE 卫星可以探测陆地水储量的变化。
+depletion | n. | 亏损；消耗 | groundwater depletion | Groundwater depletion in northern India is visible from space. | 印度北部的地下水亏损从太空中都能看到。
+vadose zone | n. | 包气带 | unsaturated zone | Water moves slowly through the thick vadose zone. | 水分在厚厚的包气带中移动缓慢。
+capillary rise | n. | 毛管上升 | | Capillary rise supplies water to the roots from the shallow water table. | 毛管上升把浅层地下水输送给根系。
+storage | n. | 蓄水量；储量 | water storage; storage capacity | Lakes and wetlands provide storage that buffers floods. | 湖泊和湿地的蓄水能力可以缓冲洪水。
+spring | n. | 泉 | spring discharge | Spring discharge has declined since the 1990s. | 20 世纪 90 年代以来泉流量下降了。 | 也指春季，看上下文
+
+## 冰川与积雪
+glacier | n. | 冰川 | glacier retreat; glacier mass balance | Most glaciers on the plateau have retreated since the 1970s. | 20 世纪 70 年代以来高原上大部分冰川都在退缩。
+mass balance | n. | 物质平衡 | glacier mass balance; negative mass balance | The glacier has had a negative mass balance for twenty consecutive years. | 这条冰川已连续 20 年物质平衡为负。
+ablation | n. | 消融 | ablation zone; ablation season | Ablation is concentrated in July and August. | 消融集中在七八月。
+accumulation | n. | 积累 | accumulation zone; accumulation area ratio | Snowfall in the accumulation zone feeds the glacier. | 积累区的降雪补给冰川。
+equilibrium line altitude | n. | 平衡线高度 | ELA | The equilibrium line altitude has risen by about one hundred meters. | 平衡线高度上升了约 100 米。
+meltwater | n. | 融水 | glacier meltwater; meltwater contribution | Glacier meltwater sustains river flow in late summer. | 冰川融水维持着夏末的河流流量。
+peak water | n. | 峰值水量（冰川融水径流的拐点） | glacier peak water | Many basins are approaching peak water from glacier melt. | 许多流域的冰川融水径流正接近峰值。
+debris-covered glacier | n. | 表碛覆盖型冰川 | debris cover | A debris-covered glacier melts slowly because the rocks insulate the ice. | 表碛覆盖型冰川融化较慢，因为碎石让冰隔热。
+glacial lake outburst flood | n. | 冰湖溃决洪水 | GLOF | A glacial lake outburst flood destroyed the bridge downstream. | 一次冰湖溃决洪水冲毁了下游的桥梁。
+snowpack | n. | 积雪（层） | snowpack depth; snowpack density | The snowpack started melting two weeks earlier than usual. | 积雪比往年提前两周开始融化。
+snow cover | n. | 积雪覆盖 | snow cover extent; snow cover duration | MODIS data show a decline in snow cover duration. | MODIS 数据显示积雪持续时间缩短。
+snow water equivalent | n. | 雪水当量 | SWE | Snow water equivalent is the depth of water released if the snowpack melts completely. | 雪水当量是积雪全部融化后得到的水深。
+snowmelt | n. | 融雪 | snowmelt runoff; snowmelt timing | Earlier snowmelt shifts the seasonal peak of streamflow. | 融雪提前使径流的季节峰值提前。
+sublimation | n. | 升华 | snow sublimation | Sublimation removes a large part of the snowpack in dry, windy regions. | 在干燥多风的地区，升华消耗了积雪的很大一部分。
+degree-day factor | n. | 度日因子 | degree-day model; temperature-index model | The degree-day factor links daily melt to air temperature. | 度日因子把每日融化量和气温联系起来。
+ice core | n. | 冰芯 | ice core record | Ice cores preserve centuries of climate history. | 冰芯保存了几百年的气候历史。
+firn | n. | 粒雪 | firn line | Snow that survives one summer turns into firn. | 度过一个夏季的雪会变成粒雪。
+crevasse | n. | 冰裂隙 | | Crevasses make field measurements on the upper glacier dangerous. | 冰裂隙使在冰川上部开展野外测量很危险。
+cryosphere | n. | 冰冻圈 | cryospheric change | The cryosphere includes glaciers, snow, permafrost and sea ice. | 冰冻圈包括冰川、积雪、冻土和海冰。
+Third Pole | n. | 第三极（青藏高原） | | The Tibetan Plateau is often called the Third Pole. | 青藏高原常被称为第三极。
+Asian Water Tower | n. | 亚洲水塔 | | The Asian Water Tower feeds the major rivers of South and East Asia. | 亚洲水塔孕育了南亚和东亚的大江大河。
+avalanche | n. | 雪崩 | avalanche risk | Rapid warming after heavy snowfall raises the avalanche risk. | 大雪之后迅速升温会增加雪崩风险。
+rain-on-snow | n. | 雪面降雨（事件） | rain-on-snow event | Rain-on-snow events can trigger sudden floods. | 雪面降雨事件可能引发突发洪水。
+
+## 冻土
+permafrost | n. | 多年冻土 | permafrost degradation; permafrost thaw | Permafrost is ground that stays at or below zero degrees for at least two consecutive years. | 多年冻土是连续至少两年保持在 0 °C 或以下的土层。
+active layer | n. | 活动层 | active layer thickness | The active layer thaws every summer and refreezes in winter. | 活动层每年夏天融化，冬天再冻结。
+active layer thickness | n. | 活动层厚度 | ALT | Active layer thickness increased by about twenty centimeters over two decades. | 二十年来活动层厚度增加了约 20 厘米。
+seasonally frozen ground | n. | 季节冻土 | seasonal frost | Seasonally frozen ground covers much of northern China in winter. | 冬季中国北方大部分地区都有季节冻土。
+freeze-thaw cycle | n. | 冻融循环 | freeze-thaw cycles | Repeated freeze-thaw cycles break up the soil structure. | 反复的冻融循环会破坏土壤结构。
+permafrost degradation | n. | 多年冻土退化 | | Permafrost degradation increases groundwater storage and winter baseflow. | 多年冻土退化增加了地下水储量和冬季基流。
+thermokarst | n. | 热融喀斯特 | thermokarst lake | Thermokarst lakes form where ice-rich permafrost thaws. | 富冰多年冻土融化的地方会形成热融湖。
+ground ice | n. | 地下冰 | ice-rich permafrost; excess ice | Melting ground ice causes the surface to subside. | 地下冰融化导致地表沉降。
+talik | n. | 融区 | open talik; through talik | A talik beneath the lake connects surface water with groundwater. | 湖下的融区连通了地表水和地下水。
+ground temperature | n. | 地温 | mean annual ground temperature | Mean annual ground temperature has risen by half a degree at ten meters depth. | 10 米深处的年平均地温上升了 0.5 °C。
+frost heave | n. | 冻胀 | | Frost heave cracked the road surface. | 冻胀把路面拱裂了。
+thaw subsidence | n. | 融沉 | thaw settlement | Thaw subsidence threatens the railway embankment. | 融沉威胁着铁路路基。
+soil organic carbon | n. | 土壤有机碳 | | Thawing permafrost may release soil organic carbon as carbon dioxide and methane. | 多年冻土融化可能把土壤有机碳以二氧化碳和甲烷的形式释放出来。
+permafrost carbon feedback | n. | 多年冻土碳反馈 | | The permafrost carbon feedback could amplify global warming. | 多年冻土碳反馈可能加剧全球变暖。
+continuous permafrost | n. | 连续多年冻土 | discontinuous permafrost; sporadic permafrost | Continuous permafrost underlies more than ninety percent of the landscape. | 连续多年冻土分布在 90% 以上的地区。 | discontinuous 不连续，sporadic 零星，isolated 岛状
+frozen soil | n. | 冻土；冻结土壤 | frozen soil scheme | The model includes a frozen soil scheme that limits infiltration. | 模型包含一个限制下渗的冻土方案。
+unfrozen water | n. | 未冻水 | unfrozen water content | Unfrozen water content controls the hydraulic properties of soil below zero degrees. | 未冻水含量决定 0 °C 以下土壤的水力性质。
+borehole | n. | 钻孔 | borehole temperature | Borehole temperatures show warming down to twenty meters. | 钻孔温度显示 20 米深处仍有升温。
+rock glacier | n. | 石冰川 | | Rock glaciers store ice beneath a layer of debris. | 石冰川在碎石层下储存着冰。
+thermal regime | n. | 热状况 | ground thermal regime | Snow cover changes the thermal regime of the ground in winter. | 积雪改变了冬季土壤的热状况。
+
+## 气候变化与极端事件
+climate change | n. | 气候变化 | anthropogenic climate change | Climate change is altering the seasonality of runoff. | 气候变化正在改变径流的季节分配。
+warming | n. | 变暖 | warming rate; amplified warming | The plateau is warming about twice as fast as the global average. | 高原的升温速度约为全球平均的两倍。
+elevation-dependent warming | n. | 海拔依赖性变暖 | EDW | Elevation-dependent warming means that high mountains warm faster than lowlands. | 海拔依赖性变暖指高山比低地升温更快。
+anomaly | n. | 距平；异常 | temperature anomaly; precipitation anomaly | The summer temperature anomaly exceeded two degrees in the drought year. | 干旱那年夏季气温距平超过 2 °C。
+trend | n. | 趋势 | linear trend; trend analysis | We detected a significant upward trend using the Mann-Kendall test. | 我们用 Mann-Kendall 检验发现了显著的上升趋势。
+extreme event | n. | 极端事件 | extreme precipitation event | Extreme events are defined by the 95th percentile of daily rainfall. | 极端事件按日降雨量的第 95 百分位定义。
+drought | n. | 干旱 | meteorological drought; hydrological drought; flash drought | Flash droughts develop within a few weeks under heat and low rainfall. | 骤旱在高温少雨下几周内就会形成。
+heatwave | n. | 热浪 | compound heatwave | The heatwave worsened the drought by drying the soil. | 热浪使土壤变干，加剧了干旱。
+compound event | n. | 复合事件 | compound hot-dry event | A compound event combines two or more hazards, such as heat and drought. | 复合事件是两种或多种灾害叠加，比如高温和干旱。
+return period | n. | 重现期 | 100-year return period | A flood with a 100-year return period has a one percent chance of occurring in any given year. | 重现期 100 年的洪水在任一年发生的概率是 1%。
+attribution | n. | 归因 | event attribution; detection and attribution | Attribution studies estimate how much warming made the event more likely. | 归因研究估计变暖让这次事件的发生概率增加了多少。
+scenario | n. | 情景 | emission scenario; SSP5-8.5 | Under the high-emission scenario, glacier volume could halve by 2100. | 在高排放情景下，到 2100 年冰川体积可能减半。
+projection | n. | 预估 | climate projection; future projections | Climate projections suggest wetter summers but drier springs. | 气候预估表明夏季更湿、春季更干。 | 气候领域不译作投影
+CMIP6 | n. | 第六次国际耦合模式比较计划 | CMIP6 models | We used twenty CMIP6 models to assess future runoff. | 我们用 20 个 CMIP6 模式评估未来径流。
+teleconnection | n. | 遥相关 | ENSO teleconnection | ENSO influences plateau precipitation through teleconnections. | ENSO 通过遥相关影响高原降水。
+El Niño | n. | 厄尔尼诺 | El Niño-Southern Oscillation | El Niño years tend to bring a weaker Indian monsoon. | 厄尔尼诺年往往伴随较弱的印度季风。
+variability | n. | 变率；变化 | interannual variability; natural variability | Natural variability can mask the forced trend over short periods. | 在短时期内，自然变率可能掩盖强迫趋势。
+interannual | adj. | 年际的 | interannual variability | Interannual variability of runoff is larger in arid basins. | 干旱流域径流的年际变化更大。
+decadal | adj. | 年代际的 | decadal variability | Decadal variability makes long-term trends hard to detect. | 年代际变化使长期趋势难以检测。
+nonstationarity | n. | 非平稳性 | | Nonstationarity means that past statistics may not represent the future. | 非平稳性意味着过去的统计特征可能不能代表未来。
+tipping point | n. | 临界点 | | Some scientists warn that the glacier system is close to a tipping point. | 一些科学家警告，冰川系统已接近临界点。
+feedback | n. | 反馈 | positive feedback; snow-albedo feedback | The snow-albedo feedback amplifies warming in spring. | 积雪-反照率反馈在春季放大了变暖。
+amplification | n. | 放大 | Arctic amplification | Arctic amplification refers to faster warming in the Arctic than elsewhere. | 北极放大效应指北极比其他地区升温更快。
+mitigation | n. | 减缓 | climate mitigation | Mitigation reduces emissions, while adaptation reduces the impacts. | 减缓是减少排放，适应是减轻影响。
+adaptation | n. | 适应 | climate adaptation | Adaptation measures include building reservoirs and improving early warning. | 适应措施包括修建水库和完善预警。
+hazard | n. | 灾害；致灾因子 | natural hazard; cascading hazard | Glacier collapse is an emerging hazard in high mountains. | 冰川崩塌是高山区一种新出现的灾害。
+
+## 观测与遥感
+remote sensing | n. | 遥感 | satellite remote sensing | Remote sensing fills gaps where ground stations are sparse. | 遥感弥补了地面站点稀疏地区的空白。
+in situ | adj. | 现场的；实地的 | in situ measurements | In situ measurements were used to validate the satellite product. | 用现场观测验证卫星产品。
+weather station | n. | 气象站 | automatic weather station | An automatic weather station records the temperature every ten minutes. | 自动气象站每十分钟记录一次气温。
+rain gauge | n. | 雨量计 | tipping-bucket rain gauge | Rain gauges underestimate snowfall in windy conditions. | 大风条件下雨量计会低估降雪。
+undercatch | n. | 捕获不足 | wind-induced undercatch | Wind-induced undercatch can exceed fifty percent for solid precipitation. | 对固态降水，风引起的捕获不足可能超过 50%。
+radar | n. | 雷达 | weather radar; radar reflectivity | Weather radar captures the structure of convective storms. | 天气雷达能捕捉对流风暴的结构。
+satellite precipitation | n. | 卫星降水（产品） | GPM IMERG | GPM IMERG provides satellite precipitation every thirty minutes. | GPM IMERG 每 30 分钟提供一次卫星降水。
+reanalysis | n. | 再分析（资料） | ERA5 reanalysis | ERA5 reanalysis provides hourly data from 1940 onward. | ERA5 再分析资料提供 1940 年以来的逐小时数据。
+resolution | n. | 分辨率 | spatial resolution; temporal resolution | The product has a spatial resolution of 0.1 degrees. | 该产品的空间分辨率为 0.1°。
+pixel | n. | 像元 | mixed pixel | Each pixel covers about five hundred by five hundred meters. | 每个像元大约 500 米乘 500 米。
+retrieval | n. | 反演 | retrieval algorithm | Soil moisture retrieval is difficult under dense vegetation. | 在茂密植被下反演土壤湿度很困难。 | 遥感里不是检索
+microwave | n. | 微波 | passive microwave | Passive microwave sensors can see through clouds. | 被动微波传感器能穿透云层观测。
+altimetry | n. | 测高 | satellite altimetry; lake level | Satellite altimetry measures changes in lake level. | 卫星测高可以测量湖泊水位变化。
+GRACE | n. | GRACE 重力卫星 | GRACE-FO | GRACE detected large groundwater losses in the region. | GRACE 探测到该地区地下水大量减少。
+NDVI | n. | 归一化植被指数 | | NDVI is a common proxy for vegetation greenness. | NDVI 是常用的植被绿度指标。
+digital elevation model | n. | 数字高程模型 | DEM; SRTM | Catchment boundaries were delineated from a digital elevation model. | 流域边界由数字高程模型提取。
+ground truth | n. | 地面真值 | | Field surveys provided ground truth for the classification. | 野外调查为分类提供了地面真值。
+bias | n. | 偏差 | systematic bias; bias correction | The satellite product has a wet bias in winter. | 该卫星产品冬季偏湿。
+gap filling | n. | 缺测插补 | gap-filled time series | Gap filling was performed with data from nearby stations. | 用邻近站点的数据进行了缺测插补。
+homogenization | n. | 均一化 | data homogenization | Homogenization removes artificial breaks caused by station relocation. | 均一化可以去除台站迁址造成的人为断点。
+field campaign | n. | 野外观测（考察） | | The field campaign measured snow depth at fifty sites. | 这次野外观测测量了 50 个点的雪深。
+tracer | n. | 示踪剂 | isotope tracer | Stable isotopes serve as tracers of water sources. | 稳定同位素可用作水源示踪剂。
+isotope | n. | 同位素 | stable water isotopes | Isotope data show that groundwater feeds the river in winter. | 同位素数据表明冬季河流由地下水补给。
+lidar | n. | 激光雷达 | airborne lidar | Airborne lidar maps snow depth across whole basins. | 机载激光雷达能绘制整个流域的雪深。
+radiosonde | n. | 无线电探空仪 | radiosonde profile | Radiosonde profiles show a warm layer above the freezing level. | 探空廓线显示冻结层以上有一个暖层。
+
+## 模型与预报
+hydrological model | n. | 水文模型 | distributed hydrological model; lumped model | A distributed hydrological model simulates the processes in each grid cell. | 分布式水文模型在每个网格单元中模拟各个过程。
+land surface model | n. | 陆面模式 | Noah-MP; CLM | The land surface model couples water and energy exchange with the atmosphere. | 陆面模式耦合了与大气之间的水分和能量交换。
+calibration | n. | 率定 | model calibration; calibration period | Calibration used the streamflow records from 2000 to 2010. | 率定期采用 2000 至 2010 年的径流资料。 | 水文模型参数调整说率定，不说校准
+validation | n. | 验证 | validation period; independent validation | Validation against independent stations confirmed the skill of the model. | 用独立站点验证，证实了模型的模拟能力。
+parameterization | n. | 参数化（方案） | convection parameterization | The parameterization of snow albedo strongly affects the simulated melt. | 积雪反照率的参数化方案对模拟融雪影响很大。
+forcing | n. | 驱动（数据）；强迫 | meteorological forcing; radiative forcing | The model was driven by meteorological forcing from ERA5. | 模型由 ERA5 的气象驱动数据驱动。
+downscaling | n. | 降尺度 | statistical downscaling; dynamical downscaling | Dynamical downscaling with WRF resolves the complex terrain. | 用 WRF 做动力降尺度可以刻画复杂地形。
+bias correction | n. | 偏差校正 | quantile mapping | Quantile mapping was used for bias correction of the climate models. | 用分位数映射对气候模式做偏差校正。
+data assimilation | n. | 数据同化 | ensemble Kalman filter | Data assimilation merges observations with model states. | 数据同化把观测和模型状态融合在一起。
+ensemble | n. | 集合 | ensemble mean; ensemble spread | The ensemble mean outperformed every single member. | 集合平均优于任何一个单独成员。
+lead time | n. | 预见期 | forecast lead time | Forecast skill drops quickly beyond a lead time of five days. | 预见期超过五天后预报技巧迅速下降。 | 不是领先时间
+hindcast | n. | 回报；后报 | | Hindcasts for 1990 to 2020 were used to evaluate the forecast system. | 用 1990 至 2020 年的回报评估预报系统。
+nowcasting | n. | 临近预报 | precipitation nowcasting | Nowcasting predicts rainfall for the next few hours. | 临近预报预测未来几小时的降雨。
+spin-up | n. | 预热（期） | model spin-up | A ten-year spin-up brought soil moisture into equilibrium. | 十年的预热期使土壤湿度达到平衡。
+grid cell | n. | 网格单元；格点 | | Each grid cell is five kilometers wide. | 每个网格单元宽 5 公里。
+initial condition | n. | 初始条件 | initial conditions | Forecast errors grow from small errors in the initial conditions. | 预报误差由初始条件中的小误差增长而来。
+boundary condition | n. | 边界条件 | lateral boundary conditions | Lateral boundary conditions were taken from ERA5. | 侧边界条件取自 ERA5。
+equifinality | n. | 异参同效 | | Equifinality means that different parameter sets can fit the data equally well. | 异参同效指不同的参数组合可以同样好地拟合数据。
+sensitivity analysis | n. | 敏感性分析 | global sensitivity analysis | Sensitivity analysis showed that the snow parameters matter most. | 敏感性分析表明积雪参数最重要。
+uncertainty | n. | 不确定性 | uncertainty quantification; sources of uncertainty | Model structure is a major source of uncertainty in runoff projections. | 模型结构是径流预估不确定性的主要来源。
+process-based | adj. | 基于物理过程的 | process-based model | Process-based models can be extrapolated to new climates more safely than empirical ones. | 基于物理过程的模型外推到新气候条件时比经验模型更可靠。
+conceptual model | n. | 概念性模型 | HBV; GR4J | Conceptual models such as HBV represent the catchment as a set of storages. | HBV 等概念性模型把流域表示为一组蓄水体。
+coupled model | n. | 耦合模式 | coupled land-atmosphere model | A coupled model lets soil moisture feed back to precipitation. | 耦合模式让土壤湿度能够反馈到降水。
+benchmark | n. | 基准 | benchmark model | We used a simple persistence forecast as the benchmark. | 我们以简单的持续性预报作为基准。
+skill | n. | （预报或模拟）技巧 | forecast skill; skill score | The forecast shows useful skill up to two weeks ahead. | 预报在两周内都有可用的技巧。
+
+## 统计与评价指标
+correlation coefficient | n. | 相关系数 | Pearson correlation coefficient | The correlation coefficient between observed and simulated runoff is 0.92. | 实测和模拟径流的相关系数为 0.92。
+coefficient of determination | n. | 决定系数（R²） | | The coefficient of determination shows how much variance the model explains. | 决定系数表示模型解释了多少方差。
+root mean square error | n. | 均方根误差（RMSE） | | The root mean square error decreased from 2.1 to 1.4 millimeters per day. | 均方根误差从每天 2.1 毫米降到 1.4 毫米。
+Nash-Sutcliffe efficiency | n. | 纳什效率系数（NSE） | NSE | A Nash-Sutcliffe efficiency above 0.7 is usually considered good. | 纳什效率系数高于 0.7 一般认为是好的。
+Kling-Gupta efficiency | n. | KGE 效率系数 | KGE | The Kling-Gupta efficiency combines correlation, bias and variability. | KGE 效率系数综合了相关性、偏差和变异性。
+percent bias | n. | 百分比偏差（PBIAS） | | Percent bias measures how much the simulated volume differs from the observed volume. | 百分比偏差衡量模拟水量和实测水量相差多少。 | 正负号的含义各文献定义不同，读时看公式
+statistically significant | adj. | 统计显著的 | significant at the 0.05 level | The trend is statistically significant at the 0.05 level. | 该趋势在 0.05 水平上统计显著。
+p-value | n. | p 值 | | A p-value below 0.05 indicates a significant trend. | p 值小于 0.05 表示趋势显著。
+confidence interval | n. | 置信区间 | 95% confidence interval | The 95% confidence interval of the trend ranges from 0.2 to 0.6 millimeters per year. | 该趋势的 95% 置信区间为每年 0.2 至 0.6 毫米。
+standard deviation | n. | 标准差 | | Annual precipitation has a large standard deviation in arid regions. | 干旱区年降水的标准差很大。
+percentile | n. | 百分位（数） | the 95th percentile | Days above the 95th percentile were counted as extreme. | 超过第 95 百分位的日子算作极端。
+quantile | n. | 分位数 | quantile mapping; quantile regression | Quantile regression shows that the wettest days are changing fastest. | 分位数回归显示最湿的那些日子变化最快。
+probability distribution | n. | 概率分布 | gamma distribution; generalized extreme value distribution | The probability distribution of daily rainfall is highly skewed. | 日降雨量的概率分布高度偏斜。
+regression | n. | 回归 | linear regression; multiple regression | Multiple linear regression links runoff to temperature and precipitation. | 多元线性回归把径流和气温、降水联系起来。
+slope | n. | 斜率；坡度 | Sen's slope | Sen's slope estimator gives the magnitude of the trend. | Sen 斜率估计给出了趋势的大小。
+outlier | n. | 异常值；离群值 | | Outliers were removed before fitting the curve. | 拟合曲线前去除了异常值。
+sample size | n. | 样本量 | | The small sample size limits the power of the test. | 样本量小限制了检验的效力。
+time series | n. | 时间序列 | | The time series shows a clear seasonal cycle. | 这条时间序列有明显的季节周期。
+autocorrelation | n. | 自相关 | serial correlation; prewhitening | Autocorrelation in the series can inflate the significance of a trend. | 序列的自相关会夸大趋势的显著性。
+climatology | n. | 气候态；多年平均 | daily climatology | Anomalies are calculated relative to the 1991 to 2020 climatology. | 距平相对于 1991 至 2020 年的气候态计算。 | 也指气候学，看上下文
+spatiotemporal | adj. | 时空的 | spatiotemporal variability; spatiotemporal pattern | This study examines the spatiotemporal patterns of snow cover. | 该研究考察积雪的时空格局。
+heterogeneity | n. | 异质性 | spatial heterogeneity | Spatial heterogeneity in soil properties affects runoff generation. | 土壤性质的空间异质性影响产流。
+interpolation | n. | 插值 | spatial interpolation; kriging | Spatial interpolation is unreliable where stations are sparse. | 站点稀疏的地方空间插值不可靠。
+empirical orthogonal function | n. | 经验正交函数（EOF） | EOF analysis | The first empirical orthogonal function explains forty percent of the variance. | 第一模态经验正交函数解释了 40% 的方差。
+magnitude | n. | 量级；大小 | order of magnitude | Errors of this magnitude are common in mountain regions. | 这种量级的误差在山区很常见。
+variance | n. | 方差 | explained variance | Temperature explains most of the variance in snowmelt timing. | 气温解释了融雪时间的大部分方差。

@@ -1,22 +1,26 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart' hide shortHash;
 import 'package:path/path.dart' as p;
 
 import '../core/db.dart';
 import '../core/settings.dart';
 import '../core/study.dart';
 import '../core/util.dart';
+import '../core/wordbooks.dart';
 
 /// 和 LitDesk、ResearchNote、ReviewMe 联动：同一台电脑上通过联动目录交换 JSON，再用链接互相打开。
 /// 协议见 docs/LINKAGE.md。HydroSpeak 一侧：
-/// - 登记 apps/hydrospeak.json，接收 LitDesk 发来的原句（kind=sentence），放进句子本；
-/// - 每月活动记录 activity/hydrospeak/（练习时长、句子本新增、复习卡片），ReviewMe 复盘汇总用；
-/// - 处理 hydrospeak://paper（精读这篇）和 hydrospeak://sentences（句子本）链接。
+/// - 登记 apps/hydrospeak.json，接收 LitDesk 发来的原句（kind=sentence）放进句子本，生词表（kind=vocab）建成单词本；
+/// - 每月活动记录 activity/hydrospeak/（练习时长、句子本新增、复习卡片、单词本），ReviewMe 复盘汇总用；
+/// - 写 hydrospeak/words.json（认识的词、在学的词），LitDesk 挑生词时跳过认识的；
+/// - 处理 hydrospeak://paper（精读这篇）、hydrospeak://sentences（句子本）和 hydrospeak://wordbook（单词本）链接；
+/// - 往 ReviewMe 发本周计划（kind=task）。
 const linkAppId = 'hydrospeak';
-const hydroSpeakAccepts = ['sentence'];
+const hydroSpeakAccepts = ['sentence', 'vocab'];
 
 /// 练习类型的中文名（活动记录的 detail）。
 const practiceNames = {
@@ -32,6 +36,7 @@ const practiceNames = {
   'write': '写作',
   'talk': '对话',
   'pron': '发音',
+  'vocab': '词汇',
 };
 
 String defaultLinkHubDir() {
@@ -53,31 +58,39 @@ String isoLocal(DateTime t) {
 String cleanDoi(String doi) =>
     doi.trim().toLowerCase().replaceFirst(RegExp(r'^(https?://(dx\.)?doi\.org/|doi:\s*)'), '').trim();
 
-/// 链接要打开的东西：精读某篇（enl 为 EndNote 记录号）或句子本。
+/// 链接要打开的东西：精读某篇（enl 为 EndNote 记录号）、句子本或单词本（[book] 为单词本 id，空时打开单词本页）。
 class LinkTarget {
-  const LinkTarget(this.kind, {this.enlId, this.doi = '', this.title = ''});
+  const LinkTarget(this.kind, {this.enlId, this.doi = '', this.title = '', this.book = ''});
 
   final String kind;
   final int? enlId;
-  final String doi, title;
+  final String doi, title, book;
 
   @override
   bool operator ==(Object other) =>
-      other is LinkTarget && other.kind == kind && other.enlId == enlId && other.doi == doi && other.title == title;
+      other is LinkTarget &&
+      other.kind == kind &&
+      other.enlId == enlId &&
+      other.doi == doi &&
+      other.title == title &&
+      other.book == book;
 
   @override
-  int get hashCode => Object.hash(kind, enlId, doi, title);
+  int get hashCode => Object.hash(kind, enlId, doi, title, book);
 
   @override
-  String toString() => 'LinkTarget($kind, enl=$enlId, doi=$doi)';
+  String toString() => 'LinkTarget($kind, enl=$enlId, doi=$doi, book=$book)';
 }
 
 class LinkHubService extends ChangeNotifier {
-  LinkHubService({required this.db, required this.settings, required this.study, this.appVersion = ''});
+  LinkHubService({required this.db, required this.settings, required this.study, this.wordbooks, this.appVersion = ''});
 
   final AppDatabase db;
   final Settings settings;
   final Study study;
+
+  /// 收生词表、写 words.json 用；没有时不接收 vocab。
+  final WordBooks? wordbooks;
   final String appVersion;
 
   final _opens = StreamController<LinkTarget>.broadcast();
@@ -95,6 +108,9 @@ class LinkHubService extends ChangeNotifier {
   String lastError = '';
   DateTime? lastWrite;
   int imported = 0;
+
+  /// 最近收到的生词表：(单词本 id, 单词本名, 词数)，界面上提示一次后清掉。
+  (String, String, int)? lastVocab;
 
   bool get enabled => settings.local<bool>('linkage_enabled', Platform.isWindows);
   set enabled(bool v) {
@@ -223,7 +239,8 @@ class LinkHubService extends ChangeNotifier {
     int ms(DateTime d) => d.millisecondsSinceEpoch;
     final cards = <String, (int, int)>{};
     for (final r in db.select(
-        "SELECT created_ts AS t FROM cards WHERE deleted = 0 AND kind IN ('sentence', 'phrase', 'correction') AND created_ts >= ? AND created_ts < ?",
+        "SELECT created_ts AS t FROM cards WHERE deleted = 0 AND kind IN ('sentence', 'phrase', 'correction') "
+        "AND source NOT LIKE '%\"from\":\"wordbook\"%' AND created_ts >= ? AND created_ts < ?",
         [ms(from), ms(to)])) {
       final t = asInt(r['t']);
       final day = dayKey(DateTime.fromMillisecondsSinceEpoch(t));
@@ -248,6 +265,32 @@ class LinkHubService extends ChangeNotifier {
     }
     for (final e in reviews.entries) {
       add(e.key, e.value.$2, {'id': 'review-${e.key}', 'kind': 'review', 'title': '复习卡片 ${e.value.$1} 张', 'count': e.value.$1});
+    }
+    // 单词本：每天一条，学新词和标认识分开计数
+    final words = <String, ({int learn, int known, int t, Set<String> books})>{};
+    for (final r in db.select('SELECT ts, day, data FROM records WHERE coll = ? AND ts >= ? AND ts < ? ORDER BY ts',
+        [wordbookRecord, ms(from), ms(to)])) {
+      final d = asMap(jsonDecode(asStr(r['data'])));
+      final day = asStr(r['day']);
+      final old = words[day] ?? (learn: 0, known: 0, t: 0, books: <String>{});
+      final title = asStr(d['title'], asStr(d['book']));
+      words[day] = (
+        learn: old.learn + (d['act'] == 'known' ? 0 : 1),
+        known: old.known + (d['act'] == 'known' ? 1 : 0),
+        t: asInt(r['ts']),
+        books: {...old.books, if (title.isNotEmpty) title},
+      );
+    }
+    for (final e in words.entries) {
+      final v = e.value;
+      add(e.key, v.t, {
+        'id': 'words-${e.key}',
+        'kind': 'words',
+        'title': [if (v.learn > 0) '单词本学新词 ${v.learn} 个', if (v.known > 0) '标认识 ${v.known} 个'].join('，'),
+        'detail': v.books.join('、'),
+        'count': v.learn + v.known,
+        'link': 'hydrospeak://wordbook',
+      });
     }
     for (final list in days.values) {
       list.sort((a, b) => asStr(a['time']).compareTo(asStr(b['time'])));
@@ -275,6 +318,69 @@ class LinkHubService extends ChangeNotifier {
     return n;
   }
 
+  // ───────────────────────── 词汇状态 ─────────────────────────
+
+  String _lastWords = '';
+
+  /// 写 hydrospeak/words.json（认识的词、在学的词），内容没变就不写。返回是否写了。
+  bool writeWords({DateTime? now}) {
+    final wb = wordbooks;
+    if (wb == null) return false;
+    final st = wb.wordStatus();
+    final body = jsonEncode([st.known, st.learning]);
+    const rel = '$linkAppId/words.json';
+    if (body == _lastWords && File(_path(rel)).existsSync()) return false;
+    writeJson(rel, {
+      'format': 'hydrospeak-words',
+      'version': 1,
+      'updated': isoLocal(now ?? DateTime.now()),
+      'known': st.known,
+      'learning': st.learning,
+    });
+    _lastWords = body;
+    return true;
+  }
+
+  // ───────────────────────── 发给别的软件 ─────────────────────────
+
+  /// 往收件箱 inbox/(to)/ 放一条（协议第 8 节），返回条目 id。
+  String sendItem(String to, String kind,
+      {required String title, String text = '', String link = '', Map<String, dynamic> extra = const {}, DateTime? now}) {
+    final t = now ?? DateTime.now();
+    final id = shortHash('$linkAppId|$to|$kind|$title|${t.microsecondsSinceEpoch}').substring(0, 12);
+    writeJson('inbox/$to/${t.millisecondsSinceEpoch}-$linkAppId-$id.json', {
+      'format': 'linkhub-item',
+      'version': 1,
+      'id': id,
+      'from': linkAppId,
+      'to': to,
+      'created': isoLocal(t),
+      'kind': kind,
+      'title': title,
+      'text': text,
+      'refs': const <Object>[],
+      'link': link,
+      'extra': extra,
+    });
+    return id;
+  }
+
+  /// 本周单词本计划发到 ReviewMe（task，周期 week，截止本周日）。
+  String sendWeeklyWordPlan(WordBook book, {DateTime? now}) {
+    final wb = wordbooks!;
+    final t = now ?? DateTime.now();
+    final sunday = DateTime(t.year, t.month, t.day + (DateTime.sunday - t.weekday));
+    final daysLeft = sunday.difference(DateTime(t.year, t.month, t.day)).inDays + 1;
+    final left = wb.progress(book).fresh;
+    final n = min(left, wb.dailyNew * daysLeft);
+    return sendItem('reviewme', 'task',
+        title: '本周单词本学 $n 个新词（${book.title}）',
+        text: '每天 ${wb.dailyNew} 个，学过的词进 HydroSpeak 复习。这本还剩 $left 个没学。',
+        link: 'hydrospeak://wordbook?book=${Uri.encodeQueryComponent(book.id)}',
+        extra: {'due': dayKey(sunday), 'period': 'week', 'goal': '专业英语'},
+        now: t);
+  }
+
   // ───────────────────────── 收件箱 ─────────────────────────
 
   /// 导入 inbox/hydrospeak 里的原句：进句子本（英文相同的不重复加）；处理完移到 done/，不认识的移到 failed/。
@@ -293,8 +399,18 @@ class LinkHubService extends ChangeNotifier {
         final m = asMap(jsonDecode(s));
         if (m['format'] != 'linkhub-item' || m['version'] != 1) {
           error = '不认识的格式：${m['format']} ${m['version']}';
-        } else if (!hydroSpeakAccepts.contains(asStr(m['kind']))) {
+        } else if (!hydroSpeakAccepts.contains(asStr(m['kind'])) || (m['kind'] == 'vocab' && wordbooks == null)) {
           error = 'HydroSpeak 不接收 ${m['kind']}';
+        } else if (m['kind'] == 'vocab') {
+          final items = asList(asMap(m['extra'])['items']);
+          if (items.isEmpty) {
+            error = '生词表是空的';
+          } else {
+            final id = wordbooks!.importVocab(m);
+            final title = asStr(wordbooks!.docs.get(wordbookColl, id)?['title'], id);
+            lastVocab = (id, title, items.length);
+            n++;
+          }
         } else if (asStr(m['text']).trim().isEmpty) {
           error = '原句是空的';
         } else {
@@ -391,7 +507,7 @@ class LinkHubService extends ChangeNotifier {
 
   // ───────────────────────── 链接 ─────────────────────────
 
-  /// hydrospeak://paper?enl=…&doi=…&title=…、hydrospeak://sentences
+  /// hydrospeak://paper?enl=…&doi=…&title=…、hydrospeak://sentences、hydrospeak://wordbook?list=…&from=…（或 book=…）
   static LinkTarget? parseLink(String url) {
     final u = Uri.tryParse(url.trim());
     if (u == null || u.scheme.toLowerCase() != 'hydrospeak') return null;
@@ -405,6 +521,12 @@ class LinkHubService extends ChangeNotifier {
         return LinkTarget('paper', enlId: enl, doi: doi, title: q['title'] ?? '');
       case 'sentences':
         return const LinkTarget('sentences');
+      case 'wordbook':
+        final book = (q['book'] ?? '').trim();
+        if (book.isNotEmpty) return LinkTarget('wordbook', book: book);
+        final list = (q['list'] ?? '').trim();
+        final from = (q['from'] ?? '').trim();
+        return LinkTarget('wordbook', book: list.isEmpty ? '' : '${from.isEmpty ? 'litdesk' : from}:$list');
     }
     return null;
   }
@@ -470,6 +592,7 @@ class LinkHubService extends ChangeNotifier {
       if (_dirty) {
         _dirty = false;
         writeActivity();
+        writeWords();
       }
       lastWrite = DateTime.now();
       lastError = '';

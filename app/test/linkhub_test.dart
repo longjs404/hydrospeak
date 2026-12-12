@@ -58,13 +58,13 @@ void main() {
         'extra': {'section': 'Results', ...extra},
       };
 
-  test('登记：apps/hydrospeak.json 写明接收 sentence 和链接 scheme', () {
+  test('登记：apps/hydrospeak.json 写明接收 sentence、vocab 和链接 scheme', () {
     app.linkhub.tick();
     final reg = readJson('apps/hydrospeak.json');
     expect(reg['format'], 'linkhub-app');
     expect(reg['app_version'], AppState.version);
     expect(reg['scheme'], 'hydrospeak');
-    expect(reg['accepts'], ['sentence']);
+    expect(reg['accepts'], ['sentence', 'vocab']);
     expect(app.linkhub.apps().keys, contains('hydrospeak'));
   });
 

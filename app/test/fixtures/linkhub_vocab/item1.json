@@ -1,0 +1,32 @@
+{
+  "format": "linkhub-item",
+  "version": 1,
+  "id": "a1b2c3d4e5f6",
+  "from": "litdesk",
+  "to": "hydrospeak",
+  "created": "2026-12-11T10:00:00+08:00",
+  "kind": "vocab",
+  "title": "生词表：Permafrost degradation and winter baseflow",
+  "text": "",
+  "refs": [
+    {"uid": "p_1", "enl_id": 12, "doi": "10.1000/PF", "title": "Permafrost degradation and winter baseflow", "first_author": "Yang", "year": 2021}
+  ],
+  "link": "litdesk://paper?enl=12",
+  "extra": {
+    "list_id": "paper-12",
+    "list": "Yang 2021 冻土退化与冬季基流",
+    "level": 2,
+    "items": [
+      {"key": "talik", "kind": "term", "text": "talik", "zh": "融区", "ipa": "ˈtɑːlɪk", "rank": 0, "forms": ["talik", "taliks"], "count": 7,
+       "example": "Taliks expanded beneath thermokarst lakes as the permafrost warmed.", "page": 3, "ref": 0, "note": "",
+       "examples": [{"text": "Open taliks connect suprapermafrost and subpermafrost groundwater.", "page": 5, "ref": 0}]},
+      {"key": "attribute to", "kind": "phrase", "text": "attribute to", "zh": "", "ipa": "", "rank": 0, "forms": ["attributed to"], "count": 3,
+       "example": "We attribute the increase in winter baseflow to permafrost thaw.", "page": 6, "ref": 0},
+      {"key": "recession", "kind": "word", "text": "recession", "zh": "退水；衰退", "ipa": "rɪˈsɛʃən", "rank": 5200, "forms": ["recession"], "count": 4,
+       "example": "Baseflow recession slowed after 2000.", "page": 4, "ref": 0, "note": "水文里多指退水"},
+      {"key": "Talik", "kind": "term", "text": "talik", "zh": "重复的词只取第一个", "count": 1, "example": "dup", "page": 1, "ref": 0},
+      {"key": "", "text": "", "zh": "空的跳过"},
+      {"key": "a|b", "text": "a|b", "zh": "带竖线的跳过"}
+    ]
+  }
+}
