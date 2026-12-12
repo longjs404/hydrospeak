@@ -168,6 +168,10 @@ HydroSpeak 词汇状态 `hydrospeak/words.json`（HydroSpeak 电脑版在标认�
 | `litdesk://paper?doi=…&enl=…&title=…` | 打开文献详情（按第 4 节规则匹配） |
 | `litdesk://compare?id=…` | 打开对比 |
 | `litdesk://search?q=…` | 检索 |
+| `litdesk://plan` | 打开阅读计划看板 |
+| `litdesk://stats?tab=…` | 打开统计，`tab` 取 reading（阅读看板）、authors（作者统计）、terms（数据与方法） |
+| `litdesk://words?list=…` | 打开某张生词表（`list` 是生词表的 `list_id`） |
+| `litdesk://settings` | 打开设置 |
 | `researchnote://paper?doi=…&enl=…&title=…` | 打开这篇文献的讨论记录 |
 | `researchnote://meeting?id=…` | 打开会议 |
 | `researchnote://entry?id=…` | 打开一条记录（行动、决定、问题等）；`id=day-YYYY-MM-DD` 打开那天的科研日志 |
@@ -191,7 +195,7 @@ ResearchNote 连接码（`RN1.` + base64url(zlib(JSON))，见 researchnote 仓�
 
 | 软件 | 写 | 读 | 链接 |
 |---|---|---|---|
-| LitDesk | library、comparisons、activity、发 note/comparison/sentence/review_note | researchnote/papers.json、inbox/litdesk | litdesk:// |
+| LitDesk | library、comparisons、activity、发 note/comparison/sentence/review_note/vocab/task/question | researchnote/papers.json、hydrospeak/words.json、reviewme/plan.json、inbox/litdesk（paper） | litdesk://（paper、compare、search、plan、stats、words、settings） |
 | ResearchNote | researchnote/papers.json、activity、发 sentence/task/decision/review_note | litdesk/library.json、litdesk/comparisons.json、reviewme/plan.json、inbox/researchnote（note、comparison、question、action、transcript） | researchnote://（paper、meeting、entry、search；安卓也登记） |
 | HydroSpeak | activity、hydrospeak/words.json、发 task（本周背词计划） | inbox/hydrospeak（sentence、vocab；Hub 也读 vocab） | hydrospeak://（paper、sentences、wordbook） |
 | ReviewMe | activity、reviewme/plan.json | 所有 activity、inbox/reviewme | reviewme:// |
