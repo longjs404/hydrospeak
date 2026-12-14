@@ -11,6 +11,7 @@ import 'terms_page.dart';
 import 'speak/practice_page.dart';
 import 'today_page.dart';
 import 'read/vocab_list_page.dart';
+import 'wordbook/wordbook_home.dart';
 
 const kindNames = {'sentence': '原文句子', 'phrase': '搭配与常用句', 'term': '术语', 'word': '词汇', 'correction': '纠错'};
 
@@ -58,6 +59,7 @@ class _ReviewPageState extends State<ReviewPage> {
             ]),
           ),
         ),
+        if (app.wordbooks.current != null) WordBookSummaryCard(book: app.wordbooks.current!),
         const SizedBox(height: 4),
         NotebookLinks(
           onTerms: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TermsPage())),

@@ -18,6 +18,7 @@ from .netinfo import addresses
 from .syncstore import SyncError, SyncStore
 from .terms import TermJob
 from .corpus import CorpusIndex
+from .linkhub import LinkHubImporter
 from .user_annots import COLL as ANNOT_COLL, AnnotApplier, PdfVersions, clean_copy, version_of
 
 
@@ -38,8 +39,11 @@ def create_app(cfg: dict, home: Path) -> FastAPI:
 
     corpus = CorpusIndex(library, Path(home), version_of=pdf_versions.effective, known=known_words)
     app.state.corpus = corpus
+    linkhub = LinkHubImporter(store, cfg.get("linkhub") or {})
+    app.state.linkhub = linkhub
     if cfg.get("server", {}).get("background", True):
         applier.schedule(5.0)                      # 启动后把上次没写进去的标注补写
+        linkhub.schedule(10.0)                     # 启动 10 秒后看一眼联动目录，之后每分钟一次
         if cfg.get("corpus", {}).get("auto", True):
             corpus.schedule(30.0)                  # 启动半分钟后检查新文献、更新检索表，之后每 6 小时一次
 
@@ -88,7 +92,12 @@ def create_app(cfg: dict, home: Path) -> FastAPI:
         except LibraryError as e:
             lib = {"state": "error", "message": str(e)}
         return {"version": __version__, "library": lib, "sync": store.stats(), "devices": store.devices(),
-                "terms": terms.status(), "time": int(time.time() * 1000)}
+                "terms": terms.status(), "linkhub": linkhub.status(), "time": int(time.time() * 1000)}
+
+    # ---------- 联动目录（LitDesk 生词表） ----------
+    @app.post("/api/linkhub/run", dependencies=[Depends(auth)])
+    def linkhub_run():
+        return {**linkhub.run_once(), "status": linkhub.status()}
 
     # ---------- 同步 ----------
     @app.post("/api/sync/push", dependencies=[Depends(auth)])

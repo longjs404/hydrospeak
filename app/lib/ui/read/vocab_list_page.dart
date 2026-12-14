@@ -7,9 +7,11 @@ import 'package:provider/provider.dart';
 import '../../app_state.dart';
 import '../../core/corpus_vocab.dart';
 import '../../core/util.dart';
+import '../../core/wordbooks.dart';
 import '../../services/wav.dart';
 import '../../services/prompts.dart';
 import '../common.dart';
+import '../wordbook/book_page.dart';
 import 'life_vocab_page.dart';
 import 'lookup_sheets.dart';
 import 'pdf_annotator_page.dart';
@@ -36,6 +38,9 @@ class _VocabListPageState extends State<VocabListPage> with PracticeTimer {
   String query = '';
 
   List<VocabItem> all = [];
+
+  /// 当前排序和筛选下显示的词（生成单词本用）。
+  List<VocabItem> _shown = [];
   Map<String, dynamic>? status;
   String? error;
   bool loading = false;
@@ -166,6 +171,8 @@ class _VocabListPageState extends State<VocabListPage> with PracticeTimer {
     }
     return Scaffold(
       appBar: AppBar(title: const Text('高频词汇'), actions: [
+        if (kind != 'life' && all.isNotEmpty)
+          IconButton(tooltip: '生成单词本', onPressed: _makeBook, icon: const Icon(Icons.library_add_outlined)),
         if (kind != 'life')
           IconButton(tooltip: '刷新', onPressed: loading ? null : () => refresh(force: true), icon: const Icon(Icons.refresh)),
         if (kind != 'life')
@@ -226,6 +233,7 @@ class _VocabListPageState extends State<VocabListPage> with PracticeTimer {
     }
     final hide = hideKnown ? app.docs.knownWords() : <String>{};
     final shown = filterVocab(all, kind: kind, sort: sort, level: level, q: query, hide: hide);
+    _shown = shown;
     final inDeck = app.study.cardBacks();
     final ql = query.trim().toLowerCase();
     final exact = shown.any((x) => x.w == ql);
@@ -296,6 +304,66 @@ class _VocabListPageState extends State<VocabListPage> with PracticeTimer {
   }
 
   void _open(VocabItem x) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => CorpusWordPage(item: x)));
+
+  /// 按当前的排序和筛选，取前 N 个词生成一本单词本（随同步到每台设备）。
+  Future<void> _makeBook() async {
+    final shown = _shown;
+    if (shown.isEmpty) {
+      showMessage(context, '当前筛选下没有词');
+      return;
+    }
+    final name = TextEditingController(
+        text: ['我的论文高频词', vocabKinds[kind] ?? kind, if (level.isNotEmpty) vocabLevels[level] ?? level].join(' · '));
+    var n = shown.length < 100 ? shown.length : 100;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setS) => AlertDialog(
+          title: const Text('生成单词本'),
+          content: SizedBox(
+            width: 420,
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              TextField(controller: name, decoration: const InputDecoration(labelText: '名字')),
+              const SizedBox(height: 12),
+              Wrap(spacing: 6, children: [
+                for (final c in {50, 100, 200, shown.length}.where((c) => c <= shown.length))
+                  ChoiceChip(
+                      label: Text(c == shown.length ? '全部 $c 个' : '前 $c 个'),
+                      selected: n == c,
+                      onSelected: (_) => setS(() => n = c)),
+              ]),
+              const SizedBox(height: 8),
+              Text('按现在的排序和筛选取词${hideKnown ? '，已认识的词不放进去' : ''}。生成后在单词本里学，学过的词进复习。',
+                  style: Theme.of(ctx).textTheme.bodySmall),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('取消')),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('生成')),
+          ],
+        ),
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final title = name.text.trim().isEmpty ? '我的论文高频词' : name.text.trim();
+    final id = app.wordbooks.createBook(
+      title: title,
+      source: 'corpus',
+      desc: '从我的 EndNote 库统计的${vocabKinds[kind] ?? ''}，${vocabSorts[sort] ?? ''}',
+      words: [
+        for (final x in shown.take(n))
+          BookWord(w: x.w, zh: x.zh, ipa: x.ipa, kind: x.kind == 'term' ? 'term' : (x.kind == 'phrase' ? 'phrase' : 'word'), count: x.freq),
+      ],
+    );
+    if (!mounted) return;
+    final m = ScaffoldMessenger.maybeOf(context);
+    m?.hideCurrentSnackBar();
+    m?.showSnackBar(SnackBar(
+      content: Text('已生成单词本《$title》（$n 个词）'),
+      action: SnackBarAction(
+          label: '去学', onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => BookPage(bookId: id)))),
+    ));
+  }
 
   Widget _buildingCard(BuildContext context, Map<String, dynamic> st) {
     final done = asInt(st['done']), total = asInt(st['total']);

@@ -20,6 +20,8 @@ import 'review_page.dart';
 import 'settings_page.dart';
 import 'speak/speak_page.dart';
 import 'today_page.dart';
+import 'wordbook/book_page.dart';
+import 'wordbook/wordbook_home.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
@@ -48,6 +50,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     _syncClip();
     // LitDesk、ReviewMe 里点 hydrospeak:// 链接（docs/LINKAGE.md）
     _linkSub = app.linkhub.opens.listen(_onLink);
+    app.linkhub.addListener(_onLinkHub);
     final early = app.linkhub.takePending();
     if (early != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -90,6 +93,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     _widgetTimer?.cancel();
     _widgetSub?.cancel();
     _linkSub?.cancel();
+    app.linkhub.removeListener(_onLinkHub);
     app.clip.stop();
     super.dispose();
   }
@@ -105,13 +109,42 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     go(payload == 'weekly' ? 4 : 0);
   }
 
-  /// hydrospeak://sentences 打开句子本；hydrospeak://paper 切到精读，在 EndNote 文献里找到这篇后打开阅读。
+  /// 收到 LitDesk 发来的生词表：提示一下，可以直接打开。
+  void _onLinkHub() {
+    final v = app.linkhub.lastVocab;
+    if (v == null || !mounted) return;
+    app.linkhub.lastVocab = null;
+    final m = ScaffoldMessenger.maybeOf(context);
+    m?.hideCurrentSnackBar();
+    m?.showSnackBar(SnackBar(
+      content: Text('收到生词表《${v.$2}》（${v.$3} 个词），已放进单词本'),
+      duration: const Duration(seconds: 8),
+      action: SnackBarAction(
+        label: '打开',
+        onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => BookPage(bookId: v.$1))),
+      ),
+    ));
+  }
+
+  /// hydrospeak://sentences 打开句子本；hydrospeak://wordbook 打开单词本；hydrospeak://paper 切到精读，在 EndNote 文献里找到这篇后打开阅读。
   Future<void> _onLink(LinkTarget t) async {
     if (!mounted) return;
     final nav = Navigator.of(context);
     if (t.kind == 'sentences') {
       nav.popUntil((r) => r.isFirst);
       await nav.push(MaterialPageRoute<void>(builder: (_) => const NotebookPage.sentences()));
+      return;
+    }
+    if (t.kind == 'wordbook') {
+      nav.popUntil((r) => r.isFirst);
+      if (t.book.isNotEmpty && app.wordbooks.book(t.book) == null) app.linkhub.tick(); // 生词表可能刚放进收件箱
+      final found = t.book.isNotEmpty && app.wordbooks.book(t.book) != null;
+      unawaited(nav.push(MaterialPageRoute<void>(builder: (_) => const WordBookHomePage())));
+      if (found) {
+        await nav.push(MaterialPageRoute<void>(builder: (_) => BookPage(bookId: t.book)));
+      } else if (t.book.isNotEmpty && mounted) {
+        showMessage(context, '还没收到这本生词表：LitDesk 发出后，电脑版或 Hub 一分钟内会收到');
+      }
       return;
     }
     nav.popUntil((r) => r.isFirst);

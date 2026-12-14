@@ -16,6 +16,16 @@ class Docs {
 
   void delete(String coll, String id) => log.append(Ev.docPut, {'coll': coll, 'id': id, 'deleted': true});
 
+  /// 一次写多份文档（一个事务）：[(coll, id, data)]。
+  void putMany(List<(String, String, Map<String, dynamic>)> items) => log.appendMany([
+        for (final (coll, id, data) in items) (Ev.docPut, {'coll': coll, 'id': id, 'data': data}),
+      ]);
+
+  /// 一次删多份文档：[(coll, id)]。
+  void deleteMany(List<(String, String)> items) => log.appendMany([
+        for (final (coll, id) in items) (Ev.docPut, {'coll': coll, 'id': id, 'deleted': true}),
+      ]);
+
   Map<String, dynamic>? get(String coll, String id) {
     final r = db.select('SELECT data FROM docs WHERE coll = ? AND id = ? AND deleted = 0', [coll, id]);
     return r.isEmpty ? null : asMap(jsonDecode(r.first['data'] as String));

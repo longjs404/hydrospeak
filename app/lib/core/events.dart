@@ -95,6 +95,26 @@ class EventLog extends ChangeNotifier {
     return ev;
   }
 
+  /// 一次追加多条本机事件（一个事务、只通知一次），导入单词本这类批量写入用。
+  List<AppEvent> appendMany(List<(String, Map<String, dynamic>)> items) {
+    if (items.isEmpty) return const [];
+    final out = db.tx(() {
+      final ts = clock.nowMs();
+      final evs = [
+        for (final (type, data) in items)
+          AppEvent(id: _uuid.v4(), deviceId: deviceId, seq: _nextSeq(), ts: ts, type: type, data: data),
+      ];
+      for (final e in evs) {
+        db.exec('INSERT INTO events(id, device_id, seq, ts, type, data, pushed) VALUES(?,?,?,?,?,?,0)',
+            [e.id, e.deviceId, e.seq, e.ts, e.type, jsonEncode(e.data)]);
+      }
+      projector.apply(evs);
+      return evs;
+    });
+    notifyListeners();
+    return out;
+  }
+
   /// 写入从 Hub 拉回来的事件，返回新增条数。重复的事件自动忽略。
   int ingest(List<AppEvent> remote, {int? Function(AppEvent e)? hubSeqOf}) {
     if (remote.isEmpty) return 0;

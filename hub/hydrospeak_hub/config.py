@@ -43,6 +43,11 @@ DEFAULTS: dict = {
     "annotate": {
         "backup": True,            # 第一次修改某个 PDF 之前，先在数据目录里备份原文件
     },
+    # 和 LitDesk 联动：读联动目录 inbox/hydrospeak 里的生词表（kind=vocab）建成单词本，电脑版没开也能同步到手机
+    "linkhub": {
+        "enabled": True,
+        "dir": "",                 # 留空则用 文档/LinkHub（和 LitDesk、HydroSpeak 电脑版的默认值一致）
+    },
     "app": {"config_version": 1},
 }
 

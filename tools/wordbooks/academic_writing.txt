@@ -1,0 +1,205 @@
+# id: academic-writing
+# title: 科研写作与汇报高频词
+# en: Academic writing and presenting
+# desc: 写论文、做汇报、和同行讨论时最常用的动词、形容词和连接说法，按研究目的、结果、机制、程度、对比、推测、结论、汇报八个单元编排
+# default: false
+
+## 研究目的与方法
+investigate | v. | 研究；探究 | investigate the effects of | This study investigates how permafrost thaw affects winter runoff. | 本研究探讨冻土融化如何影响冬季径流。
+examine | v. | 考察；检验 | examine the relationship between | We examine the relationship between snow cover and soil temperature. | 我们考察积雪和土壤温度之间的关系。
+explore | v. | 探索；探讨 | explore the potential of | We explore the potential of deep learning for runoff prediction. | 我们探讨深度学习在径流预测中的潜力。
+quantify | v. | 量化 | quantify the contribution of | We quantify the contribution of glacier melt to annual runoff. | 我们量化冰川融水对年径流的贡献。
+assess | v. | 评估 | assess the impact of | We assess the impact of land use change on water yield. | 我们评估土地利用变化对产水量的影响。
+evaluate | v. | 评价；评估 | evaluate against observations | The product was evaluated against 120 rain gauges. | 该产品用 120 个雨量站进行了评价。
+estimate | v. | 估算 | estimate from | We estimate evapotranspiration from the water balance. | 我们用水量平衡估算蒸散发。
+derive | v. | 推导；获取 | be derived from | Snow depth was derived from passive microwave data. | 雪深由被动微波数据反演得到。
+employ | v. | 采用；使用 | employ a method | We employ a two-step approach to separate the two effects. | 我们采用两步法来区分这两种影响。
+adopt | v. | 采用 | adopt a definition | We adopted the definition used by the IPCC. | 我们采用了 IPCC 使用的定义。
+conduct | v. | 进行；开展 | conduct experiments; conduct a survey | Field experiments were conducted at three sites. | 在三个站点开展了野外实验。
+propose | v. | 提出 | propose a framework | We propose a framework that links snow and streamflow. | 我们提出一个把积雪和径流联系起来的框架。
+develop | v. | 建立；开发 | develop a model | We developed a hybrid model that combines physics and machine learning. | 我们建立了一个结合物理过程和机器学习的混合模型。
+characterize | v. | 刻画；描述特征 | characterize the variability | We characterize the seasonal variability of lake levels. | 我们刻画了湖泊水位的季节变化。
+identify | v. | 识别；确定 | identify the drivers | We identify the main drivers of the runoff decline. | 我们识别出径流减少的主要驱动因素。
+isolate | v. | 分离出；单独考察 | isolate the effect of | Model experiments isolate the effect of temperature from that of precipitation. | 模型试验把气温的影响和降水的影响分离开。
+constrain | v. | 约束 | constrain the estimates | Observations help constrain the range of future projections. | 观测有助于约束未来预估的范围。
+validate | v. | 验证 | validate against | The results were validated against independent field data. | 结果用独立的野外数据做了验证。
+compile | v. | 整理；汇编 | compile a dataset | We compiled a dataset of 2,000 lakes from published studies. | 我们从已发表的研究中整理出包含 2000 个湖泊的数据集。
+delineate | v. | 划定；勾画 | delineate the boundary | Catchment boundaries were delineated from a thirty meter DEM. | 流域边界由 30 米 DEM 划定。
+aggregate | v. | 汇总；聚合 | aggregate to daily totals | Hourly data were aggregated to daily totals. | 逐小时数据汇总为日总量。
+partition | v. | 拆分；划分 | partition into | We partition evapotranspiration into transpiration and evaporation. | 我们把蒸散发拆分为蒸腾和蒸发。
+decompose | v. | 分解 | decompose into components | The trend was decomposed into seasonal components. | 把趋势分解为各季节分量。
+framework | n. | 框架 | conceptual framework; modeling framework | This framework can be applied to other cold regions. | 这个框架可以推广到其他寒区。
+approach | n. | 方法；途径 | a novel approach | This approach requires no calibration. | 这种方法不需要率定。
+
+## 结果与趋势
+increase | v. | 增加 | increase by; a significant increase | Winter runoff increased by thirty percent between 1980 and 2020. | 1980 至 2020 年冬季径流增加了 30%。
+decline | v. | 下降；减少 | decline sharply; a decline in | Snow cover declined sharply after 2000. | 2000 年后积雪覆盖急剧减少。
+exhibit | v. | 表现出；呈现 | exhibit a trend | Most stations exhibit a warming trend. | 大多数站点呈现变暖趋势。
+display | v. | 显示；表现出 | display a pattern | The two basins display contrasting responses to warming. | 这两个流域对变暖表现出截然不同的响应。
+peak | v. | 达到峰值 | peak in; reach a peak | Runoff peaks in July. | 径流在七月达到峰值。
+fluctuate | v. | 波动 | fluctuate between | Lake levels fluctuated between wet and dry years. | 湖泊水位在丰水年和枯水年之间波动。
+accelerate | v. | 加速 | accelerated warming | Glacier mass loss has accelerated since 2000. | 2000 年以来冰川物质损失在加速。
+level off | phr. v. | 趋于平稳 | | Lake expansion leveled off after 2015. | 2015 年后湖泊扩张趋于平稳。
+shift | v. | 转变；移动 | shift toward; a shift in timing | The peak flow shifted toward earlier dates. | 洪峰出现的时间提前了。
+reverse | v. | 逆转 | reverse the trend | The drying trend reversed in the 2000s. | 变干的趋势在 21 世纪头十年出现逆转。
+dominate | v. | 主导；占主要地位 | be dominated by | Summer runoff is dominated by rainfall. | 夏季径流以降雨为主。
+account for | phr. v. | 占（比例）；解释 | account for 40% of | Glacier melt accounts for fifteen percent of annual runoff. | 冰川融水占年径流的 15%。
+contribute to | phr. v. | 促成；贡献于 | contribute substantially to | Groundwater contributes substantially to winter flow. | 地下水对冬季流量贡献很大。
+coincide with | phr. v. | 与……同时发生 | | The runoff peak coincides with the monsoon onset. | 径流峰值与季风爆发同时出现。
+correspond to | phr. v. | 对应于；相当于 | | This change corresponds to a ten percent decrease in runoff. | 这一变化相当于径流减少 10%。
+exceed | v. | 超过 | exceed the threshold | Daily rainfall exceeded 100 millimeters at five stations. | 五个站点的日降雨量超过 100 毫米。
+outperform | v. | 优于 | outperform the baseline | The LSTM outperformed the conceptual model at most sites. | 在大多数站点，LSTM 优于概念性模型。
+underestimate | v. | 低估 | substantially underestimate | Reanalysis products underestimate precipitation at high elevations. | 再分析产品低估了高海拔地区的降水。
+overestimate | v. | 高估 | overestimate the trend | The model overestimates evapotranspiration in winter. | 模型高估了冬季的蒸散发。
+remain | v. | 保持；仍然 | remain stable; remain unclear | Summer precipitation remained stable over the period. | 这一时期夏季降水保持稳定。
+range from | phr. v. | 从……到……不等 | range from A to B | Trends range from minus two to plus eight percent per decade. | 趋势从每十年 -2% 到 +8% 不等。
+yield | v. | 产生；得出 | yield similar results | Both methods yield similar estimates. | 两种方法得出相似的估计值。
+reveal | v. | 揭示 | reveal that | Our results reveal a clear shift in snowmelt timing. | 我们的结果揭示了融雪时间的明显变化。
+consistent | adj. | 一致的 | consistent with; spatially consistent | The trend is consistent across all stations. | 所有站点的趋势都一致。
+pattern | n. | 格局；模式 | spatial pattern; seasonal pattern | A clear north-south pattern emerges in the trends. | 趋势呈现出明显的南北格局。
+
+## 原因与机制
+attribute to | phr. v. | 归因于 | be attributed to | We attribute the increase in winter flow to permafrost thaw. | 我们把冬季流量的增加归因于冻土融化。
+drive | v. | 驱动 | be driven by; driving factor | The decline was mainly driven by reduced snowfall. | 这一下降主要由降雪减少驱动。
+driver | n. | 驱动因素 | key driver; main drivers | Temperature is the key driver of glacier mass loss. | 气温是冰川物质损失的关键驱动因素。
+induce | v. | 引起；诱发 | warming-induced | Warming-induced thaw changes the flow paths of groundwater. | 变暖引起的融化改变了地下水的流动路径。
+trigger | v. | 触发；引发 | trigger a landslide | Heavy rain triggered several debris flows. | 强降雨引发了几次泥石流。
+modulate | v. | 调节；调制 | modulate the response | Vegetation modulates the response of runoff to warming. | 植被调节着径流对变暖的响应。
+regulate | v. | 调节 | regulate streamflow | Lakes regulate streamflow by storing water in wet seasons. | 湖泊在丰水季节蓄水，从而调节径流。
+govern | v. | 控制；支配 | govern the process | Energy availability governs evaporation in humid regions. | 在湿润地区，能量供给控制着蒸发。
+offset | v. | 抵消 | partly offset | Increased precipitation partly offset the effect of warming. | 降水增加部分抵消了变暖的影响。
+amplify | v. | 放大 | amplify warming | Snow loss amplifies warming through the albedo feedback. | 积雪减少通过反照率反馈放大了变暖。
+dampen | v. | 削弱；减弱 | dampen the signal | Groundwater storage dampens the response to droughts. | 地下水储量减弱了对干旱的响应。
+mitigate | v. | 缓解；减轻 | mitigate the impact | Reservoirs can mitigate flood peaks downstream. | 水库可以削减下游的洪峰。
+exacerbate | v. | 加剧 | exacerbate the drought | High temperatures exacerbated the drought. | 高温加剧了干旱。
+stem from | phr. v. | 源于 | | Most of the uncertainty stems from the precipitation input. | 大部分不确定性源于降水输入。
+arise from | phr. v. | 产生于；由……引起 | | Errors arise from the coarse resolution of the forcing data. | 误差来自驱动数据的分辨率较粗。
+associated with | phr. | 与……相关 | be closely associated with | Wet years are associated with a stronger monsoon. | 丰水年与较强的季风相关。
+linked to | phr. | 与……有关联 | be linked to | Earlier snowmelt is linked to spring warming. | 融雪提前与春季变暖有关。
+mechanism | n. | 机制 | underlying mechanism; physical mechanism | The physical mechanism behind this trend remains unclear. | 这一趋势背后的物理机制尚不清楚。
+interplay | n. | 相互作用 | the interplay between | The interplay between snow and vegetation controls soil moisture. | 积雪和植被之间的相互作用控制着土壤湿度。
+trade-off | n. | 权衡；此消彼长 | a trade-off between | There is a trade-off between model complexity and data requirements. | 模型复杂度和数据需求之间需要权衡。
+pathway | n. | 路径 | flow pathway; emission pathway | Thawing opens new flow pathways for groundwater. | 融化为地下水打开了新的流动路径。
+threshold | n. | 阈值 | temperature threshold; exceed a threshold | Rain turns to snow below a temperature threshold of about one degree. | 气温低于约 1 °C 的阈值时，雨会转为雪。
+sensitivity | n. | 敏感性 | sensitivity to temperature | Runoff sensitivity to temperature is highest in glacierized basins. | 有冰川覆盖的流域，径流对气温最敏感。
+response | n. | 响应 | hydrological response; response to | The hydrological response to warming differs between basins. | 不同流域对变暖的水文响应不同。
+underlying | adj. | 潜在的；根本的 | underlying mechanism; underlying assumption | We discuss the underlying processes in Section 5. | 我们在第 5 节讨论其背后的过程。
+
+## 程度与强调
+substantial | adj. | 大量的；显著的 | a substantial increase | Glacier melt makes a substantial contribution in dry years. | 在干旱年份冰川融水的贡献很大。
+considerable | adj. | 相当大的 | considerable uncertainty | There is considerable uncertainty in precipitation at high elevations. | 高海拔地区的降水存在相当大的不确定性。
+marked | adj. | 明显的 | a marked decline | There was a marked decline in snow depth after 2005. | 2005 年以后雪深明显下降。
+pronounced | adj. | 显著的；明显的 | more pronounced | Warming is more pronounced in winter than in summer. | 冬季变暖比夏季更明显。
+modest | adj. | 不大的；适度的 | a modest increase | Precipitation showed only a modest increase. | 降水只有小幅增加。
+marginal | adj. | 微小的；边际的 | marginal improvement | Adding more predictors led to only marginal improvement. | 增加更多预测因子只带来很小的改进。
+negligible | adj. | 可忽略的 | a negligible effect | The contribution of sublimation was negligible in summer. | 夏季升华的贡献可以忽略。
+notable | adj. | 值得注意的；显著的 | a notable exception | A notable exception is the Karakoram, where glaciers are stable. | 一个值得注意的例外是喀喇昆仑，那里的冰川很稳定。
+notably | adv. | 尤其；显著地 | | Runoff increased in most basins, notably in the north. | 大多数流域径流增加，北部尤为明显。
+particularly | adv. | 特别；尤其 | particularly in | Errors are large, particularly in mountainous areas. | 误差较大，在山区尤其如此。
+predominantly | adv. | 主要地 | | The basin is predominantly covered by alpine meadow. | 该流域主要被高寒草甸覆盖。
+largely | adv. | 在很大程度上 | largely due to | The decline is largely due to reduced snowfall. | 下降在很大程度上是因为降雪减少。
+relatively | adv. | 相对地 | relatively small | The effect of land use change is relatively small. | 土地利用变化的影响相对较小。
+comparable | adj. | 可比的；相当的 | comparable to | The new product has an accuracy comparable to that of gauge data. | 新产品的精度与站点数据相当。
+robust | adj. | 稳健的；可靠的 | robust results; robust to | The results are robust to the choice of reference period. | 结果对基准期的选择不敏感。
+sensitive | adj. | 敏感的 | sensitive to | Streamflow is highly sensitive to spring temperature. | 径流对春季气温高度敏感。
+prone | adj. | 易于……的 | prone to; flood-prone | The lower valley is prone to flash floods. | 下游河谷容易发生山洪。
+evident | adj. | 明显的 | become evident | The warming signal is evident in all seasons. | 变暖信号在各个季节都很明显。
+prominent | adj. | 突出的；显著的 | | The most prominent change is the earlier onset of melt. | 最突出的变化是融化开始时间提前。
+dramatic | adj. | 剧烈的 | a dramatic change | Lake area underwent a dramatic expansion after 2000. | 2000 年后湖泊面积急剧扩张。
+slight | adj. | 轻微的 | a slight decrease | There is a slight decrease in summer rainfall. | 夏季降雨略有减少。
+significant | adj. | 显著的 | statistically significant | We found a significant decrease in spring snow depth. | 我们发现春季雪深显著下降。 | 论文里 significant 默认指统计显著；只想说重要时用 important 或 substantial
+critical | adj. | 关键的；临界的 | play a critical role | Snowmelt plays a critical role in the spring water supply. | 融雪对春季供水起着关键作用。
+essential | adj. | 必不可少的 | essential for | Long-term observations are essential for detecting trends. | 长期观测对于检测趋势必不可少。
+primarily | adv. | 主要地 | primarily driven by | The increase is primarily driven by glacier melt. | 增加主要由冰川融化驱动。
+
+## 比较与对照
+whereas | conj. | 而；然而 | | Winter flow increased, whereas summer flow decreased. | 冬季流量增加，而夏季流量减少。
+in contrast | phr. | 相比之下 | in contrast to | In contrast, the southern basins became drier. | 相比之下，南部流域变得更干。
+by contrast | phr. | 与此相反 | | By contrast, glaciers in the Karakoram remained nearly stable. | 与此相反，喀喇昆仑的冰川基本保持稳定。
+conversely | adv. | 相反地 | | Conversely, dry years show stronger groundwater contributions. | 相反，干旱年份地下水的贡献更大。
+likewise | adv. | 同样地 | | Likewise, lake ice now breaks up earlier in spring. | 同样，湖冰现在在春季更早解冻。
+similarly | adv. | 类似地 | | Similarly, soil moisture declined in the east. | 类似地，东部土壤湿度下降。
+compared with | phr. | 与……相比 | compared with the baseline | Compared with the 1980s, the snow season is three weeks shorter. | 与 20 世纪 80 年代相比，积雪季缩短了三周。
+relative to | phr. | 相对于 | relative to the baseline period | Runoff increased by twelve percent relative to the baseline period. | 径流相对于基准期增加了 12%。
+in line with | phr. | 与……一致 | | These results are in line with previous studies. | 这些结果与以往研究一致。
+consistent with | phr. | 与……一致 | | This is consistent with the observed decline in snow cover. | 这与观测到的积雪减少相一致。
+contrary to | phr. | 与……相反 | contrary to expectations | Contrary to expectations, runoff did not decrease. | 与预期相反，径流并没有减少。
+differ from | phr. v. | 不同于 | differ significantly from | Our estimates differ from earlier ones mainly in winter. | 我们的估计与以往的主要差别在冬季。
+outweigh | v. | 超过（影响） | | The effect of warming outweighs that of increased precipitation. | 变暖的影响超过了降水增加的影响。
+counterpart | n. | 对应的一方 | | Northern basins respond faster than their southern counterparts. | 北部流域比南部流域响应更快。
+respectively | adv. | 分别地 | | Runoff increased by eight and fifteen percent in the two basins, respectively. | 两个流域的径流分别增加了 8% 和 15%。
+contrasting | adj. | 截然不同的 | contrasting responses | The two regions show contrasting trends. | 这两个地区呈现相反的趋势。
+discrepancy | n. | 差异；不一致 | a discrepancy between | The discrepancy between the two products is largest in winter. | 两种产品之间的差异在冬季最大。
+analogous | adj. | 类似的 | analogous to | This process is analogous to the one observed in the Arctic. | 这一过程与北极观测到的过程类似。
+on the other hand | phr. | 另一方面 | | On the other hand, higher temperatures also increase evaporation. | 另一方面，气温升高也会增加蒸发。
+while | conj. | 虽然；而 | | While precipitation increased, runoff remained stable. | 虽然降水增加，径流却保持稳定。
+
+## 推测与局限
+suggest | v. | 表明；提示 | results suggest that | These results suggest that groundwater buffers the drought. | 这些结果表明地下水缓冲了干旱。
+indicate | v. | 表明；指示 | indicate that | Isotope data indicate a deep groundwater source. | 同位素数据表明存在深层地下水来源。
+imply | v. | 意味着 | imply that | Earlier melt implies lower water availability in late summer. | 融化提前意味着夏末可用水减少。
+likely | adj. | 可能的；很可能 | be likely to | Runoff is likely to peak before 2050. | 径流很可能在 2050 年前达到峰值。
+plausible | adj. | 合理的；说得通的 | a plausible explanation | A plausible explanation is the increase in groundwater storage. | 一个合理的解释是地下水储量增加。
+presumably | adv. | 大概；推测 | | This difference is presumably caused by gauge undercatch. | 这种差异大概是雨量计捕获不足造成的。
+tentatively | adv. | 初步地 | | We tentatively attribute this shift to land use change. | 我们初步把这一变化归因于土地利用变化。
+potentially | adv. | 潜在地；可能 | | Thawing permafrost potentially releases large amounts of carbon. | 冻土融化可能会释放大量碳。
+appear to | phr. | 似乎 | | The trend appears to weaken after 2010. | 2010 年以后这一趋势似乎减弱了。
+to some extent | phr. | 在一定程度上 | | Vegetation greening may offset runoff increases to some extent. | 植被变绿可能在一定程度上抵消径流的增加。
+limitation | n. | 局限 | a key limitation | A key limitation of this study is the short observation period. | 本研究的一个主要局限是观测时间较短。
+caveat | n. | 需要注意的地方 | an important caveat | An important caveat is that most stations are located in valleys. | 需要注意的一点是，大多数站点位于河谷。
+assumption | n. | 假设 | under the assumption that | This method relies on the assumption of stationarity. | 该方法依赖平稳性假设。
+caution | n. | 谨慎 | interpret with caution | These results should be interpreted with caution. | 对这些结果的解读应当谨慎。
+speculate | v. | 推测 | speculate that | We speculate that wind redistribution explains the snow pattern. | 我们推测风吹雪的再分布可以解释这种积雪格局。
+robustness | n. | 稳健性 | robustness check | We tested the robustness of the results with a second dataset. | 我们用第二套数据检验了结果的稳健性。
+representativeness | n. | 代表性 | spatial representativeness | The representativeness of single stations is limited in complex terrain. | 在复杂地形中，单个站点的代表性有限。
+scarce | adj. | 稀缺的 | data-scarce | Observations are scarce above 4,000 meters. | 4000 米以上的观测很少。
+sparse | adj. | 稀疏的 | a sparse network | The station network is sparse in the western plateau. | 高原西部站网稀疏。
+inevitably | adv. | 不可避免地 | | Gridded products inevitably smooth out local extremes. | 格点产品不可避免地平滑掉局地极值。
+beyond the scope | phr. | 超出范围 | beyond the scope of this study | A full analysis of water use is beyond the scope of this study. | 对用水的全面分析超出了本研究的范围。
+warrant | v. | 值得；有必要 | warrant further investigation | This mismatch warrants further investigation. | 这种不匹配值得进一步研究。
+preliminary | adj. | 初步的 | preliminary results | Preliminary results show a strong link with soil temperature. | 初步结果显示与土壤温度有很强的联系。
+
+## 结论与意义
+implication | n. | 意义；影响 | implications for | These findings have implications for water management downstream. | 这些发现对下游水资源管理有重要意义。
+highlight | v. | 突出；强调 | highlight the role of | Our results highlight the role of groundwater in cold regions. | 我们的结果凸显了地下水在寒区的作用。
+underscore | v. | 强调 | underscore the need for | This underscores the need for more high-elevation observations. | 这说明需要更多高海拔观测。
+shed light on | phr. | 阐明；揭示 | | This study sheds light on how permafrost controls runoff. | 本研究揭示了冻土如何控制径流。
+inform | v. | 为……提供依据 | inform decision-making | The projections can inform reservoir operation. | 这些预估可以为水库调度提供依据。
+facilitate | v. | 促进；便于 | | Open data facilitate comparison across studies. | 公开数据便于不同研究之间的比较。
+insight | n. | 见解；认识 | provide new insights into | This work provides new insights into snow-groundwater interactions. | 这项工作对积雪与地下水的相互作用提供了新的认识。
+novel | adj. | 新颖的 | a novel approach | We present a novel method for estimating snow depth. | 我们提出一种估算雪深的新方法。
+advance | v. | 推进 | advance our understanding | These data advance our understanding of glacier hydrology. | 这些数据推进了我们对冰川水文的认识。
+contribute | v. | 有助于；贡献 | contribute to | This study contributes to a better understanding of runoff changes. | 本研究有助于更好地理解径流变化。
+applicable | adj. | 适用的 | applicable to | The method is applicable to other data-scarce regions. | 该方法适用于其他缺资料地区。
+transferable | adj. | 可迁移的；可推广的 | | Model parameters are not always transferable between basins. | 模型参数在不同流域之间不一定能通用。
+generalize | v. | 推广；概括 | generalize to | These conclusions may not generalize to humid regions. | 这些结论未必能推广到湿润地区。
+future work | n. | 未来工作 | | Future work will integrate isotope data into the model. | 未来的工作将把同位素数据加入模型。
+overall | adv. | 总体上 | | Overall, the model reproduces the seasonal cycle well. | 总体上，模型很好地再现了季节变化。
+in summary | phr. | 总之 | | In summary, warming has shifted runoff toward winter. | 总之，变暖使径流向冬季转移。
+crucial | adj. | 至关重要的 | crucial for | Accurate snowfall data are crucial for melt modeling. | 准确的降雪数据对融雪模拟至关重要。
+fundamental | adj. | 基本的；根本的 | | Water balance closure is a fundamental test of any model. | 水量平衡闭合是检验任何模型的基本标准。
+practical | adj. | 实际的；实用的 | practical value | The results have practical value for flood warning. | 这些结果对洪水预警有实际价值。
+policy | n. | 政策 | water policy; policy makers | The findings are relevant to water policy in the region. | 这些发现与该地区的水政策相关。
+
+## 汇报、讨论与投稿
+outline | v. | 概述 | | Let me briefly outline the structure of my talk. | 我先简要介绍一下报告的结构。
+elaborate | v. | 详细说明 | elaborate on | Could you elaborate on how you treated the missing data? | 能详细说说你是怎么处理缺测数据的吗？
+clarify | v. | 澄清；说明 | | Let me clarify what I mean by baseflow here. | 我说明一下这里的基流指什么。
+address | v. | 处理；回应（问题） | address a question; address the issue | That's a good question, and we addressed it in the second experiment. | 这是个好问题，我们在第二个实验中处理了这个问题。
+take-home message | n. | 核心要点 | | The take-home message is that groundwater matters in winter. | 核心要点是冬季地下水很重要。
+in a nutshell | phr. | 简而言之 | | In a nutshell, warming changes the timing of runoff as well as its amount. | 简而言之，变暖既改变径流量，也改变径流出现的时间。
+follow up | phr. v. | 跟进 | follow up on | I'll follow up on this by email after the session. | 会后我会发邮件跟进这个问题。
+point out | phr. v. | 指出 | | As you pointed out, the record is quite short. | 正如你指出的，记录比较短。
+bring up | phr. v. | 提出（话题） | | Thanks for bringing up the issue of data quality. | 谢谢你提出数据质量的问题。
+collaborate | v. | 合作 | collaborate on; collaborate with | We'd be happy to collaborate on the field campaign. | 我们很乐意在野外观测上合作。
+constructive | adj. | 建设性的 | constructive feedback; constructive comments | Thank you for the constructive comments on our manuscript. | 感谢对我们稿件提出的建设性意见。
+manuscript | n. | 稿件 | submit a manuscript | We submitted the manuscript to Water Resources Research. | 我们把稿件投给了 Water Resources Research。
+reviewer | n. | 审稿人 | | The reviewer asked us to add a sensitivity analysis. | 审稿人要求我们补充敏感性分析。
+revision | n. | 修改；修订稿 | major revision; minor revision | The paper came back with a major revision. | 论文返回大修意见。
+response letter | n. | 回复信 | point-by-point response | We addressed every comment in a point-by-point response letter. | 我们在逐条回复信中回应了每条意见。
+abstract | n. | 摘要 | conference abstract | The abstract deadline for the conference is next Friday. | 会议摘要的截止日期是下周五。
+poster | n. | 墙报 | poster session | Please come and see our poster in the afternoon session. | 欢迎来下午的墙报环节看我们的墙报。
+session | n. | 分会场；会议时段 | | I'm presenting in the snow hydrology session. | 我在积雪水文分会场做报告。
+co-author | n. | 合著者 | | My co-authors helped with the field data. | 我的合著者协助整理了野外数据。
+supervisor | n. | 导师 | PhD supervisor | My supervisor suggested that I contact your group. | 我的导师建议我联系你们课题组。
+postdoc | n. | 博士后 | postdoc position | I'm applying for a postdoc position in hydrology. | 我正在申请水文方向的博士后职位。

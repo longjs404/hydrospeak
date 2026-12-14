@@ -12,6 +12,7 @@ import 'shell.dart';
 import 'speak/capsule_page.dart';
 import 'speak/practice_page.dart';
 import 'skill_plan.dart';
+import 'wordbook/wordbook_home.dart';
 
 class TodayPage extends StatelessWidget {
   const TodayPage({super.key});
@@ -65,6 +66,7 @@ class TodayPage extends StatelessWidget {
             subtitle: due.isEmpty ? '今天没有要复习的卡片' : '${due.length} 张待复习，约 ${(due.length * 0.4).ceil()} 分钟',
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ReviewSessionPage())),
           ),
+          _wordBookTile(context, app),
           _ActionTile(
             icon: Icons.record_voice_over,
             title: app.settings.quietMode ? '口语（安静模式下先跳过）' : '情景口语',
@@ -124,6 +126,32 @@ class TodayPage extends StatelessWidget {
             ),
         ]),
       ),
+    );
+  }
+
+  /// 单词本：今天还能学几个新词；LitDesk 刚发来的生词表也在这里提一句。
+  static Widget _wordBookTile(BuildContext context, AppState app) {
+    final wb = app.wordbooks;
+    final book = wb.current;
+    final left = wb.leftToday();
+    final recent = wb.imported().where((b) {
+      final t = DateTime.tryParse(b.updated);
+      return t != null && t.isAfter(DateTime.now().subtract(const Duration(days: 3)));
+    }).firstOrNull;
+    return _ActionTile(
+      icon: Icons.auto_stories_outlined,
+      title: book == null ? '单词本' : (left > 0 ? '单词本：今天还可以学 $left 个新词' : '单词本：今天的新词学完了'),
+      subtitle: [
+        if (book != null) '正在学《${book.title}》',
+        if (recent != null) '新收到生词表《${recent.title}》（${recent.words.length} 个）',
+      ].join('\n'),
+      onTap: () {
+        if (book != null && left > 0 && wb.nextNew(book, 1).isNotEmpty) {
+          startLearning(context, book);
+        } else {
+          Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const WordBookHomePage()));
+        }
+      },
     );
   }
 

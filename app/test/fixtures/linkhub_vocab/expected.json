@@ -1,0 +1,482 @@
+{
+ "after_item1": {
+  "wordbook": {
+   "litdesk:paper-12": {
+    "created": "2026-12-11T10:00:00+08:00",
+    "desc": "",
+    "level": 2,
+    "link": "litdesk://paper?enl=12",
+    "list_id": "paper-12",
+    "refs": [
+     {
+      "doi": "10.1000/PF",
+      "enl_id": 12,
+      "first_author": "Yang",
+      "title": "Permafrost degradation and winter baseflow",
+      "uid": "p_1",
+      "year": 2021
+     }
+    ],
+    "source": "litdesk",
+    "title": "Yang 2021 冻土退化与冬季基流",
+    "updated": "2026-12-11T10:00:00+08:00"
+   }
+  },
+  "wordbook_word": {
+   "litdesk:paper-12|attribute to": {
+    "count": 3,
+    "ex": "We attribute the increase in winter baseflow to permafrost thaw.",
+    "examples": [],
+    "forms": [
+     "attributed to"
+    ],
+    "ipa": "",
+    "key": "attribute to",
+    "kind": "phrase",
+    "note": "",
+    "o": 1796954400000001,
+    "page": 6,
+    "paper": {
+     "doi": "10.1000/PF",
+     "enl_id": 12,
+     "first_author": "Yang",
+     "title": "Permafrost degradation and winter baseflow",
+     "uid": "p_1",
+     "year": 2021
+    },
+    "rank": 0,
+    "w": "attribute to",
+    "zh": ""
+   },
+   "litdesk:paper-12|recession": {
+    "count": 4,
+    "ex": "Baseflow recession slowed after 2000.",
+    "examples": [],
+    "forms": [
+     "recession"
+    ],
+    "ipa": "rɪˈsɛʃən",
+    "key": "recession",
+    "kind": "word",
+    "note": "水文里多指退水",
+    "o": 1796954400000002,
+    "page": 4,
+    "paper": {
+     "doi": "10.1000/PF",
+     "enl_id": 12,
+     "first_author": "Yang",
+     "title": "Permafrost degradation and winter baseflow",
+     "uid": "p_1",
+     "year": 2021
+    },
+    "rank": 5200,
+    "w": "recession",
+    "zh": "退水；衰退"
+   },
+   "litdesk:paper-12|talik": {
+    "count": 7,
+    "ex": "Taliks expanded beneath thermokarst lakes as the permafrost warmed.",
+    "examples": [
+     {
+      "page": 5,
+      "paper": {
+       "doi": "10.1000/PF",
+       "enl_id": 12,
+       "first_author": "Yang",
+       "title": "Permafrost degradation and winter baseflow",
+       "uid": "p_1",
+       "year": 2021
+      },
+      "text": "Open taliks connect suprapermafrost and subpermafrost groundwater."
+     }
+    ],
+    "forms": [
+     "talik",
+     "taliks"
+    ],
+    "ipa": "ˈtɑːlɪk",
+    "key": "talik",
+    "kind": "term",
+    "note": "",
+    "o": 1796954400000000,
+    "page": 3,
+    "paper": {
+     "doi": "10.1000/PF",
+     "enl_id": 12,
+     "first_author": "Yang",
+     "title": "Permafrost degradation and winter baseflow",
+     "uid": "p_1",
+     "year": 2021
+    },
+    "rank": 0,
+    "w": "talik",
+    "zh": "融区"
+   }
+  }
+ },
+ "after_item2": {
+  "wordbook": {
+   "litdesk:paper-12": {
+    "created": "2026-12-11T10:00:00+08:00",
+    "desc": "",
+    "level": 2,
+    "link": "litdesk://paper?enl=12",
+    "list_id": "paper-12",
+    "refs": [
+     {
+      "doi": "10.1000/PF",
+      "enl_id": 12,
+      "first_author": "Yang",
+      "title": "Permafrost degradation and winter baseflow",
+      "uid": "p_1",
+      "year": 2021
+     },
+     {
+      "doi": "10.1000/gw",
+      "enl_id": 15,
+      "first_author": "Walvoord",
+      "title": "Groundwater and permafrost",
+      "uid": "p_2",
+      "year": 2016
+     }
+    ],
+    "source": "litdesk",
+    "title": "Yang 2021 冻土退化与冬季基流",
+    "updated": "2026-12-12T09:30:00+08:00"
+   }
+  },
+  "wordbook_word": {
+   "litdesk:paper-12|attribute to": {
+    "count": 3,
+    "ex": "We attribute the increase in winter baseflow to permafrost thaw.",
+    "examples": [],
+    "forms": [
+     "attributed to"
+    ],
+    "ipa": "",
+    "key": "attribute to",
+    "kind": "phrase",
+    "note": "",
+    "o": 1796954400000001,
+    "page": 6,
+    "paper": {
+     "doi": "10.1000/PF",
+     "enl_id": 12,
+     "first_author": "Yang",
+     "title": "Permafrost degradation and winter baseflow",
+     "uid": "p_1",
+     "year": 2021
+    },
+    "rank": 0,
+    "w": "attribute to",
+    "zh": "把……归因于"
+   },
+   "litdesk:paper-12|recession": {
+    "count": 4,
+    "ex": "Baseflow recession slowed after 2000.",
+    "examples": [],
+    "forms": [
+     "recession"
+    ],
+    "ipa": "rɪˈsɛʃən",
+    "key": "recession",
+    "kind": "word",
+    "note": "水文里多指退水",
+    "o": 1796954400000002,
+    "page": 4,
+    "paper": {
+     "doi": "10.1000/PF",
+     "enl_id": 12,
+     "first_author": "Yang",
+     "title": "Permafrost degradation and winter baseflow",
+     "uid": "p_1",
+     "year": 2021
+    },
+    "rank": 5200,
+    "w": "recession",
+    "zh": "退水；衰退"
+   },
+   "litdesk:paper-12|suprapermafrost water": {
+    "count": 2,
+    "ex": "Suprapermafrost water discharges into streams in autumn.",
+    "examples": [],
+    "forms": [],
+    "ipa": "",
+    "key": "suprapermafrost water",
+    "kind": "term",
+    "note": "",
+    "o": 1797039000000001,
+    "page": 7,
+    "paper": {
+     "doi": "10.1000/gw",
+     "enl_id": 15,
+     "first_author": "Walvoord",
+     "title": "Groundwater and permafrost",
+     "uid": "p_2",
+     "year": 2016
+    },
+    "rank": 0,
+    "w": "suprapermafrost water",
+    "zh": "冻结层上水"
+   },
+   "litdesk:paper-12|talik": {
+    "count": 9,
+    "ex": "Closed taliks form beneath large lakes.",
+    "examples": [
+     {
+      "page": 3,
+      "paper": {
+       "doi": "10.1000/PF",
+       "enl_id": 12,
+       "first_author": "Yang",
+       "title": "Permafrost degradation and winter baseflow",
+       "uid": "p_1",
+       "year": 2021
+      },
+      "text": "Taliks expanded beneath thermokarst lakes as the permafrost warmed."
+     },
+     {
+      "page": 5,
+      "paper": {
+       "doi": "10.1000/PF",
+       "enl_id": 12,
+       "first_author": "Yang",
+       "title": "Permafrost degradation and winter baseflow",
+       "uid": "p_1",
+       "year": 2021
+      },
+      "text": "Open taliks connect suprapermafrost and subpermafrost groundwater."
+     }
+    ],
+    "forms": [
+     "talik",
+     "taliks"
+    ],
+    "ipa": "ˈtɑːlɪk",
+    "key": "talik",
+    "kind": "term",
+    "note": "",
+    "o": 1796954400000000,
+    "page": 2,
+    "paper": {
+     "doi": "10.1000/gw",
+     "enl_id": 15,
+     "first_author": "Walvoord",
+     "title": "Groundwater and permafrost",
+     "uid": "p_2",
+     "year": 2016
+    },
+    "rank": 0,
+    "w": "talik",
+    "zh": "融区（多年冻土中的不冻层）"
+   }
+  }
+ },
+ "after_item3": {
+  "wordbook": {
+   "litdesk:list-9e31a93a3114": {
+    "created": "2026-12-12T11:00:00Z",
+    "desc": "从 3 篇积雪文献里挑的词",
+    "level": 0,
+    "link": "",
+    "list_id": "list-9e31a93a3114",
+    "refs": [],
+    "source": "litdesk",
+    "title": "积雪三篇",
+    "updated": "2026-12-12T11:00:00Z"
+   },
+   "litdesk:paper-12": {
+    "created": "2026-12-11T10:00:00+08:00",
+    "desc": "",
+    "level": 2,
+    "link": "litdesk://paper?enl=12",
+    "list_id": "paper-12",
+    "refs": [
+     {
+      "doi": "10.1000/PF",
+      "enl_id": 12,
+      "first_author": "Yang",
+      "title": "Permafrost degradation and winter baseflow",
+      "uid": "p_1",
+      "year": 2021
+     },
+     {
+      "doi": "10.1000/gw",
+      "enl_id": 15,
+      "first_author": "Walvoord",
+      "title": "Groundwater and permafrost",
+      "uid": "p_2",
+      "year": 2016
+     }
+    ],
+    "source": "litdesk",
+    "title": "Yang 2021 冻土退化与冬季基流",
+    "updated": "2026-12-12T09:30:00+08:00"
+   }
+  },
+  "wordbook_word": {
+   "litdesk:list-9e31a93a3114|snow water equivalent": {
+    "count": 0,
+    "ex": "Snow water equivalent peaked in March.",
+    "examples": [],
+    "forms": [],
+    "ipa": "",
+    "key": "snow water equivalent",
+    "kind": "term",
+    "note": "",
+    "o": 1797073200000000,
+    "page": 0,
+    "paper": {},
+    "rank": 0,
+    "w": "Snow Water Equivalent",
+    "zh": "雪水当量"
+   },
+   "litdesk:list-9e31a93a3114|sublimation": {
+    "count": 3,
+    "ex": "",
+    "examples": [
+     {
+      "page": 2,
+      "paper": {},
+      "text": "Sublimation losses were large on windy ridges."
+     }
+    ],
+    "forms": [],
+    "ipa": "",
+    "key": "sublimation",
+    "kind": "word",
+    "note": "",
+    "o": 1797073200000001,
+    "page": 0,
+    "paper": {},
+    "rank": 9000,
+    "w": "sublimation",
+    "zh": ""
+   },
+   "litdesk:paper-12|attribute to": {
+    "count": 3,
+    "ex": "We attribute the increase in winter baseflow to permafrost thaw.",
+    "examples": [],
+    "forms": [
+     "attributed to"
+    ],
+    "ipa": "",
+    "key": "attribute to",
+    "kind": "phrase",
+    "note": "",
+    "o": 1796954400000001,
+    "page": 6,
+    "paper": {
+     "doi": "10.1000/PF",
+     "enl_id": 12,
+     "first_author": "Yang",
+     "title": "Permafrost degradation and winter baseflow",
+     "uid": "p_1",
+     "year": 2021
+    },
+    "rank": 0,
+    "w": "attribute to",
+    "zh": "把……归因于"
+   },
+   "litdesk:paper-12|recession": {
+    "count": 4,
+    "ex": "Baseflow recession slowed after 2000.",
+    "examples": [],
+    "forms": [
+     "recession"
+    ],
+    "ipa": "rɪˈsɛʃən",
+    "key": "recession",
+    "kind": "word",
+    "note": "水文里多指退水",
+    "o": 1796954400000002,
+    "page": 4,
+    "paper": {
+     "doi": "10.1000/PF",
+     "enl_id": 12,
+     "first_author": "Yang",
+     "title": "Permafrost degradation and winter baseflow",
+     "uid": "p_1",
+     "year": 2021
+    },
+    "rank": 5200,
+    "w": "recession",
+    "zh": "退水；衰退"
+   },
+   "litdesk:paper-12|suprapermafrost water": {
+    "count": 2,
+    "ex": "Suprapermafrost water discharges into streams in autumn.",
+    "examples": [],
+    "forms": [],
+    "ipa": "",
+    "key": "suprapermafrost water",
+    "kind": "term",
+    "note": "",
+    "o": 1797039000000001,
+    "page": 7,
+    "paper": {
+     "doi": "10.1000/gw",
+     "enl_id": 15,
+     "first_author": "Walvoord",
+     "title": "Groundwater and permafrost",
+     "uid": "p_2",
+     "year": 2016
+    },
+    "rank": 0,
+    "w": "suprapermafrost water",
+    "zh": "冻结层上水"
+   },
+   "litdesk:paper-12|talik": {
+    "count": 9,
+    "ex": "Closed taliks form beneath large lakes.",
+    "examples": [
+     {
+      "page": 3,
+      "paper": {
+       "doi": "10.1000/PF",
+       "enl_id": 12,
+       "first_author": "Yang",
+       "title": "Permafrost degradation and winter baseflow",
+       "uid": "p_1",
+       "year": 2021
+      },
+      "text": "Taliks expanded beneath thermokarst lakes as the permafrost warmed."
+     },
+     {
+      "page": 5,
+      "paper": {
+       "doi": "10.1000/PF",
+       "enl_id": 12,
+       "first_author": "Yang",
+       "title": "Permafrost degradation and winter baseflow",
+       "uid": "p_1",
+       "year": 2021
+      },
+      "text": "Open taliks connect suprapermafrost and subpermafrost groundwater."
+     }
+    ],
+    "forms": [
+     "talik",
+     "taliks"
+    ],
+    "ipa": "ˈtɑːlɪk",
+    "key": "talik",
+    "kind": "term",
+    "note": "",
+    "o": 1796954400000000,
+    "page": 2,
+    "paper": {
+     "doi": "10.1000/gw",
+     "enl_id": 15,
+     "first_author": "Walvoord",
+     "title": "Groundwater and permafrost",
+     "uid": "p_2",
+     "year": 2016
+    },
+    "rank": 0,
+    "w": "talik",
+    "zh": "融区（多年冻土中的不冻层）"
+   }
+  }
+ }
+}
