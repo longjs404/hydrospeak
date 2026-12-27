@@ -3,6 +3,7 @@
 #include <windows.h>
 
 #include "flutter_window.h"
+#include "linkhub_tray.h"
 #include "utils.h"
 #include "app_links/app_links_plugin_c_api.h"
 
@@ -37,6 +38,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);
+  suite::Tray desktop_tray(window.GetHandle(), instance, L"HydroSpeak");
 
   ::MSG msg;
   while (::GetMessage(&msg, nullptr, 0, 0)) {
