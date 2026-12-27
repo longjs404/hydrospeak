@@ -1,3 +1,4 @@
+import 'package:longjs_linkhub/plans.dart' as shared;
 import 'dart:io';
 
 import 'package:app_links/app_links.dart';
@@ -32,7 +33,10 @@ class HydroSpeakApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: buildTheme(Brightness.light),
         darkTheme: buildTheme(Brightness.dark),
-        home: const AppShell(),
+        home: shared.PlanFrame(
+        root: context.select<AppState, String>((s) => s.linkhub.enabled ? s.linkhub.dir : ''),
+        child: const AppShell(),
+      ),
       );
 }
 
