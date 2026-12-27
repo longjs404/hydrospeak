@@ -1,6 +1,6 @@
-; HydroSpeak Windows 安装包（Inno Setup 6）。CI 里用：ISCC /DAppVersion=0.1.0 /DBuildNumber=12 HydroSpeak.iss
+; HydroSpeak Windows 安装包（Inno Setup 6）。CI 里用：ISCC /DAppVersion=0.6.1 /DBuildNumber=12 HydroSpeak.iss
 #ifndef AppVersion
-  #define AppVersion "0.6.0"
+  #define AppVersion "0.6.1"
 #endif
 #ifndef BuildNumber
   #define BuildNumber "0"
@@ -34,7 +34,7 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: unchecked
 
 [Files]
-Source: "..\..\app\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\..\app\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Excludes: "portable.txt"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 ; AppUserModelID 与应用里通知设置一致，Windows 通知才会显示应用名和图标

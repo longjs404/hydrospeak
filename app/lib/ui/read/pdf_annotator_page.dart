@@ -6,6 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
+import '../../services/storage.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 import '../../app_state.dart';
@@ -291,7 +292,7 @@ class PdfAnnotatorPageState extends State<PdfAnnotatorPage> with PracticeTimer {
       if (widget.file != null) {
         file = widget.file;
       } else {
-        final dir = Directory('${(await getApplicationSupportDirectory()).path}/pdf');
+        final dir = Directory('${(await studyDirectory()).path}/pdf');
         final r = await PdfCache(dir).fetch(app.hub(), rid);
         file = r.file;
         offline = r.offline;

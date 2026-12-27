@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:path_provider/path_provider.dart';
+import '../../services/storage.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
@@ -22,7 +22,7 @@ import 'podcast_page.dart';
 const mediaExtensions = ['mp3', 'm4a', 'wav', 'aac', 'flac', 'mp4', 'm4v', 'mov'];
 
 Future<Directory> listeningDir() async {
-  final d = Directory('${(await getApplicationSupportDirectory()).path}/listening');
+  final d = Directory('${(await studyDirectory()).path}/listening');
   await d.create(recursive: true);
   return d;
 }
