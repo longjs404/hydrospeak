@@ -446,7 +446,11 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       final app = AppState.test(content: loadContent());
-      app.wordbooks.importVocab(fixture('item1.json'));
+      // The Today card only displays imports from the past three days.
+      app.wordbooks.importVocab({
+        ...fixture('item1.json'),
+        'created': DateTime.now().toUtc().toIso8601String(),
+      });
       await tester.pumpWidget(ChangeNotifierProvider<AppState>.value(value: app, child: const HydroSpeakApp()));
       await tester.pumpAndSettle();
       expect(find.byType(TodayPage), findsOneWidget);
