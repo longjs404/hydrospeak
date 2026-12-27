@@ -289,6 +289,33 @@ class EmptyHint extends StatelessWidget {
 mixin PracticeTimer<T extends StatefulWidget> on State<T> {
   final Stopwatch practiceWatch = Stopwatch();
   int practiceItems = 0;
+  int _speechTurn = 0;
+  Timer? _switchTimer;
+  late final String _turnTag = 'next-$hashCode';
+
+  // Ignore an older audio request when synthesis finishes after another tap.
+  void speakNext(String text, {bool male = false, double? rate, Future<void> Function()? play}) {
+    final app = _practiceApp;
+    final turn = ++_speechTurn;
+    _switchTimer?.cancel();
+    if (app.player.current == _turnTag) unawaited(app.player.stop());
+    bool valid() => mounted && turn == _speechTurn &&
+        (ModalRoute.of(context)?.isCurrent ?? true) && !app.recorder.recording &&
+        app.settings.local<bool>('auto_next_voice', true);
+    if (text.trim().isEmpty || !valid()) return;
+    _switchTimer = Timer(const Duration(milliseconds: 140), () async {
+      if (!valid()) return;
+      try {
+        if (play != null) {
+          await play();
+        } else {
+          await app.speak(text, male: male, rate: rate, tag: _turnTag, mayPlay: valid);
+        }
+      } catch (_) {
+        if (valid()) showMessage(context, '未能自动朗读，可点喇叭重试或在设置里检查语音服务');
+      }
+    });
+  }
   late final AppState _practiceApp;
 
   String get practiceKind;
@@ -317,6 +344,9 @@ mixin PracticeTimer<T extends StatefulWidget> on State<T> {
 
   @override
   void dispose() {
+    _speechTurn++;
+    _switchTimer?.cancel();
+    if (_practiceApp.player.current == _turnTag) scheduleMicrotask(() => _practiceApp.player.stop());
     flushPractice();
     super.dispose();
   }

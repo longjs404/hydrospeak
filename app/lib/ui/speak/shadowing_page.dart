@@ -303,7 +303,10 @@ class _ShadowingPageState extends State<ShadowingPage> with PracticeTimer {
             ),
             IconButton(
               tooltip: '下一句',
-              onPressed: auto || i >= lines.length - 1 ? null : () => setState(() => i++),
+              onPressed: auto || i >= lines.length - 1 ? null : () {
+                setState(() => i++);
+                speakNext(lines[i].en, male: lines[i].male, rate: rate, play: widget.speakFn == null ? null : _play);
+              },
               icon: const Icon(Icons.chevron_right),
             ),
           ]),

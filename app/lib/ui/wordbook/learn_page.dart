@@ -60,8 +60,10 @@ class _LearnSessionPageState extends State<LearnSessionPage> with PracticeTimer 
     practiceItems++;
     if (i + 1 < words.length) {
       setState(() => i++);
+      speakNext(words[i].w);
       return;
     }
+    speakNext('');
     _startCheck();
   }
 

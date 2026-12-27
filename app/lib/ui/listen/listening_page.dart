@@ -259,12 +259,14 @@ class _ListeningPracticePageState extends State<ListeningPracticePage> with Prac
 
   Future<void> _go(int i) async {
     await _stop();
+    if (!mounted) return;
     setState(() {
       index = i.clamp(0, sentences.length - 1);
       dictation.clear();
       graded = null;
       pron = null;
     });
+    speakNext(cur.text, rate: rate, play: _player == null ? null : _playSentence);
   }
 
   Future<void> _translate() async {

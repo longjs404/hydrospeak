@@ -363,6 +363,21 @@ void main() {
       await tester.tap(find.text('显示文字'));
       await tester.pumpAndSettle();
       expect(find.text('（文字已隐藏，只听）'), findsOneWidget);
+      await tester.ensureVisible(find.byTooltip('下一句'));
+      await tester.tap(find.byTooltip('下一句'));
+      await tester.pump(const Duration(milliseconds: 240));
+      expect(spoken, [lines[1].en]);
+      spoken.clear();
+      await tester.tap(find.byTooltip('上一句'));
+      await tester.pumpAndSettle();
+      app.settings.setLocal('auto_next_voice', false);
+      await tester.tap(find.byTooltip('下一句'));
+      await tester.pump(const Duration(milliseconds: 240));
+      expect(spoken, isEmpty);
+      await tester.tap(find.byTooltip('上一句'));
+      await tester.pumpAndSettle();
+      app.settings.setLocal('auto_next_voice', true);
+      await tester.ensureVisible(find.text('自动跟读'));
       // 自动跟读：放（TTS 在测试里没有声音）→ 录 → 打分 → 下一句
       await tester.tap(find.text('自动跟读'));
       for (var k = 0; k < 40 && rec.starts < 2; k++) {

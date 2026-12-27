@@ -545,6 +545,12 @@ class _StudySection extends StatelessWidget {
           ),
         ),
         SwitchListTile(
+          title: const Text('下一项自动朗读'),
+          subtitle: const Text('学单词、复习和跟读时朗读新内容。拼写小测不提示答案。'),
+          value: s.local<bool>('auto_next_voice', true),
+          onChanged: (v) => s.setLocal('auto_next_voice', v),
+        ),
+        SwitchListTile(
           title: const Text('安静模式（本机）'),
           subtitle: const Text('不方便出声时只做看和听的练习，对话改为打字'),
           value: s.quietMode,

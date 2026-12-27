@@ -254,9 +254,10 @@ class AppState extends ChangeNotifier {
   String get hubRoute => connection.routeLabel;
 
   /// 朗读：先用云端合成（可缓存），全部失败时用系统朗读引擎。
-  Future<void> speak(String text, {bool male = false, double? rate, String? tag, String lang = 'en'}) async {
+  Future<void> speak(String text, {bool male = false, double? rate, String? tag, String lang = 'en', bool Function()? mayPlay}) async {
     final r = rate ?? settings.speechRate;
     final f = await speech.ttsFile(text, male: male, rate: r, lang: lang);
+    if (mayPlay != null && !mayPlay()) return;
     if (f != null) {
       final providerRate = speech.ttsProviders().firstOrNull?.supportsRate ?? false;
       await player.playFile(f, rate: providerRate ? 1.0 : r, tag: tag);

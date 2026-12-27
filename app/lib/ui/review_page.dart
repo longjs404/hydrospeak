@@ -215,6 +215,7 @@ class _ReviewSessionPageState extends State<ReviewSessionPage> with PracticeTime
         ..reset()
         ..start();
     });
+    speakNext(card?.back ?? '');
     if (card == null && widget.thenDrills && mounted) {
       Navigator.of(context).pushReplacement(MaterialPageRoute(
           builder: (_) => PracticePage(title: '迷你练习：发音', items: miniDrills(app), kind: 'drill')));
