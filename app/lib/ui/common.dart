@@ -312,7 +312,7 @@ mixin PracticeTimer<T extends StatefulWidget> on State<T> {
           await app.speak(text, male: male, rate: rate, tag: _turnTag, mayPlay: valid);
         }
       } catch (_) {
-        if (valid()) showMessage(context, '未能自动朗读，可点喇叭重试或在设置里检查语音服务');
+        if (mounted && valid()) showMessage(context, '未能自动朗读，可点喇叭重试或在设置里检查语音服务');
       }
     });
   }
