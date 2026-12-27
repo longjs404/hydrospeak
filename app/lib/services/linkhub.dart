@@ -1,3 +1,4 @@
+import 'package:longjs_linkhub/linkhub.dart' as shared;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -20,7 +21,7 @@ import '../core/wordbooks.dart';
 /// - 处理 hydrospeak://paper（精读这篇）、hydrospeak://sentences（句子本）和 hydrospeak://wordbook（单词本）链接；
 /// - 往 ReviewMe 发本周计划（kind=task）。
 const linkAppId = 'hydrospeak';
-const hydroSpeakAccepts = ['sentence', 'vocab'];
+const hydroSpeakAccepts = shared.languageKinds;
 
 /// 练习类型的中文名（活动记录的 detail）。
 const practiceNames = {
@@ -39,11 +40,7 @@ const practiceNames = {
   'vocab': '词汇',
 };
 
-String defaultLinkHubDir() {
-  final env = Platform.environment;
-  final home = env['USERPROFILE'] ?? env['HOME'] ?? Directory.systemTemp.path;
-  return p.join(home, 'Documents', 'LinkHub');
-}
+String defaultLinkHubDir([String local = '']) => shared.directory(local);
 
 String _two(int v) => v.toString().padLeft(2, '0');
 
@@ -121,7 +118,7 @@ class LinkHubService extends ChangeNotifier {
 
   String get dir {
     final d = settings.local<String>('linkage_dir', '').trim();
-    return d.isEmpty ? defaultLinkHubDir() : d;
+    return defaultLinkHubDir(d);
   }
 
   set dir(String v) {
@@ -139,14 +136,7 @@ class LinkHubService extends ChangeNotifier {
   String _path(String rel) => p.joinAll([dir, ...rel.split('/')]);
 
   /// 先写 .tmp 再改名（协议第 1 节）。
-  void writeJson(String rel, Object data) {
-    final f = File(_path(rel));
-    f.parent.createSync(recursive: true);
-    final tmp = File('${f.path}.tmp');
-    tmp.writeAsStringSync(const JsonEncoder.withIndent('  ').convert(data));
-    if (f.existsSync()) f.deleteSync();
-    tmp.renameSync(f.path);
-  }
+  void writeJson(String rel, Object data) => shared.writeJson(_path(rel), data);
 
   Map<String, dynamic>? readJson(String rel) {
     final f = File(_path(rel));
@@ -200,16 +190,7 @@ class LinkHubService extends ChangeNotifier {
   }
 
   /// 已登记的软件（apps/*.json）。
-  Map<String, Map<String, dynamic>> apps() {
-    final d = Directory(_path('apps'));
-    if (!d.existsSync()) return {};
-    final out = <String, Map<String, dynamic>>{};
-    for (final f in d.listSync().whereType<File>().where((f) => f.path.endsWith('.json'))) {
-      final m = readJson('apps/${p.basename(f.path)}');
-      if (m != null && m['format'] == 'linkhub-app') out[asStr(m['app'])] = m;
-    }
-    return out;
-  }
+  Map<String, Map<String, dynamic>> apps() => shared.registered(dir);
 
   // ───────────────────────── 活动记录 ─────────────────────────
 

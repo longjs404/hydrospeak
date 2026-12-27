@@ -15,7 +15,7 @@ Windows 电脑和安卓手机共用一套代码，三台设备的学习进度通
 - `HydroSpeak-Setup-x.y.z.exe`：Windows 应用安装包（装到当前用户目录，不需要管理员权限）
 - `HydroSpeak-x.y.z-N.apk`：安卓手机安装包
 - `HydroSpeakHub-x.y.z.zip`：Hub，解压到口袋盘电脑任意位置
-- `HydroSpeak-x.y.z-portable.zip`：Windows 免安装版（解压即用，和安装版二选一）
+- `HydroSpeak-x.y.z-portable.zip`：Windows 免安装版（保留 portable.txt，学习数据库和资料位于同目录 userdata。升级旧版前请备份并复制原应用支持目录到 userdata。系统凭据仍由 Windows 管理。）
 
 安装包没有做付费的代码签名，Windows 可能提示“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”。
 

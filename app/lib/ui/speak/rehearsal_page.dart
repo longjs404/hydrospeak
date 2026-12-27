@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:path_provider/path_provider.dart';
+import '../../services/storage.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
@@ -60,7 +60,7 @@ class _SlideImageState extends State<SlideImage> {
 
   static Future<File?> fetch(AppState app, Deck deck, int n) async {
     if (!deck.hasImages) return null;
-    final dir = Directory('${(await getApplicationSupportDirectory()).path}/decks/${deck.id}');
+    final dir = Directory('${(await studyDirectory()).path}/decks/${deck.id}');
     final f = File('${dir.path}/p$n.jpg');
     if (f.existsSync() && f.lengthSync() > 100) return f;
     final hub = app.hub();

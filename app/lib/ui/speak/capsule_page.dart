@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:path_provider/path_provider.dart';
+import '../../services/storage.dart';
 import 'package:provider/provider.dart';
 
 import '../../app_state.dart';
@@ -61,7 +61,7 @@ String capsulePrompt(AppState app) {
 }
 
 Future<Directory> capsuleDir() async {
-  final d = Directory('${(await getApplicationSupportDirectory()).path}/capsules');
+  final d = Directory('${(await studyDirectory()).path}/capsules');
   await d.create(recursive: true);
   return d;
 }

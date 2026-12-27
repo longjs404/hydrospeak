@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
+import 'services/storage.dart';
 import 'package:uuid/uuid.dart';
 
 import 'core/connection.dart';
@@ -98,7 +99,7 @@ class AppState extends ChangeNotifier {
   final ClipWatcher clip = ClipWatcher();
 
   /// 应用版本（和 pubspec.yaml 一致，测试里核对）。
-  static const version = '0.6.0';
+  static const version = '0.6.1';
 
   /// 本地投影的版本：新版本认识了新的事件类型时，按全部事件重算一次。
   static const projectionVersion = '2';
@@ -106,7 +107,7 @@ class AppState extends ChangeNotifier {
   static String get platformName => Platform.isAndroid ? 'android' : (Platform.isWindows ? 'windows' : Platform.operatingSystem);
 
   static Future<AppState> create() async {
-    final support = await getApplicationSupportDirectory();
+    final support = await studyDirectory();
     final cache = Directory('${(await getTemporaryDirectory()).path}/hydrospeak_tts');
     final db = AppDatabase.open('${support.path}/hydrospeak.db');
     var deviceId = db.meta('device_id');

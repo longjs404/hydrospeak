@@ -1,0 +1,1 @@
+Keep this file to store study data in userdata beside HydroSpeak.exe.
