@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:longjs_linkhub/local_model.dart' as suite;
 import 'package:http/http.dart' as http;
 
 import '../core/settings.dart';
@@ -67,7 +68,7 @@ class OpenAiCompatLlm implements LlmProvider {
   Future<String> chat(List<ChatMsg> messages, {double temperature = 0.3, int maxTokens = 1500, bool json = false}) async {
     Future<http.Response> send(bool withJson) => _http
         .post(Uri.parse(endpoint),
-            headers: {'Authorization': 'Bearer $apiKey', 'Content-Type': 'application/json'},
+            headers: {if (apiKey.isNotEmpty) 'Authorization': 'Bearer $apiKey', 'Content-Type': 'application/json'},
             body: jsonEncode({
               'model': model,
               'messages': [for (final m in messages) m.toJson()],
@@ -152,6 +153,12 @@ List<LlmProvider> buildLlmProviders(ProviderConfig cfg, {http.Client? client}) {
           client: client,
         ));
     }
+  }
+  if (out.isEmpty && suite.localEnabled) {
+    out.add(OpenAiCompatLlm(
+      id: 'linkhub', label: suite.localLabel, endpoint: '${suite.localBase}/chat/completions',
+      apiKey: '', model: suite.localModel, client: client,
+    ));
   }
   return out;
 }

@@ -18,7 +18,8 @@
     <application
         android:label="HydroSpeak"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/suite_launcher"
+        android:roundIcon="@mipmap/suite_launcher"
         android:usesCleartextTraffic="true">
         <!-- usesCleartextTraffic：Hub 通过 Tailscale 内网用 http 访问，Tailscale 本身已经加密 -->
         <activity

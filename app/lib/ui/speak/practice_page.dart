@@ -67,10 +67,13 @@ class _PracticePageState extends State<PracticePage> with PracticeTimer {
     });
   }
 
-  void _go(int to) => setState(() {
-        i = to.clamp(0, widget.items.length - 1);
-        result = null;
-      });
+  void _go(int to) {
+    setState(() {
+      i = to.clamp(0, widget.items.length - 1);
+      result = null;
+    });
+    speakNext(item.text);
+  }
 
   @override
   Widget build(BuildContext context) {
