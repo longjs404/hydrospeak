@@ -12,7 +12,7 @@ dependencies:
     git:
       url: https://github.com/longjs404/JobFinder.git
       path: linkhub
-      ref: fb64cd081b6dc683a2b08e629900ffa7a6ec7338
+      ref: 84d38ebce533437c9194fb6092c5f4b77beff296
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
@@ -67,6 +67,13 @@ flutter:
 # 本地测试（Linux）用系统自带的 SQLite；Windows 和安卓打包时由 sqlite3 包自动下载官方预编译库
 hooks:
   user_defines:
+    llamadart:
+      llamadart_native_runtimes: [llama_cpp]
+      llamadart_native_backends:
+        platforms:
+          windows-x64: [cpu]
+          android-arm64: [cpu]
+          linux-x64: [cpu]
     sqlite3:
       source:
         linux: system

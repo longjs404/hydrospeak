@@ -16,6 +16,8 @@ import '../services/relay.dart';
 import '../services/url_scheme.dart';
 import 'common.dart';
 import 'scan_page.dart';
+import 'package:longjs_linkhub/model_card.dart';
+import 'package:longjs_linkhub/pairing.dart';
 import 'speak/place_dialog.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -29,6 +31,7 @@ class SettingsPage extends StatelessWidget {
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
         const SectionTitle('Hub（口袋盘电脑上的同步和论文服务）'),
         _HubSection(app: app),
+        const ModelCard(),
         const SectionTitle('OSS 中转（没有 Tailscale 时用）'),
         _RelaySection(app: app),
         const SectionTitle('学习与提醒'),
@@ -96,6 +99,8 @@ class _HubSectionState extends State<_HubSection> {
       showMessage(context, e.message);
       return;
     }
+    if (!await confirmPair(context, 'HydroSpeak', info.urls, storage: info.relay != null)) return;
+    if (!mounted) return;
     await widget.app.settings.applyConnection(info);
     url.text = widget.app.settings.hubUrl;
     token.text = info.token;
@@ -161,7 +166,7 @@ class _HubSectionState extends State<_HubSection> {
                   onPressed: testing ? null : _paste, icon: const Icon(Icons.content_paste), label: const Text('粘贴连接码')),
               if (Platform.isAndroid)
                 FilledButton.tonalIcon(
-                    onPressed: testing ? null : _scan, icon: const Icon(Icons.qr_code_scanner), label: const Text('扫码连接')),
+                    onPressed: testing ? null : _scan, icon: const Icon(Icons.qr_code_scanner), label: const Text('扫码填写地址和端口')),
             ]),
             const Padding(
               padding: EdgeInsets.only(top: 6, bottom: 4),

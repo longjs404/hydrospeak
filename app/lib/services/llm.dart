@@ -157,7 +157,7 @@ List<LlmProvider> buildLlmProviders(ProviderConfig cfg, {http.Client? client}) {
   if (out.isEmpty && suite.localEnabled) {
     out.add(OpenAiCompatLlm(
       id: 'linkhub', label: suite.localLabel, endpoint: '${suite.localBase}/chat/completions',
-      apiKey: '', model: suite.localModel, client: client,
+      apiKey: '', model: suite.localModel, client: client ?? suite.localClient(), timeout: const Duration(seconds: 150),
     ));
   }
   return out;
