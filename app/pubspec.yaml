@@ -12,7 +12,7 @@ dependencies:
     git:
       url: https://github.com/longjs404/JobFinder.git
       path: linkhub
-      ref: 84d38ebce533437c9194fb6092c5f4b77beff296
+      ref: cb9675fd90b1423e80817fa81250f3adb702ae59
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
