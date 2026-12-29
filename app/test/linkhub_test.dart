@@ -235,8 +235,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ReaderPage), findsNothing);
     expect(find.text('这篇在 EndNote 里没有 PDF 附件'), findsOneWidget);
-    // 阅读进度会安排 8 秒后同步：让它跑完再结束
+    // 卸载页面后释放未到期的延迟任务。
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 10));
+    a.sync.dispose();
   });
 }

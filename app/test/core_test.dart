@@ -40,6 +40,30 @@ class Device {
 }
 
 void main() {
+  testWidgets('等待最后一次编辑，手动完成会取消自动任务', (tester) async {
+    final hub = FakeHub();
+    final d = Device('pc', ManualClock(DateTime(2026, 12, 4)), hub);
+    d.log.onLocalCommit = d.sync.scheduleSoon;
+    d.sync.start();
+    d.study.addCard(kind: 'term', front: '降水', back: 'precipitation');
+    await tester.pump(const Duration(minutes: 29));
+    expect(hub.requests, 0);
+    d.study.addCard(kind: 'term', front: '径流', back: 'runoff');
+    await tester.pump(const Duration(minutes: 29));
+    expect(hub.requests, 0);
+    await tester.pump(const Duration(minutes: 2));
+    await tester.pumpAndSettle();
+    expect(hub.events.length, 2);
+    d.settings.syncMinutes = 1;
+    d.study.addCard(kind: 'term', front: '雨', back: 'rain');
+    await d.sync.syncNow();
+    final sent = hub.requests;
+    await tester.pump(const Duration(hours: 1));
+    expect(hub.requests, sent);
+    expect(hub.events.length, 3);
+    d.sync.dispose();
+  });
+
   test('未修改无网络请求，手动刷新跳过未改变的加密配置', () async {
     final hub = FakeHub();
     final d = Device('pc', ManualClock(DateTime(2026, 12, 4)), hub);

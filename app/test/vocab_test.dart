@@ -154,5 +154,6 @@ void main() {
     expect(find.textContaining('已在 1 页写入 5 处标注'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 30));
+    app.sync.dispose();
   });
 }
