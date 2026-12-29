@@ -116,7 +116,9 @@ def create_app(cfg: dict, home: Path) -> FastAPI:
     def pull(after: int = 0, limit: int = 1000, exclude: str = "", device_name: str = "", platform: str = ""):
         if exclude:
             store.touch(exclude, device_name, platform)
-        return store.pull(after, limit, exclude)
+        page = store.pull(after, limit, exclude)
+        page["profile_version"] = (store.get_blob("profile") or {}).get("updated", 0)
+        return page
 
     @app.get("/api/profile", dependencies=[Depends(auth)])
     def get_profile():

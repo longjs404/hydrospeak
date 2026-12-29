@@ -40,6 +40,21 @@ class Device {
 }
 
 void main() {
+  test('未修改无网络请求，手动刷新跳过未改变的加密配置', () async {
+    final hub = FakeHub();
+    final d = Device('pc', ManualClock(DateTime(2026, 12, 4)), hub);
+    addTearDown(d.sync.dispose);
+    expect(d.settings.syncMinutes, 30);
+    d.sync.start();
+    expect(hub.requests, 0);
+    expect(await d.sync.syncNow(), isTrue);
+    expect(await d.sync.syncNow(), isTrue);
+    expect(hub.profileReads, 1);
+    hub.profileUpdated++;
+    expect(await d.sync.syncNow(), isTrue);
+    expect(hub.profileReads, 2);
+  });
+
   test('三台设备离线各自复习，同步后卡片状态完全一致', () async {
     final hub = FakeHub();
     final clock = ManualClock(DateTime(2026, 12, 4, 9));

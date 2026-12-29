@@ -64,6 +64,7 @@ class AppState extends ChangeNotifier {
     wordbooks = WordBooks(
         db: db, docs: docs, study: study, settings: settings, builtins: content.wordbooks, clock: study.clock);
     linkhub = LinkHubService(db: db, settings: settings, study: study, wordbooks: wordbooks, appVersion: version);
+    log.onLocalCommit = sync.scheduleSoon;
     log.addListener(_onLocalChange);
     settings.addListener(notifyListeners);
     sync.addListener(notifyListeners);
@@ -99,7 +100,7 @@ class AppState extends ChangeNotifier {
   final ClipWatcher clip = ClipWatcher();
 
   /// 应用版本（和 pubspec.yaml 一致，测试里核对）。
-  static const version = '0.6.1';
+  static const version = '0.6.2';
 
   /// 本地投影的版本：新版本认识了新的事件类型时，按全部事件重算一次。
   static const projectionVersion = '2';
@@ -219,12 +220,10 @@ class AppState extends ChangeNotifier {
     }
     linkhub.translate ??= (en) async => llm.available ? await llm.chat(Prompts.translate(en), maxTokens: 400) : null;
     linkhub.start();
-    unawaited(sync.syncNow(quiet: true).then((_) => rescheduleReminders()));
     await rescheduleReminders();
   }
 
   void _onLocalChange() {
-    sync.scheduleSoon();
     linkhub.markDirty();
     if (study.doneToday(settings.dailyMinutes)) {
       unawaited(reminders.cancelToday());
@@ -298,6 +297,7 @@ class AppState extends ChangeNotifier {
 
   @override
   void dispose() {
+    log.onLocalCommit = null;
     log.removeListener(_onLocalChange);
     sync.dispose();
     linkhub.dispose();

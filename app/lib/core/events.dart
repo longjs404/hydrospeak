@@ -81,6 +81,9 @@ class EventLog extends ChangeNotifier {
     return next;
   }
 
+  /// Local commits only. Imported events also notify the UI, never the network queue.
+  void Function()? onLocalCommit;
+
   /// 追加一条本机事件并立即更新投影。
   AppEvent append(String type, Map<String, dynamic> data) {
     final ev = db.tx(() {
@@ -91,6 +94,7 @@ class EventLog extends ChangeNotifier {
       projector.apply([e]);
       return e;
     });
+    onLocalCommit?.call();
     notifyListeners();
     return ev;
   }
@@ -111,6 +115,7 @@ class EventLog extends ChangeNotifier {
       projector.apply(evs);
       return evs;
     });
+    onLocalCommit?.call();
     notifyListeners();
     return out;
   }

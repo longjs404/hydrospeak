@@ -133,7 +133,7 @@ class RelayRoute implements HubRoute {
       } on OssException {
         // 撤回失败无所谓：Hub 会丢弃十分钟前的请求
       }
-      throw HubException('经 OSS 中转等了 ${timeout.inSeconds} 秒，Hub 没有回应。', network: true);
+      throw HubException('经 OSS 中转等了 ${timeout.inSeconds} 秒，Hub 没有回应。请在电脑 Hub 开启中转时段或改用直连。', network: true);
     } on OssException catch (e) {
       throw HubException('OSS 中转：${e.message}。', network: e.network, status: e.status);
     } on FormatException catch (e) {
