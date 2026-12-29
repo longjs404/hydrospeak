@@ -146,7 +146,10 @@ def main() -> int:
             except Exception as e:  # noqa: BLE001
                 logging.error("OSS 中转启动失败：%s", e)
 
-    start_relay()
+    # OSS has no push channel to this local process. Stay offline until
+    # explicitly opened, without changing LAN service or saved credentials.
+    if "--relay-live" in sys.argv:
+        start_relay()
 
     def stop():
         if relay_box["worker"] is not None:
@@ -260,12 +263,34 @@ def main() -> int:
 
     relay_var = tk.StringVar()
 
+    relay_end = [None]
+
+    def pause_relay():
+        if relay_end[0] is not None:
+            root.after_cancel(relay_end[0])
+            relay_end[0] = None
+        w = relay_box["worker"]
+        if w is not None:
+            w.stop()
+            relay_box["worker"] = None
+
+    def open_relay(timed=True):
+        if not (cfg.get("relay") or {}).get("enabled"):
+            messagebox.showinfo("OSS 中转", "请先在设置中启用并保存中转配置。")
+            return
+        pause_relay()
+        start_relay()
+        if relay_box["worker"] is None:
+            messagebox.showerror("OSS 中转", "中转启动失败，请检查配置和日志。")
+        elif timed:
+            relay_end[0] = root.after(15 * 60 * 1000, pause_relay)
+
     def refresh_relay_status():
         w = relay_box["worker"]
         rc = cfg.get("relay") or {}
         if w is None:
             relay_var.set("OSS 中转：未启用（没有 Tailscale 时，手机可经你的阿里云 OSS 连到 Hub）"
-                          if not rc.get("enabled") else "OSS 中转：启动失败，详见日志")
+                          if not rc.get("enabled") else "OSS 中转已暂停，不产生轮询请求。直连仍可使用。")
         else:
             st = w.status()
             relay_var.set(f"OSS 中转：{'出错：' + st['error'] if st['error'] else '运行中'}，"
@@ -329,7 +354,7 @@ def main() -> int:
             c = collect()
             cfg["relay"] = c
             config.save(cfg)
-            start_relay()
+            pause_relay()
             top.destroy()
             messagebox.showinfo("已保存", "OSS 中转设置已保存。\n\n请在手机和另一台电脑上重新扫码或粘贴连接码，"
                                          "它们才会知道怎么经 OSS 连到 Hub。")
@@ -347,6 +372,13 @@ def main() -> int:
         side="left")
     tk.Button(relay_row, text="设置…", command=relay_dialog, relief="groove", padx=8, font=small).pack(
         side="left", padx=8)
+    controls = tk.Frame(body, bg=WHITE)
+    controls.pack(anchor="w", pady=4)
+    for text, command in [("中转 15 分钟", open_relay),
+                          ("持续中转（会轮询）", lambda: open_relay(False)),
+                          ("暂停中转", pause_relay)]:
+        tk.Button(controls, text=text, command=command, relief="groove", padx=6, font=small).pack(
+            side="left", padx=3)
     refresh_relay_status()
 
     lib_var = tk.StringVar()

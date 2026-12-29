@@ -2,7 +2,7 @@ name: hydrospeak
 description: "HydroSpeak: hydrometeorology English trainer"
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 0.6.1
+version: 0.6.2
 
 environment:
   sdk: ^3.14.0
@@ -12,7 +12,7 @@ dependencies:
     git:
       url: https://github.com/longjs404/JobFinder.git
       path: linkhub
-      ref: cb9675fd90b1423e80817fa81250f3adb702ae59
+      ref: 9394d098c666ba0751afc9a3a75ee452ff098eaf
   flutter:
     sdk: flutter
   material_ui: ^1.1.0

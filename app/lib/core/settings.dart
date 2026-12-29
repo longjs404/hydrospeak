@@ -215,10 +215,16 @@ class Settings extends ChangeNotifier {
   Future<void> applyConnection(ConnectionInfo info) async {
     setLocal('hub_url', info.urls.join('\n'));
     setLocal('hub_token', info.token);
+    db.setMeta('profile_seen', '');
     if (info.relay != null) await saveRelay(info.relay);
   }
 
   String get deviceName => local('device_name', '');
+
+  int get syncMinutes => local('sync_delay_minutes', 30).clamp(1, 1440);
+  set syncMinutes(int v) => setLocal('sync_delay_minutes', v);
+  bool get autoSync => local('auto_sync', true);
+  set autoSync(bool v) => setLocal('auto_sync', v);
 
   bool get quietMode => local('quiet_mode', false);
 
@@ -281,8 +287,10 @@ class Settings extends ChangeNotifier {
 
   // ---------- 服务配置 ----------
   Future<void> saveProviders(ProviderConfig cfg, {bool markDirty = true, int? updated}) async {
+    final encoded = cfg.toJson();
+    if (markDirty && await secrets.read(_providersKey) == encoded) return;
     providers = cfg;
-    await secrets.write(_providersKey, cfg.toJson());
+    await secrets.write(_providersKey, encoded);
     if (markDirty) {
       db.setMeta('profile_updated', '${updated ?? clock.nowMs()}');
       db.setMeta('profile_dirty', '1');

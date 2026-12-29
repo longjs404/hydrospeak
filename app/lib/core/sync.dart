@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:longjs_linkhub/change_sync.dart';
 
 import '../services/hub.dart';
 import 'db.dart';
@@ -33,27 +34,28 @@ class SyncService extends ChangeNotifier {
   String message = '';
   int lastOk = 0;
   int lastPulled = 0;
-  Timer? _periodic;
-  Timer? _soon;
+  bool _closed = false;
+  late final ChangeSync _queue = ChangeSync(
+    read: db.meta,
+    write: db.setMeta,
+    ready: () => settings.autoSync && configured,
+    minutes: () => settings.syncMinutes,
+    run: () async { await syncNow(quiet: true); },
+  );
   Completer<bool>? _running;
 
   bool get configured => settings.hubToken.isNotEmpty && (settings.hubUrls.isNotEmpty || settings.relay != null);
 
   HubClient? client() => configured ? _client() : null;
 
-  void start({Duration every = const Duration(minutes: 5)}) {
-    _periodic?.cancel();
-    _periodic = Timer.periodic(every, (_) => syncNow(quiet: true));
+  void start() {
+    if (!_closed) _queue.resume(unsent: log.unpushedCount > 0 || settings.profileDirty);
   }
 
-  /// 本机有新事件后调用：8 秒内的多次改动合并成一次同步。
-  void scheduleSoon() {
-    if (!configured) return;
-    _soon?.cancel();
-    _soon = Timer(const Duration(seconds: 8), () => syncNow(quiet: true));
-  }
+  void scheduleSoon() => _queue.changed();
 
   Future<bool> syncNow({bool quiet = false}) async {
+    if (_closed) return false;
     if (_running != null) return _running!.future;
     if (!configured) {
       state = SyncState.notConfigured;
@@ -61,11 +63,14 @@ class SyncService extends ChangeNotifier {
       notifyListeners();
       return false;
     }
+    _queue.begin();
     final done = _running = Completer<bool>();
     state = SyncState.running;
     if (!quiet) notifyListeners();
-    final hub = client()!;
+    HubClient? opened;
     try {
+      final hub = client()!;
+      opened = hub;
       final name = settings.deviceName;
       // 1. 推送
       var pushed = 0;
@@ -79,8 +84,10 @@ class SyncService extends ChangeNotifier {
       // 2. 拉取
       var cursor = int.tryParse(db.meta('pull_cursor') ?? '') ?? 0;
       var pulled = 0;
+      int? profileVersion;
       while (true) {
         final res = await hub.pull(cursor, exclude: log.deviceId, deviceName: name, platform: platform);
+        profileVersion = res['profile_version'] as int?;
         final events = asList(res['events']).map((e) => AppEvent.fromJson(asMap(e))).toList();
         final hubSeq = {for (final e in asList(res['events'])) asStr(asMap(e)['id']): asInt(asMap(e)['hub_seq'])};
         pulled += log.ingest(events, hubSeqOf: (e) => hubSeq[e.id]);
@@ -89,7 +96,11 @@ class SyncService extends ChangeNotifier {
         if (res['more'] != true) break;
       }
       // 3. 服务配置
-      await _syncProfile(hub);
+      // Older Hubs omit the marker and continue to use the legacy path.
+      if (settings.profileDirty || profileVersion == null ||
+          db.meta('profile_seen') != '$profileVersion') {
+        await _syncProfile(hub);
+      }
       lastPulled = pulled;
       lastOk = clock.nowMs();
       db.setMeta('last_sync_ok', '$lastOk');
@@ -105,16 +116,20 @@ class SyncService extends ChangeNotifier {
       message = '同步出错：$e';
       done.complete(false);
     } finally {
-      hub.close();
       _running = null;
-      notifyListeners();
+      _queue.finish(state == SyncState.ok);
+      opened?.close();
+      if (!_closed) notifyListeners();
     }
     return done.future;
   }
 
   Future<void> _syncProfile(HubClient hub) async {
     final token = settings.hubToken;
+    final before = settings.profileUpdated;
     final remote = await hub.getProfile();
+    if (before != settings.profileUpdated) return;
+    var seen = asInt(remote['updated']);
     final data = asStr(remote['data']);
     var remoteUpdated = 0;
     Map<String, dynamic>? remoteProviders;
@@ -127,20 +142,23 @@ class SyncService extends ChangeNotifier {
         remoteProviders = null;                // 令牌换过：旧密文解不开，用本机配置覆盖
       }
     }
+    if (before != settings.profileUpdated) return;
     final localUpdated = settings.profileUpdated;
     if (remoteProviders != null && remoteUpdated > localUpdated) {
       await settings.saveProviders(ProviderConfig(remoteProviders), markDirty: false, updated: remoteUpdated);
     } else if (settings.profileDirty || remoteProviders == null && localUpdated > 0) {
       final payload = jsonEncode({'updated': localUpdated, 'providers': settings.providers.raw});
-      await hub.putProfile(await ProfileCrypto.encrypt(token, payload));
-      settings.clearProfileDirty();
+      final saved = await hub.putProfile(await ProfileCrypto.encrypt(token, payload));
+      seen = asInt(saved['updated']);
+      if (settings.profileUpdated == localUpdated) settings.clearProfileDirty();
     }
+    db.setMeta('profile_seen', '$seen');
   }
 
   @override
   void dispose() {
-    _periodic?.cancel();
-    _soon?.cancel();
+    _closed = true;
+    _queue.dispose();
     super.dispose();
   }
 }

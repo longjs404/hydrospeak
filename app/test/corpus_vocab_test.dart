@@ -161,9 +161,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('论文原句（1 句）'), findsOneWidget);
     expect(hub.calls.any((c) => c.contains('/api/corpus/sentences') && c.contains('q=albeit')), isTrue);
-    // 本机改动后 8 秒内会自动同步一次：让它跑完
     await tester.pump(const Duration(seconds: 10));
-    await tester.pumpAndSettle();
+    expect(hub.calls.any((c) => c.contains('/api/sync/push')), isFalse);
+    await tester.pumpWidget(const SizedBox());
+    app.sync.dispose();
   });
 
   testWidgets('还没建检索表：开始建，显示进度', (tester) async {

@@ -173,6 +173,9 @@ class SyncStore:
             raise SyncError("内容为空或太大")
         now = _now_ms()
         with self.lock, self._connect() as con:
+            old = con.execute("select updated from blobs where k = ?", (key,)).fetchone()
+            if old:
+                now = max(now, old[0] + 1)
             con.execute("insert into blobs(k, v, updated) values(?,?,?) on conflict(k) do update set "
                         "v=excluded.v, updated=excluded.updated", (key, value, now))
         return {"updated": now}

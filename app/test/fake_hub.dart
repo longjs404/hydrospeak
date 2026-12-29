@@ -15,10 +15,13 @@ class FakeHub {
   final Set<String> ids = {};
   String profile = '';
   int profileUpdated = 0;
+  int profileReads = 0;
+  int requests = 0;
   int seq = 0;
   bool down = false;
 
   http.Client client() => MockClient((req) async {
+        requests++;
         if (down) throw http.ClientException('connection refused');
         if (req.url.path == '/api/health') return _json({'ok': true, 'name': 'hydrospeak-hub'}, 200);
         if (req.headers['Authorization'] != 'Bearer $token') {
@@ -46,6 +49,7 @@ class FakeHub {
           return _json({
                 'events': page.where((e) => e['device_id'] != exclude).toList(),
                 'cursor': cursor,
+                'profile_version': profileUpdated,
                 'more': rows.length > limit,
               }, 200);
         }
@@ -55,6 +59,7 @@ class FakeHub {
             profileUpdated++;
             return _json({'updated': profileUpdated}, 200);
           }
+          profileReads++;
           return _json({'data': profile, 'updated': profileUpdated}, 200);
         }
         return _json({'detail': 'not found'}, 404);

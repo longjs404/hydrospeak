@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:longjs_linkhub/sync_delay_tile.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -88,6 +89,8 @@ class _HubSectionState extends State<_HubSection> {
     s.setLocal('hub_url', splitAddresses(url.text).map(HubClient.normalize).join('\n'));
     s.setLocal('hub_token', token.text.trim());
     s.setLocal('device_name', name.text.trim());
+    s.db.setMeta('profile_seen', '');
+    widget.app.sync.start();
     url.text = s.hubUrl;
   }
 
@@ -102,6 +105,7 @@ class _HubSectionState extends State<_HubSection> {
     if (!await confirmPair(context, 'HydroSpeak', info.urls, storage: info.relay != null)) return;
     if (!mounted) return;
     await widget.app.settings.applyConnection(info);
+    widget.app.sync.start();
     url.text = widget.app.settings.hubUrl;
     token.text = info.token;
     if (mounted) {
@@ -146,8 +150,6 @@ class _HubSectionState extends State<_HubSection> {
       result = '连接成功（${hub.routeLabel}）。'
           '${lib['state'] == 'ok' ? '文献库 ${lib['records']} 条，PDF ${lib['with_pdf']} 篇。' : '文献库：${asStr(lib['message'])}'}'
           '${devices.isEmpty ? '' : '\n已同步过的设备：$devices'}';
-      final ok = await widget.app.sync.syncNow();
-      result += ok ? '\n同步完成：${widget.app.sync.message}' : '\n同步失败：${widget.app.sync.message}';
     } on Exception catch (e) {
       result = e.toString();
     } finally {
@@ -197,6 +199,16 @@ class _HubSectionState extends State<_HubSection> {
               ),
             ),
             const SizedBox(height: 12),
+            SyncDelayTile(
+              enabled: widget.app.settings.autoSync,
+              minutes: widget.app.settings.syncMinutes,
+              onChanged: (enabled, minutes) {
+                widget.app.settings.autoSync = enabled;
+                widget.app.settings.syncMinutes = minutes;
+                widget.app.sync.start();
+                setState(() {});
+              },
+            ),
             TextField(controller: name, decoration: const InputDecoration(labelText: '这台设备的名字', hintText: '例如 办公室电脑、笔记本、手机')),
             const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
@@ -265,7 +277,7 @@ class _RelaySectionState extends State<_RelaySection> {
         title: const Text('OSS 中转'),
         content: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Text('一般不用手填：在 Hub 窗口设置好 OSS 中转后，重新扫码或粘贴连接码即可。', style: TextStyle(fontSize: 12)),
+            const Text('优先使用直连。跨网中转前，请在电脑 Hub 打开中转时段，然后点立即同步。', style: TextStyle(fontSize: 12)),
             for (final e in c.entries)
               TextField(
                 controller: e.value,
@@ -283,6 +295,7 @@ class _RelaySectionState extends State<_RelaySection> {
     if (ok != true) return;
     final cfg = RelayConfig.fromJson({for (final e in c.entries) e.key: e.value.text});
     await widget.app.settings.saveRelay(cfg);
+    widget.app.sync.start();
     if (cfg == null && mounted) showMessage(context, '没有填全，已清除 OSS 中转设置');
   }
 
@@ -296,7 +309,7 @@ class _RelaySectionState extends State<_RelaySection> {
           Text(cfg == null
               ? '未设置。手机不能开 Tailscale（例如要用别的 VPN）或不在同一网络时，可以经你自己的阿里云 OSS 存储桶连到 Hub；'
                   '在 Hub 窗口里设置好后，重新扫码或粘贴连接码。'
-              : '已设置：${cfg.bucket}（${cfg.region}）。直连地址都连不上时，自动改走 OSS 中转；打开没缓存过的论文要等几秒。'),
+              : '已设置：${cfg.bucket}（${cfg.region}）。优先直连。跨网同步前，在电脑 Hub 开启「中转 15 分钟」或「持续中转」。'),
           const SizedBox(height: 8),
           Wrap(spacing: 8, runSpacing: 8, children: [
             if (cfg != null) FilledButton.tonal(onPressed: busy ? null : _test, child: Text(busy ? '正在测试…' : '测试中转')),
@@ -653,7 +666,7 @@ class _ProvidersSectionState extends State<_ProvidersSection> {
   Future<void> _save() async {
     await widget.app.settings.saveProviders(cfg);
     setState(() => dirty = false);
-    widget.app.sync.scheduleSoon();
+    if (widget.app.settings.profileDirty) widget.app.sync.scheduleSoon();
     if (mounted) showMessage(context, '已保存，会自动同步到另外两台设备');
   }
 
