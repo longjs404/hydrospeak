@@ -64,11 +64,12 @@ class RelayConfig {
 
 /// 连接信息：Hub 的若干地址、令牌，以及可选的 OSS 中转。
 class ConnectionInfo {
-  const ConnectionInfo({required this.urls, required this.token, this.relay});
+  const ConnectionInfo({required this.urls, required this.token, this.relay, this.policy = const {}});
 
   final List<String> urls;
   final String token;
   final RelayConfig? relay;
+  final Map<String, dynamic> policy;
 }
 
 /// 连接码（Hub 窗口上“复制连接码”或二维码）：`HS1.` 加 base64url(zlib(JSON))，与 hub/hydrospeak_hub/connect.py 一致。
@@ -102,7 +103,11 @@ class ConnectionCode {
             'access_key_secret': o['s'],
             'prefix': o['p'] ?? 'hydrospeak/',
           });
-    return ConnectionInfo(urls: urls, token: token, relay: relay);
+    final policy = asMap(m['a']);
+    if (policy['managed'] == true && (policy['target'] != 'hydrospeak' || relay?.prefix != 'hydrospeak/')) {
+      throw const FormatException('请使用 LinkHub 的 HydroSpeak 配对码');
+    }
+    return ConnectionInfo(urls: urls, token: token, relay: relay, policy: policy);
   }
 
   static String encode(ConnectionInfo info) {

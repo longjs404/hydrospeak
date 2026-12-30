@@ -1,3 +1,4 @@
+import 'package:longjs_linkhub/managed_oss.dart';
 import 'dart:convert';
 
 import 'package:cryptography/cryptography.dart';
@@ -166,13 +167,19 @@ class Settings extends ChangeNotifier {
   final Clock clock;
   ProviderConfig providers = ProviderConfig();
 
+  ManagedOss? managed;
+  bool get automatic => managed?.automatic(autoSync) ?? autoSync;
+
   static const _localKey = 'local_settings';
   static const _providersKey = 'providers';
   static const _relayKey = 'relay';
 
   Future<void> load() async {
     providers = ProviderConfig.fromJson(await secrets.read(_providersKey));
-    relay = RelayConfig.fromJson(await secrets.read(_relayKey));
+    final profile = managed = ManagedOss.load('hydrospeak');
+    relay = profile == null
+        ? RelayConfig.fromJson(await secrets.read(_relayKey))
+        : RelayConfig.fromJson(profile.config);
     notifyListeners();
   }
 
@@ -196,16 +203,17 @@ class Settings extends ChangeNotifier {
   }
 
   /// 用户填写的地址原文（可以有多个，每行一个）。
-  String get hubUrl => local('hub_url', '');
+  String get hubUrl => managed == null ? local('hub_url', '') : 'http://127.0.0.1:${managed!.port}';
 
   List<String> get hubUrls => splitAddresses(hubUrl);
 
-  String get hubToken => local('hub_token', '');
+  String get hubToken => managed?.token ?? local('hub_token', '');
 
   /// OSS 中转设置，存在本机安全存储里。
   RelayConfig? relay;
 
   Future<void> saveRelay(RelayConfig? c) async {
+    if (managed != null) return;
     relay = c;
     await secrets.write(_relayKey, c == null ? '' : jsonEncode(c.toJson()));
     notifyListeners();
@@ -213,6 +221,13 @@ class Settings extends ChangeNotifier {
 
   /// 应用连接码：地址、令牌、中转设置一次填好。
   Future<void> applyConnection(ConnectionInfo info) async {
+    if (managed != null) return;
+    final delay = info.policy['minutes'];
+    if (info.policy['managed'] == true) {
+      if (delay is int && delay >= 1 && delay <= 1440) syncMinutes = delay;
+      if (info.policy['auto'] == 'auto') autoSync = true;
+      if (info.policy['auto'] == 'manual') autoSync = false;
+    }
     setLocal('hub_url', info.urls.join('\n'));
     setLocal('hub_token', info.token);
     db.setMeta('profile_seen', '');

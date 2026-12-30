@@ -102,7 +102,22 @@ def main() -> int:
     if sys.stdout is None or sys.stderr is None:            # 无控制台的 exe：零散输出写进日志
         out = open(log_dir / "console.log", "a", encoding="utf-8", buffering=1)
         sys.stdout = sys.stderr = out
+    from hydrospeak_hub import managed
     cfg = config.load()
+    try:
+        central = managed.apply(cfg)
+    except Exception:
+        _message_box("LinkHub", "统一账户无法读取，请先恢复 LinkHub 配置。旧中转已暂停。")
+        return 1
+
+    def save_local():
+        if central:
+            original = config.load()
+            for key in ("relay", "token", "server"):
+                original.setdefault(key, {})
+            config.save({**cfg, **{k: original[k] for k in ("relay", "token", "server")}})
+        else:
+            config.save(cfg)
     port = int(cfg["server"]["port"])
     if _already_running(port):
         print("Hub 已经在运行。")
@@ -158,7 +173,7 @@ def main() -> int:
         thread.join(timeout=5)
 
     if "--no-window" in sys.argv:
-        print(f"HydroSpeak Hub {__version__} 已启动，端口 {port}，令牌 {cfg['token']}。按 Ctrl+C 退出。")
+        print(f"HydroSpeak Hub {__version__} 已启动，端口 {port}。按 Ctrl+C 退出。")
         try:
             while thread.is_alive():
                 time.sleep(0.5)
@@ -298,6 +313,9 @@ def main() -> int:
         root.after(3000, refresh_relay_status)
 
     def relay_dialog():
+        if central:
+            _message_box("LinkHub", "中转使用统一账户的 hydrospeak/ 目录，请在 LinkHub 修改。")
+            return
         rc = dict(cfg.get("relay") or {})
         top = tk.Toplevel(root)
         top.title("OSS 中转设置")
@@ -353,7 +371,7 @@ def main() -> int:
         def save():
             c = collect()
             cfg["relay"] = c
-            config.save(cfg)
+            save_local()
             pause_relay()
             top.destroy()
             messagebox.showinfo("已保存", "OSS 中转设置已保存。\n\n请在手机和另一台电脑上重新扫码或粘贴连接码，"
@@ -395,7 +413,7 @@ def main() -> int:
         if path:
             cfg["library"]["enl_path"] = path
             cfg["library"]["data_dir"] = ""
-            config.save(cfg)
+            save_local()
             refresh_library()
 
     refresh_library()
