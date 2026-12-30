@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:longjs_linkhub/sync_delay_tile.dart';
+import 'package:longjs_linkhub/managed_oss.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,11 +31,16 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('设置')),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
-        const SectionTitle('Hub（口袋盘电脑上的同步和论文服务）'),
-        _HubSection(app: app),
+        if (app.settings.managed case final profile?)
+          ManagedSyncPanel(profile: profile, enabled: app.settings.automatic,
+            status: app.sync.message, onSync: () => app.sync.syncNow())
+        else ...[
+          const SectionTitle('连接 LinkHub'),
+          _HubSection(app: app),
+          const SectionTitle('OSS 中转'),
+          _RelaySection(app: app),
+        ],
         const ModelCard(),
-        const SectionTitle('OSS 中转（没有 Tailscale 时用）'),
-        _RelaySection(app: app),
         const SectionTitle('学习与提醒'),
         _StudySection(app: app),
         const SectionTitle('口语练习'),

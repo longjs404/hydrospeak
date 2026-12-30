@@ -38,8 +38,8 @@ class SyncService extends ChangeNotifier {
   late final ChangeSync _queue = ChangeSync(
     read: db.meta,
     write: db.setMeta,
-    ready: () => settings.autoSync && configured,
-    minutes: () => settings.syncMinutes,
+    ready: () => settings.automatic && configured,
+    minutes: () => settings.managed?.minutes ?? settings.syncMinutes,
     run: () async { await syncNow(quiet: true); },
   );
   Completer<bool>? _running;
@@ -57,6 +57,11 @@ class SyncService extends ChangeNotifier {
   Future<bool> syncNow({bool quiet = false}) async {
     if (_closed) return false;
     if (_running != null) return _running!.future;
+    if (settings.managed?.current == false) {
+      message = 'LinkHub 账户变更，请重启本应用';
+      notifyListeners();
+      return false;
+    }
     if (!configured) {
       state = SyncState.notConfigured;
       message = '还没有设置 Hub 地址和令牌';
